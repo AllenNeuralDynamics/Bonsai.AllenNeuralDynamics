@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <Title>AllenNeuralDynamics.AindBehaviorServices.MessageProtocol</Title>
@@ -21,12 +21,5 @@
   <ItemGroup>
     <Content Include="README.md" PackagePath="/" />
   </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="DataSchemas\" />
-  </ItemGroup>
-
-  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
-      <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/refs/tags/v$(Version)/schema/message_protocol.json -o $(ProjectDir)DataSchemas/aind_behavior_message_protocol.json&#xD;&#xA;          dotnet tool restore&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_behavior_message_protocol.json --namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol -n MessageProtocol.Generated.cs --serializer json" />  </Target>
 
 </Project>

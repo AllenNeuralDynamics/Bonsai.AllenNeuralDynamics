@@ -34,7 +34,7 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     ///    )
     ///    ```
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute(@"Payload for heartbeat messages indicating system health status.
 
     Heartbeat messages are used to monitor the health and availability
@@ -149,7 +149,7 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     ///    int(HeartbeatStatus.ERROR)                    # 2
     ///    ```
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     public enum HeartbeatStatus
     {
     
@@ -180,7 +180,7 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     ///    str(LogLevel.INFO)                 # 'LogLevel.INFO'
     ///    ```
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     public enum LogLevel
     {
     
@@ -227,7 +227,7 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     ///    print(log_payload.level)  # LogLevel.INFO
     ///    ```
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute(@"Payload for log messages containing logging information.
 
     This payload carries log data including the message content,
@@ -370,192 +370,6 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     }
 
 
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
-    [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
-    [Bonsai.CombinatorAttribute(MethodName="Generate")]
-    public partial class Message
-    {
-    
-        private MessageType _messageType;
-    
-        private int _protocolVersion;
-    
-        private System.DateTimeOffset? _timestamp;
-    
-        private object _payload;
-    
-        private string _processId;
-    
-        private string _hostname;
-    
-        private string _rigName;
-    
-        public Message()
-        {
-            _protocolVersion = 0;
-        }
-    
-        protected Message(Message other)
-        {
-            _messageType = other._messageType;
-            _protocolVersion = other._protocolVersion;
-            _timestamp = other._timestamp;
-            _payload = other._payload;
-            _processId = other._processId;
-            _hostname = other._hostname;
-            _rigName = other._rigName;
-        }
-    
-        [Newtonsoft.Json.JsonPropertyAttribute("message_type", Required=Newtonsoft.Json.Required.Always)]
-        public MessageType MessageType
-        {
-            get
-            {
-                return _messageType;
-            }
-            set
-            {
-                _messageType = value;
-            }
-        }
-    
-        [Newtonsoft.Json.JsonPropertyAttribute("protocol_version")]
-        public int ProtocolVersion
-        {
-            get
-            {
-                return _protocolVersion;
-            }
-            set
-            {
-                _protocolVersion = value;
-            }
-        }
-    
-        /// <summary>
-        /// The timestamp of the message
-        /// </summary>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        [Newtonsoft.Json.JsonPropertyAttribute("timestamp", Required=Newtonsoft.Json.Required.AllowNull)]
-        [System.ComponentModel.DescriptionAttribute("The timestamp of the message")]
-        public System.DateTimeOffset? Timestamp
-        {
-            get
-            {
-                return _timestamp;
-            }
-            set
-            {
-                _timestamp = value;
-            }
-        }
-    
-        /// <summary>
-        /// The payload of the message
-        /// </summary>
-        [System.Xml.Serialization.XmlIgnoreAttribute()]
-        [Newtonsoft.Json.JsonPropertyAttribute("payload", Required=Newtonsoft.Json.Required.Always)]
-        [System.ComponentModel.DescriptionAttribute("The payload of the message")]
-        public object Payload
-        {
-            get
-            {
-                return _payload;
-            }
-            set
-            {
-                _payload = value;
-            }
-        }
-    
-        /// <summary>
-        /// Process that created the message
-        /// </summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("process_id", Required=Newtonsoft.Json.Required.AllowNull)]
-        [System.ComponentModel.DescriptionAttribute("Process that created the message")]
-        public string ProcessId
-        {
-            get
-            {
-                return _processId;
-            }
-            set
-            {
-                _processId = value;
-            }
-        }
-    
-        /// <summary>
-        /// Hostname that created the message
-        /// </summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("hostname", Required=Newtonsoft.Json.Required.AllowNull)]
-        [System.ComponentModel.DescriptionAttribute("Hostname that created the message")]
-        public string Hostname
-        {
-            get
-            {
-                return _hostname;
-            }
-            set
-            {
-                _hostname = value;
-            }
-        }
-    
-        /// <summary>
-        /// Rig name that created the message
-        /// </summary>
-        [Newtonsoft.Json.JsonPropertyAttribute("rig_name", Required=Newtonsoft.Json.Required.AllowNull)]
-        [System.ComponentModel.DescriptionAttribute("Rig name that created the message")]
-        public string RigName
-        {
-            get
-            {
-                return _rigName;
-            }
-            set
-            {
-                _rigName = value;
-            }
-        }
-    
-        public System.IObservable<Message> Generate()
-        {
-            return System.Reactive.Linq.Observable.Defer(() => System.Reactive.Linq.Observable.Return(new Message(this)));
-        }
-    
-        public System.IObservable<Message> Generate<TSource>(System.IObservable<TSource> source)
-        {
-            return System.Reactive.Linq.Observable.Select(source, _ => new Message(this));
-        }
-    
-        protected virtual bool PrintMembers(System.Text.StringBuilder stringBuilder)
-        {
-            stringBuilder.Append("MessageType = " + _messageType + ", ");
-            stringBuilder.Append("ProtocolVersion = " + _protocolVersion + ", ");
-            stringBuilder.Append("Timestamp = " + _timestamp + ", ");
-            stringBuilder.Append("Payload = " + _payload + ", ");
-            stringBuilder.Append("ProcessId = " + _processId + ", ");
-            stringBuilder.Append("Hostname = " + _hostname + ", ");
-            stringBuilder.Append("RigName = " + _rigName);
-            return true;
-        }
-    
-        public override string ToString()
-        {
-            System.Text.StringBuilder stringBuilder = new System.Text.StringBuilder();
-            stringBuilder.Append(GetType().Name);
-            stringBuilder.Append(" { ");
-            if (PrintMembers(stringBuilder))
-            {
-                stringBuilder.Append(" ");
-            }
-            stringBuilder.Append("}");
-            return stringBuilder.ToString();
-        }
-    }
-
-
     /// <summary>
     /// Enumeration of possible message types in the protocol.
     ///
@@ -566,7 +380,7 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     ///    MessageType.EVENT    # 'event'
     ///    ```
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
     public enum MessageType
     {
@@ -582,7 +396,11 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     }
 
 
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    /// <summary>
+    /// A message carrying any of the registered payloads.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.ComponentModel.DescriptionAttribute("A message carrying any of the registered payloads.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
     [Bonsai.CombinatorAttribute(MethodName="Generate")]
     public partial class RegisteredMessages
@@ -768,10 +586,54 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     }
 
 
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    /// <summary>
+    /// Payload for log messages containing logging information.
+    ///
+    ///This payload carries log data including the message content,
+    ///severity level, optional context, and application version.
+    ///
+    ///Attributes:
+    ///    message: The actual log message text
+    ///    level: Severity level of the log entry
+    ///    context: Optional additional data related to the log
+    ///    application_version: Version of the application generating the log
+    ///
+    ///Examples:
+    ///    ```python
+    ///    log_payload = LogPayload(
+    ///        message="System startup complete",
+    ///        level=LogLevel.INFO,
+    ///        context={"operator": "John Doe"},
+    ///        application_version="1.0.0"
+    ///    )
+    ///    print(log_payload.level)  # LogLevel.INFO
+    ///    ```
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     [Newtonsoft.Json.JsonConverter(typeof(JsonInheritanceConverter), "payload_type")]
     [JsonInheritanceAttribute("HeartbeatPayload", typeof(HeartbeatPayload))]
     [JsonInheritanceAttribute("LogPayload", typeof(LogPayload))]
+    [System.ComponentModel.DescriptionAttribute(@"Payload for log messages containing logging information.
+
+    This payload carries log data including the message content,
+    severity level, optional context, and application version.
+
+    Attributes:
+        message: The actual log message text
+        level: Severity level of the log entry
+        context: Optional additional data related to the log
+        application_version: Version of the application generating the log
+
+    Examples:
+        ```python
+        log_payload = LogPayload(
+            message=""System startup complete"",
+            level=LogLevel.INFO,
+            context={""operator"": ""John Doe""},
+            application_version=""1.0.0""
+        )
+        print(log_payload.level)  # LogLevel.INFO
+        ```")]
     public abstract partial class RegisteredPayload
     {
     
@@ -786,6 +648,197 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
         protected virtual bool PrintMembers(System.Text.StringBuilder stringBuilder)
         {
             return false;
+        }
+    
+        public override string ToString()
+        {
+            System.Text.StringBuilder stringBuilder = new System.Text.StringBuilder();
+            stringBuilder.Append(GetType().Name);
+            stringBuilder.Append(" { ");
+            if (PrintMembers(stringBuilder))
+            {
+                stringBuilder.Append(" ");
+            }
+            stringBuilder.Append("}");
+            return stringBuilder.ToString();
+        }
+    }
+
+
+    /// <summary>
+    /// Concrete form of `Message` for schema export, since generic models cannot be exported.
+    /// </summary>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.ComponentModel.DescriptionAttribute("Concrete form of `Message` for schema export, since generic models cannot be expo" +
+        "rted.")]
+    [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Source)]
+    [Bonsai.CombinatorAttribute(MethodName="Generate")]
+    public partial class Message
+    {
+    
+        private MessageType _messageType;
+    
+        private int _protocolVersion;
+    
+        private System.DateTimeOffset? _timestamp;
+    
+        private object _payload;
+    
+        private string _processId;
+    
+        private string _hostname;
+    
+        private string _rigName;
+    
+        public Message()
+        {
+            _protocolVersion = 0;
+        }
+    
+        protected Message(Message other)
+        {
+            _messageType = other._messageType;
+            _protocolVersion = other._protocolVersion;
+            _timestamp = other._timestamp;
+            _payload = other._payload;
+            _processId = other._processId;
+            _hostname = other._hostname;
+            _rigName = other._rigName;
+        }
+    
+        [Newtonsoft.Json.JsonPropertyAttribute("message_type", Required=Newtonsoft.Json.Required.Always)]
+        public MessageType MessageType
+        {
+            get
+            {
+                return _messageType;
+            }
+            set
+            {
+                _messageType = value;
+            }
+        }
+    
+        [Newtonsoft.Json.JsonPropertyAttribute("protocol_version")]
+        public int ProtocolVersion
+        {
+            get
+            {
+                return _protocolVersion;
+            }
+            set
+            {
+                _protocolVersion = value;
+            }
+        }
+    
+        /// <summary>
+        /// The timestamp of the message
+        /// </summary>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        [Newtonsoft.Json.JsonPropertyAttribute("timestamp", Required=Newtonsoft.Json.Required.AllowNull)]
+        [System.ComponentModel.DescriptionAttribute("The timestamp of the message")]
+        public System.DateTimeOffset? Timestamp
+        {
+            get
+            {
+                return _timestamp;
+            }
+            set
+            {
+                _timestamp = value;
+            }
+        }
+    
+        /// <summary>
+        /// The payload of the message
+        /// </summary>
+        [System.Xml.Serialization.XmlIgnoreAttribute()]
+        [Newtonsoft.Json.JsonPropertyAttribute("payload", Required=Newtonsoft.Json.Required.Always)]
+        [System.ComponentModel.DescriptionAttribute("The payload of the message")]
+        public object Payload
+        {
+            get
+            {
+                return _payload;
+            }
+            set
+            {
+                _payload = value;
+            }
+        }
+    
+        /// <summary>
+        /// Process that created the message
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("process_id", Required=Newtonsoft.Json.Required.AllowNull)]
+        [System.ComponentModel.DescriptionAttribute("Process that created the message")]
+        public string ProcessId
+        {
+            get
+            {
+                return _processId;
+            }
+            set
+            {
+                _processId = value;
+            }
+        }
+    
+        /// <summary>
+        /// Hostname that created the message
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("hostname", Required=Newtonsoft.Json.Required.AllowNull)]
+        [System.ComponentModel.DescriptionAttribute("Hostname that created the message")]
+        public string Hostname
+        {
+            get
+            {
+                return _hostname;
+            }
+            set
+            {
+                _hostname = value;
+            }
+        }
+    
+        /// <summary>
+        /// Rig name that created the message
+        /// </summary>
+        [Newtonsoft.Json.JsonPropertyAttribute("rig_name", Required=Newtonsoft.Json.Required.AllowNull)]
+        [System.ComponentModel.DescriptionAttribute("Rig name that created the message")]
+        public string RigName
+        {
+            get
+            {
+                return _rigName;
+            }
+            set
+            {
+                _rigName = value;
+            }
+        }
+    
+        public System.IObservable<Message> Generate()
+        {
+            return System.Reactive.Linq.Observable.Defer(() => System.Reactive.Linq.Observable.Return(new Message(this)));
+        }
+    
+        public System.IObservable<Message> Generate<TSource>(System.IObservable<TSource> source)
+        {
+            return System.Reactive.Linq.Observable.Select(source, _ => new Message(this));
+        }
+    
+        protected virtual bool PrintMembers(System.Text.StringBuilder stringBuilder)
+        {
+            stringBuilder.Append("MessageType = " + _messageType + ", ");
+            stringBuilder.Append("ProtocolVersion = " + _protocolVersion + ", ");
+            stringBuilder.Append("Timestamp = " + _timestamp + ", ");
+            stringBuilder.Append("Payload = " + _payload + ", ");
+            stringBuilder.Append("ProcessId = " + _processId + ", ");
+            stringBuilder.Append("Hostname = " + _hostname + ", ");
+            stringBuilder.Append("RigName = " + _rigName);
+            return true;
         }
     
         public override string ToString()
@@ -940,7 +993,7 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
         }
     }
 
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     [System.ComponentModel.DefaultPropertyAttribute("Type")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Combinator)]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<HeartbeatPayload>))]
@@ -953,21 +1006,50 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
         public override System.Linq.Expressions.Expression Build(System.Collections.Generic.IEnumerable<System.Linq.Expressions.Expression> arguments)
         {
             var typeMapping = Type;
+            var source = System.Linq.Enumerable.First(arguments);
+            var inputType = source.Type.GetGenericArguments()[0];
+            var elementType = inputType;
             var returnType = typeMapping != null ? typeMapping.GetType().GetGenericArguments()[0] : typeof(RegisteredPayload);
+            if (!elementType.IsInterface && !elementType.IsAssignableFrom(typeof(RegisteredPayload)) && !typeof(RegisteredPayload).IsAssignableFrom(elementType))
+            {
+                var value = System.Linq.Expressions.Expression.Parameter(elementType, "value");
+                var conversion = System.Linq.Expressions.Expression.Convert(value, typeof(RegisteredPayload));
+                source = System.Linq.Expressions.Expression.Call(
+                    typeof(System.Reactive.Linq.Observable),
+                    "Select",
+                    new System.Type[] { elementType, typeof(RegisteredPayload) },
+                    source,
+                    System.Linq.Expressions.Expression.Lambda(conversion, value));
+                elementType = typeof(RegisteredPayload);
+            }
+
+            if (returnType.IsAssignableFrom(elementType))
+            {
+                return System.Linq.Expressions.Expression.Convert(
+                    source,
+                    typeof(System.IObservable<>).MakeGenericType(returnType));
+            }
+
+            if (!elementType.IsInterface && !elementType.IsAssignableFrom(returnType))
+            {
+                throw new System.InvalidOperationException(
+                    "The input type '" + inputType + "' can never match the type '" + returnType + "'.");
+            }
+
             return System.Linq.Expressions.Expression.Call(
                 typeof(MatchRegisteredPayload),
                 "Process",
                 new System.Type[] { returnType },
-                System.Linq.Enumerable.Single(arguments));
+                source);
         }
 
     
-        private static System.IObservable<TResult> Process<TResult>(System.IObservable<RegisteredPayload> source)
+        private static System.IObservable<TResult> Process<TResult>(System.IObservable<object> source)
             where TResult : RegisteredPayload
         {
             return System.Reactive.Linq.Observable.Create<TResult>(observer =>
             {
-                var sourceObserver = System.Reactive.Observer.Create<RegisteredPayload>(
+                var sourceObserver = System.Reactive.Observer.Create<object>(
                     value =>
                     {
                         var match = value as TResult;
@@ -984,7 +1066,7 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
     /// <summary>
     /// Serializes a sequence of data model objects into JSON strings.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Serializes a sequence of data model objects into JSON strings.")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Transform)]
     [Bonsai.CombinatorAttribute()]
@@ -1009,11 +1091,6 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
             return Process<LogPayload>(source);
         }
 
-        public System.IObservable<string> Process(System.IObservable<Message> source)
-        {
-            return Process<Message>(source);
-        }
-
         public System.IObservable<string> Process(System.IObservable<RegisteredMessages> source)
         {
             return Process<RegisteredMessages>(source);
@@ -1023,21 +1100,26 @@ namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol
         {
             return Process<RegisteredPayload>(source);
         }
+
+        public System.IObservable<string> Process(System.IObservable<Message> source)
+        {
+            return Process<Message>(source);
+        }
     }
 
 
     /// <summary>
     /// Deserializes a sequence of JSON strings into data model objects.
     /// </summary>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.9.0.0 (Newtonsoft.Json v13.0.0.0)")]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("Bonsai.Sgen", "0.10.0.0 (Newtonsoft.Json v13.0.0.0)")]
     [System.ComponentModel.DescriptionAttribute("Deserializes a sequence of JSON strings into data model objects.")]
     [System.ComponentModel.DefaultPropertyAttribute("Type")]
     [Bonsai.WorkflowElementCategoryAttribute(Bonsai.ElementCategory.Transform)]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<HeartbeatPayload>))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<LogPayload>))]
-    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<Message>))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<RegisteredMessages>))]
     [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<RegisteredPayload>))]
+    [System.Xml.Serialization.XmlIncludeAttribute(typeof(Bonsai.Expressions.TypeMapping<Message>))]
     public partial class DeserializeFromJson : Bonsai.Expressions.SingleArgumentExpressionBuilder
     {
     
