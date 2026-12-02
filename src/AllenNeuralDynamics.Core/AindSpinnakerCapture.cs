@@ -1,4 +1,7 @@
 ﻿using System.ComponentModel;
+using System.Reactive.Linq;
+using System.Xml.Serialization;
+using Bonsai;
 using Bonsai.Spinnaker;
 using SpinnakerNET;
 using OpenCV.Net;
@@ -7,18 +10,34 @@ using System;
 namespace AllenNeuralDynamics.Core
 {
     [Description("Configures and initializes a Spinnaker camera for triggered acquisition.")]
-    public class AindSpinnakerCapture : SpinnakerCapture
+    public class AindSpinnakerCapture : Source<SpinnakerDataFrame>
     {
+        // Keep the XML namespace these properties had when they were inherited from
+        // SpinnakerCapture, so existing workflows keep deserializing them.
+        const string SpinnakerXmlNamespace = "clr-namespace:Bonsai.Spinnaker;assembly=Bonsai.Spinnaker";
+
         public AindSpinnakerCapture()
         {
             ExposureTime = 1e6 / 50 - 1000;
             Binning = 1;
             Gain = 0;
-            Binning = 1;
             PixelFormat = PixelFormatEnums.Mono8;
             Gamma = null;
             AdcBitDepth = null;
         }
+
+        [XmlElement(Namespace = SpinnakerXmlNamespace)]
+        [Description("The optional index of the camera from which to acquire images.")]
+        public int? Index { get; set; }
+
+        [XmlElement(Namespace = SpinnakerXmlNamespace)]
+        [TypeConverter("Bonsai.Spinnaker.SerialNumberConverter, Bonsai.Spinnaker")]
+        [Description("The optional serial number of the camera from which to acquire images.")]
+        public string SerialNumber { get; set; }
+
+        [XmlElement(Namespace = SpinnakerXmlNamespace)]
+        [Description("The method used to process bayer color images.")]
+        public Bonsai.Spinnaker.ColorProcessingAlgorithm ColorProcessing { get; set; }
 
         [Description("The duration of each individual exposure, in microseconds. In general, this should be 1 / frameRate - 1 millisecond to prepare for next trigger.")]
         public double ExposureTime { get; set; }
@@ -41,75 +60,113 @@ namespace AllenNeuralDynamics.Core
         [Description("Sensor ADC bit depth used to acquired data. If null the currently set value in the camera will be used.")]
         public AdcBitDepthEnums? AdcBitDepth { get; set; }
 
-        protected override void Configure(IManagedCamera camera)
+        public override IObservable<SpinnakerDataFrame> Generate()
         {
-            try { camera.AcquisitionStop.Execute(); }
-            catch { }
-            if (PixelFormat.HasValue)
-            {
-                camera.PixelFormat.Value = PixelFormat.Value.ToString();
-            }
-            if (AdcBitDepth.HasValue)
-            {
-                camera.AdcBitDepth.Value = AdcBitDepth.Value.ToString();
-            }
-            camera.BinningSelector.Value = BinningSelectorEnums.All.ToString();
-            camera.BinningHorizontalMode.Value = BinningHorizontalModeEnums.Sum.ToString();
-            camera.BinningVerticalMode.Value = BinningVerticalModeEnums.Sum.ToString();
-            camera.BinningHorizontal.Value = Binning;
-            camera.BinningVertical.Value = Binning;
-            camera.AcquisitionFrameRateEnable.Value = false;
-            camera.IspEnable.Value = false;
-            camera.TriggerMode.Value = TriggerModeEnums.On.ToString();
-            camera.TriggerDelay.Value = camera.TriggerDelay.Min;
-            camera.TriggerSelector.Value = TriggerSelectorEnums.FrameStart.ToString();
-            camera.TriggerSource.Value = TriggerSourceEnums.Line0.ToString();
-            camera.TriggerOverlap.Value = TriggerOverlapEnums.ReadOut.ToString();
-            camera.TriggerActivation.Value = TriggerActivationEnums.RisingEdge.ToString();
-            camera.ExposureAuto.Value = ExposureAutoEnums.Off.ToString();
-            camera.ExposureMode.Value = ExposureModeEnums.Timed.ToString();
-            camera.ExposureTime.Value = ExposureTime;
-            camera.DeviceLinkThroughputLimit.Value = camera.DeviceLinkThroughputLimit.Max;
-            camera.GainAuto.Value = GainAutoEnums.Off.ToString();
-            camera.Gain.Value = Gain;
-
-            if (Gamma.HasValue){
-                camera.GammaEnable.Value = true;
-                camera.Gamma.Value = Gamma.Value;
-            }
-            else{
-                camera.GammaEnable.Value = false;
-            }
-            SetRegionOfInterest(camera);
-
-            base.Configure(camera);
+            return Observable.Defer(() => CreateCapture().Generate());
         }
 
-        private void SetRegionOfInterest(IManagedCamera camera)
+        public IObservable<SpinnakerDataFrame> Generate<TSource>(IObservable<TSource> start)
         {
-            if ((RegionOfInterest.Height == 0) || (RegionOfInterest.Width == 0))
+            return Observable.Defer(() => CreateCapture().Generate(start));
+        }
+
+        ConfiguredCapture CreateCapture()
+        {
+            return new ConfiguredCapture
             {
-                if (RegionOfInterest.X != 0 || RegionOfInterest.Y != 0 || RegionOfInterest.Height != 0 || RegionOfInterest.Width != 0)
+                Index = Index,
+                SerialNumber = SerialNumber,
+                ColorProcessing = ColorProcessing,
+                ExposureTime = ExposureTime,
+                Gain = Gain,
+                Binning = Binning,
+                Gamma = Gamma,
+                PixelFormat = PixelFormat,
+                RegionOfInterest = RegionOfInterest,
+                AdcBitDepth = AdcBitDepth,
+            };
+        }
+
+        sealed class ConfiguredCapture : SpinnakerCapture
+        {
+            public double ExposureTime;
+            public double Gain;
+            public int Binning;
+            public double? Gamma;
+            public PixelFormatEnums? PixelFormat;
+            public Rect RegionOfInterest;
+            public AdcBitDepthEnums? AdcBitDepth;
+
+            protected override void Configure(IManagedCamera camera)
+            {
+                try { camera.AcquisitionStop.Execute(); }
+                catch { }
+                if (PixelFormat.HasValue)
                 {
-                    throw new InvalidOperationException("If Heigh or Width is 0, all size arguments must be 0.");
+                    camera.PixelFormat.Value = PixelFormat.Value.ToString();
                 }
+                if (AdcBitDepth.HasValue)
+                {
+                    camera.AdcBitDepth.Value = AdcBitDepth.Value.ToString();
+                }
+                camera.BinningSelector.Value = BinningSelectorEnums.All.ToString();
+                camera.BinningHorizontalMode.Value = BinningHorizontalModeEnums.Sum.ToString();
+                camera.BinningVerticalMode.Value = BinningVerticalModeEnums.Sum.ToString();
+                camera.BinningHorizontal.Value = Binning;
+                camera.BinningVertical.Value = Binning;
+                camera.AcquisitionFrameRateEnable.Value = false;
+                camera.IspEnable.Value = false;
+                camera.TriggerMode.Value = TriggerModeEnums.On.ToString();
+                camera.TriggerDelay.Value = camera.TriggerDelay.Min;
+                camera.TriggerSelector.Value = TriggerSelectorEnums.FrameStart.ToString();
+                camera.TriggerSource.Value = TriggerSourceEnums.Line0.ToString();
+                camera.TriggerOverlap.Value = TriggerOverlapEnums.ReadOut.ToString();
+                camera.TriggerActivation.Value = TriggerActivationEnums.RisingEdge.ToString();
+                camera.ExposureAuto.Value = ExposureAutoEnums.Off.ToString();
+                camera.ExposureMode.Value = ExposureModeEnums.Timed.ToString();
+                camera.ExposureTime.Value = ExposureTime;
+                camera.DeviceLinkThroughputLimit.Value = camera.DeviceLinkThroughputLimit.Max;
+                camera.GainAuto.Value = GainAutoEnums.Off.ToString();
+                camera.Gain.Value = Gain;
 
-                // If the region of interest is not set, set the width and height to the maximum values
-                // allowed by the sensor
-                camera.OffsetX.Value = 0;
-                camera.OffsetY.Value = 0;
-                camera.Width.Value = camera.WidthMax.Value;
-                camera.Height.Value = camera.HeightMax.Value;
+                if (Gamma.HasValue){
+                    camera.GammaEnable.Value = true;
+                    camera.Gamma.Value = Gamma.Value;
+                }
+                else{
+                    camera.GammaEnable.Value = false;
+                }
+                SetRegionOfInterest(camera);
+
+                base.Configure(camera);
             }
-            else
-            {
-                camera.Width.Value = RegionOfInterest.Width;
-                camera.Height.Value = RegionOfInterest.Height;
 
-                // Set the offset to the top left corner of the region of interest
-                // Passing a valid value is the responsibility of the user
-                camera.OffsetX.Value = RegionOfInterest.X;
-                camera.OffsetY.Value = RegionOfInterest.Y;
+            private void SetRegionOfInterest(IManagedCamera camera)
+            {
+                if ((RegionOfInterest.Height == 0) || (RegionOfInterest.Width == 0))
+                {
+                    if (RegionOfInterest.X != 0 || RegionOfInterest.Y != 0 || RegionOfInterest.Height != 0 || RegionOfInterest.Width != 0)
+                    {
+                        throw new InvalidOperationException("If Heigh or Width is 0, all size arguments must be 0.");
+                    }
+
+                    // If the region of interest is not set, set the width and height to the maximum values
+                    // allowed by the sensor
+                    camera.OffsetX.Value = 0;
+                    camera.OffsetY.Value = 0;
+                    camera.Width.Value = camera.WidthMax.Value;
+                    camera.Height.Value = camera.HeightMax.Value;
+                }
+                else
+                {
+                    camera.Width.Value = RegionOfInterest.Width;
+                    camera.Height.Value = RegionOfInterest.Height;
+
+                    // Set the offset to the top left corner of the region of interest
+                    // Passing a valid value is the responsibility of the user
+                    camera.OffsetX.Value = RegionOfInterest.X;
+                    camera.OffsetY.Value = RegionOfInterest.Y;
+                }
             }
         }
     }
