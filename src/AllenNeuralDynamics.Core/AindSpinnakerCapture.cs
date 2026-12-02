@@ -9,14 +9,6 @@ using System;
 
 namespace AllenNeuralDynamics.Core
 {
-    /// <remarks>
-    /// The settings are copied into a private <see cref="SpinnakerCapture"/> each time the
-    /// operator is subscribed. Bonsai reuses a single operator instance for every observable
-    /// created from the same node (e.g. inside a CreateObservable shared by several cameras),
-    /// and property mappings write to that shared instance. Reading the properties later, when
-    /// the camera is configured on its acquisition thread, would let one camera pick up the
-    /// settings mapped for another camera.
-    /// </remarks>
     [Description("Configures and initializes a Spinnaker camera for triggered acquisition.")]
     public class AindSpinnakerCapture : Source<SpinnakerDataFrame>
     {
