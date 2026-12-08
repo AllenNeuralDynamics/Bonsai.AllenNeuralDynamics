@@ -47,15 +47,16 @@ Packages are pushed to NuGet.org with [trusted publishing](https://learn.microso
 the release job exchanges a short-lived GitHub OIDC token for a temporary API key, so no API key is stored.
 One-time setup:
 
-1. On nuget.org, as the account (or organization) that owns the packages, open **Trusted Publishing** and add a
-   GitHub Actions policy: owner `AllenNeuralDynamics`, repository `Bonsai.AllenNeuralDynamics`,
+1. On nuget.org, signed in as your own account, open **Trusted Publishing** and add a GitHub Actions policy owned by
+   the `AllenNeuralDynamics` organization (which owns the packages; you need to be an admin of it): owner `AllenNeuralDynamics`, repository `Bonsai.AllenNeuralDynamics`,
    workflow file `Bonsai.AllenNeuralDynamics.yml`, environment `public-release`.
 2. In the repository settings, create the `public-release` environment with:
-   - secret `NUGET_USER`: the nuget.org user name that owns the policy (not an e-mail address);
+   - secret `NUGET_USER`: the nuget.org user name (profile name, not e-mail) of the person who created the policy.
+     It must be a user account: organizations cannot log in;
    - variable `NUGET_API_URL`: `https://api.nuget.org/v3/index.json`.
 
 Brand new package IDs (for example `AllenNeuralDynamics.Video`) are created by their first push, which the policy
-allows; they are then owned by the policy's owner.
+allows; they are then owned by the policy's owner (the organization).
 
 ### Dependencies between groups
 

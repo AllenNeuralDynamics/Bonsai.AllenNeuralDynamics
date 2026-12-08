@@ -140,7 +140,7 @@ jobs:
   # Publish packages to NuGet.org
   # =====================================================================================================================================================================
   # Uses NuGet trusted publishing (OIDC): no API key is stored in the repository.
-  # Requires the "public-release" environment with the NUGET_USER secret (the nuget.org account that owns the
+  # Requires the "public-release" environment with the NUGET_USER secret (nuget.org user name of the person who created the
   # trusted publishing policy) and the NUGET_API_URL variable, plus a matching policy on nuget.org.
   publish-packages-nuget-org:
     name: Publish packages to NuGet.org
