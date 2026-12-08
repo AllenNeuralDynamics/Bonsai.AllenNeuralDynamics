@@ -10,6 +10,10 @@ frame tick is its first input and the images (`IplImage`) its second; the images
   blue, with `OverlayOpacity`. Thresholds are raw pixel values (255 for 8-bit, 65535 for 16-bit images);
   colour images use their gray level.
 - **Status bar:** resolution, pixel format, image rate, zoom, and the value of the pixel under the cursor.
+- **Histogram** (toolbar toggle): a floating panel over the image, draggable by its title, with log or linear
+  counts, the saturation thresholds marked, and the mean and the exact share of pixels at or above `HighThreshold`
+  and at or below `LowThreshold`. Gray images show one histogram, color images B, G and R. It replaces
+  `CameraQcVisualizer`; it is computed at most 10 times a second, only while shown.
 
 ## Several cameras
 

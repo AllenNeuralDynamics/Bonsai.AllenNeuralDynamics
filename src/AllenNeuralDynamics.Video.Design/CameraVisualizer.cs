@@ -96,6 +96,16 @@ namespace AllenNeuralDynamics.Video.Design
         [Description("The opacity of the saturation overlay, from 0 to 1.")]
         public float OverlayOpacity { get; set; } = 0.8f;
 
+        /// <summary>Gets or sets whether the floating histogram is shown over the image.</summary>
+        [Category("Histogram")]
+        [Description("Whether the floating histogram (with mean and saturated pixel shares) is shown over the image.")]
+        public bool ShowHistogram { get; set; }
+
+        /// <summary>Gets or sets whether the histogram counts use a log scale.</summary>
+        [Category("Histogram")]
+        [Description("Whether the histogram counts use a log scale, which shows small peaks (for example a few saturated pixels).")]
+        public bool HistogramLogScale { get; set; } = true;
+
         /// <summary>
         /// Draws the latest of <paramref name="images"/> on every notification of
         /// <paramref name="frames"/>.
@@ -205,6 +215,13 @@ namespace AllenNeuralDynamics.Video.Design
             readonly ImageTexture texture = new ImageTexture();
             readonly ImageTexture overlayTexture = new ImageTexture();
             readonly SaturationOverlay overlay = new SaturationOverlay();
+            readonly ImageHistogram histogram = new ImageHistogram();
+            long histogramFrame = -1;
+            double histogramTime = double.NegativeInfinity;
+            bool hasHistogram;
+            Vector2 panelOffset = new Vector2(float.NaN, float.NaN);
+            Vector2 panelMin;
+            Vector2 panelMax;
             readonly Stopwatch clock = Stopwatch.StartNew();
             IplImage latest;
             long received;
@@ -318,10 +335,10 @@ namespace AllenNeuralDynamics.Video.Design
 
                 // Right-aligned controls with fixed widths, so nothing moves when a value changes.
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
-                var toggle = ImGuiWidgets.FitWidest("Flip H", "Flip V", "Saturation", "Fit") ;
+                var toggle = ImGuiWidgets.FitWidest("Flip H", "Flip V", "Saturation", "Histogram", "Fit");
                 var segment = ImGuiWidgets.FitWidest(RotationLabels);
                 var rotationWidth = 4 * segment + 3 * ImGuiDpi.Px(2f);
-                var total = 3 * toggle + rotationWidth + ImGuiWidgets.FitWidest("Fit") + 4 * spacing;
+                var total = 4 * toggle + rotationWidth + ImGuiWidgets.FitWidest("Fit") + 5 * spacing;
                 ImGui.SameLine(Math.Max(ImGui.GetCursorPosX(), ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - total));
 
                 var flipH = settings.FlipHorizontal;
@@ -343,6 +360,10 @@ namespace AllenNeuralDynamics.Video.Design
                 var saturation = settings.ShowSaturation;
                 if (Toggle("Saturation", ref saturation, toggle)) settings.ShowSaturation = saturation;
                 ImGuiWidgets.Tooltip("Paint pixels at or above the high threshold red, and at or below the low threshold blue.");
+                ImGui.SameLine();
+                var showHistogram = settings.ShowHistogram;
+                if (Toggle("Histogram", ref showHistogram, toggle)) settings.ShowHistogram = showHistogram;
+                ImGuiWidgets.Tooltip("Show a floating histogram over the image, with the mean and the share of saturated pixels.");
                 ImGui.SameLine();
                 ImGui.BeginDisabled(transform.Zoom == 1f && transform.Pan == Vector2.Zero);
                 if (ImGui.Button("Fit", new Vector2(ImGuiWidgets.FitWidest("Fit"), 0))) transform.Reset();
@@ -405,10 +426,14 @@ namespace AllenNeuralDynamics.Video.Design
             {
                 px = py = -1;
                 ImGui.SetCursorScreenPos(regionMin);
+                // The histogram panel is drawn over the image: let its items take the mouse.
+                ImGui.SetNextItemAllowOverlap();
                 ImGui.InvisibleButton("##image", regionSize, ImGuiButtonFlags.MouseButtonLeft);
-                var hovered = ImGui.IsItemHovered();
-                var active = ImGui.IsItemActive();
                 var io = ImGui.GetIO();
+                var panelShown = settings.ShowHistogram && image != null && texture.IsValid;
+                var overPanel = panelShown && io.MousePos.X >= panelMin.X && io.MousePos.Y >= panelMin.Y && io.MousePos.X < panelMax.X && io.MousePos.Y < panelMax.Y;
+                var active = ImGui.IsItemActive();
+                var hovered = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenOverlappedByItem) && !overPanel;
 
                 var draw = ImGui.GetWindowDrawList();
                 var regionMax = regionMin + regionSize;
@@ -458,7 +483,130 @@ namespace AllenNeuralDynamics.Video.Design
                 }
                 draw.PopClipRect();
 
-                return hovered && transform.ScreenToPixel(io.MousePos, imageSize, regionMin, regionSize, out px, out py);
+                var overPixel = hovered && transform.ScreenToPixel(io.MousePos, imageSize, regionMin, regionSize, out px, out py);
+                if (panelShown) DrawHistogramPanel(image, regionMin, regionSize);
+                return overPixel;
+            }
+
+            void UpdateHistogram(IplImage image, long count)
+            {
+                // At most 10 times a second, and only for a new image: cheap even for fast cameras.
+                var now = clock.Elapsed.TotalSeconds;
+                if (count == histogramFrame || now - histogramTime < 0.1) return;
+                hasHistogram = histogram.Compute(image, settings.LowThreshold, settings.HighThreshold);
+                histogramFrame = count;
+                histogramTime = now;
+            }
+
+            void DrawHistogramPanel(IplImage image, Vector2 regionMin, Vector2 regionSize)
+            {
+                UpdateHistogram(image, Received);
+                var io = ImGui.GetIO();
+                var draw = ImGui.GetWindowDrawList();
+                var margin = ImGuiDpi.Px(10f);
+                var pad = ImGuiDpi.Px(8f);
+                var width = Math.Max(ImGuiDpi.Px(240f), Math.Min(ImGuiDpi.Px(420f), regionSize.X * 0.35f));
+                var lineHeight = ImGui.GetTextLineHeight();
+                var height = width * 0.5f + 2 * lineHeight + 3 * pad;
+                var size = new Vector2(Math.Min(width, regionSize.X - 2 * margin), Math.Min(height, regionSize.Y - 2 * margin));
+                if (size.X < ImGuiDpi.Px(120f) || size.Y < ImGuiDpi.Px(80f)) return;
+
+                // Anchored to the top-right corner of the image area until moved.
+                if (float.IsNaN(panelOffset.X)) panelOffset = new Vector2(-margin - size.X, margin);
+                var regionMax = regionMin + regionSize;
+                var pos = new Vector2(regionMax.X + panelOffset.X, regionMin.Y + panelOffset.Y);
+                pos = Vector2.Clamp(pos, regionMin, Vector2.Max(regionMin, regionMax - size));
+                panelMin = pos;
+                panelMax = pos + size;
+
+                ImGui.PushID("histogram");
+                draw.AddRectFilled(panelMin, panelMax, ImGui.ColorConvertFloat4ToU32(new Vector4(0.08f, 0.085f, 0.1f, 0.9f)), ImGuiDpi.Px(8f));
+                draw.AddRect(panelMin, panelMax, ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.25f), ImGuiDpi.Px(8f));
+
+                // Header: drag handle, scale toggle and close button, all fixed sizes.
+                var buttonHeight = ImGui.GetFrameHeight();
+                var close = buttonHeight;
+                var scale = ImGuiWidgets.FitWidest("Linear", "Log");
+                var header = new Vector2(size.X - 2 * pad - close - scale - ImGuiDpi.Px(4f), buttonHeight);
+                ImGui.SetCursorScreenPos(pos + new Vector2(pad, pad));
+                ImGui.InvisibleButton("##drag", Vector2.Max(header, new Vector2(1, 1)));
+                if (ImGui.IsItemActive() && ImGui.IsMouseDragging(ImGuiMouseButton.Left, 0f))
+                {
+                    var moved = Vector2.Clamp(pos + io.MouseDelta, regionMin, Vector2.Max(regionMin, regionMax - size));
+                    panelOffset = new Vector2(moved.X - regionMax.X, moved.Y - regionMin.Y);
+                }
+                if (ImGui.IsItemHovered()) ImGui.SetMouseCursor(ImGuiMouseCursor.ResizeAll);
+                draw.AddText(pos + new Vector2(pad, pad + (buttonHeight - lineHeight) / 2), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.Muted), "Histogram");
+
+                ImGui.SetCursorScreenPos(new Vector2(panelMax.X - pad - close - ImGuiDpi.Px(4f) - scale, pos.Y + pad));
+                if (ImGui.Button(settings.HistogramLogScale ? "Log##scale" : "Linear##scale", new Vector2(scale, buttonHeight))) settings.HistogramLogScale = !settings.HistogramLogScale;
+                ImGuiWidgets.Tooltip("Switch between log and linear counts.");
+                ImGui.SetCursorScreenPos(new Vector2(panelMax.X - pad - close, pos.Y + pad));
+                if (ImGui.Button("×##close", new Vector2(close, buttonHeight))) settings.ShowHistogram = false;
+                ImGuiWidgets.Tooltip("Hide the histogram.");
+
+                var plotMin = new Vector2(pos.X + pad, pos.Y + 2 * pad + buttonHeight);
+                var plotMax = new Vector2(panelMax.X - pad, panelMax.Y - 2 * pad - lineHeight);
+                if (hasHistogram && plotMax.Y > plotMin.Y) DrawHistogram(draw, image, plotMin, plotMax);
+
+                var readout = !hasHistogram
+                    ? "No histogram for this pixel format"
+                    : string.Format(CultureInfo.InvariantCulture, "mean {0}   ≥ high {1:0.00}%   ≤ low {2:0.00}%",
+                        FormatLevel(histogram.Mean, image.Depth), histogram.HighFraction * 100, histogram.LowFraction * 100);
+                draw.AddText(new Vector2(pos.X + pad, panelMax.Y - pad - lineHeight), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.Muted), readout);
+                ImGui.PopID();
+            }
+
+            void DrawHistogram(ImDrawListPtr draw, IplImage image, Vector2 min, Vector2 max)
+            {
+                var plot = max - min;
+                draw.AddRectFilled(min, max, ImGui.ColorConvertFloat4ToU32(new Vector4(0.04f, 0.04f, 0.05f, 1f)), ImGuiDpi.Px(4f));
+                var peak = histogram.Peak;
+                if (peak <= 0) return;
+                var log = settings.HistogramLogScale;
+                var logPeak = Math.Log10(1 + peak);
+                var binWidth = plot.X / ImageHistogram.Bins;
+                Func<float, float> heightOf = count => (float)(log ? Math.Log10(1 + count) / logPeak : count / peak) * plot.Y;
+
+                if (histogram.Channels == 1)
+                {
+                    var color = ImGuiWidgets.WithAlpha(new Vector4(0.85f, 0.87f, 0.9f, 1f), 0.85f);
+                    var counts = histogram.Counts(0);
+                    for (int i = 0; i < ImageHistogram.Bins; i++)
+                    {
+                        var h = heightOf(counts[i]);
+                        if (h <= 0) continue;
+                        draw.AddRectFilled(new Vector2(min.X + i * binWidth, max.Y - h), new Vector2(min.X + (i + 1) * binWidth, max.Y), color);
+                    }
+                }
+                else
+                {
+                    // B, G, R as lines.
+                    var colors = new[] { new Vector4(0.35f, 0.55f, 1f, 1f), new Vector4(0.35f, 0.9f, 0.45f, 1f), new Vector4(1f, 0.4f, 0.4f, 1f) };
+                    for (int c = 0; c < 3; c++)
+                    {
+                        var counts = histogram.Counts(c);
+                        var color = ImGuiWidgets.WithAlpha(colors[c], 0.9f);
+                        var previous = new Vector2(min.X + binWidth / 2, max.Y - heightOf(counts[0]));
+                        for (int i = 1; i < ImageHistogram.Bins; i++)
+                        {
+                            var point = new Vector2(min.X + (i + 0.5f) * binWidth, max.Y - heightOf(counts[i]));
+                            draw.AddLine(previous, point, color, ImGuiDpi.Px(1.25f));
+                            previous = point;
+                        }
+                    }
+                }
+
+                // The saturation thresholds, as on the image.
+                var lowX = min.X + (ImageHistogram.BinOf(settings.LowThreshold, image.Depth) + 0.5f) * binWidth;
+                var highX = min.X + (ImageHistogram.BinOf(settings.HighThreshold, image.Depth) + 0.5f) * binWidth;
+                draw.AddLine(new Vector2(lowX, min.Y), new Vector2(lowX, max.Y), ImGuiWidgets.WithAlpha(new Vector4(0.45f, 0.6f, 1f, 1f), 0.8f), ImGuiDpi.Px(1f));
+                draw.AddLine(new Vector2(highX, min.Y), new Vector2(highX, max.Y), ImGuiWidgets.WithAlpha(new Vector4(1f, 0.45f, 0.45f, 1f), 0.8f), ImGuiDpi.Px(1f));
+            }
+
+            static string FormatLevel(double value, IplDepth depth)
+            {
+                return value.ToString(depth == IplDepth.F32 ? "0.000" : "0.0", CultureInfo.InvariantCulture);
             }
 
             void DrawStatus(IplImage image, bool hoveredPixel, int px, int py)

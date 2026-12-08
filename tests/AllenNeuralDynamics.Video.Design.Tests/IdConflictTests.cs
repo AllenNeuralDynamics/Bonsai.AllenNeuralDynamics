@@ -29,7 +29,7 @@ namespace AllenNeuralDynamics.Video.Design.Tests
         {
             var ticks = new Subject<int>();
             using (var gui = new HeadlessImGui())
-            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true }))
+            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true, ShowHistogram = true }))
             {
                 Assert.Empty(gui.FindIdConflicts(() => ticks.OnNext(0)));
             }
@@ -41,7 +41,7 @@ namespace AllenNeuralDynamics.Video.Design.Tests
             var ticks = new Subject<int>();
             using (var gui = new HeadlessImGui())
             using (Picker(ticks, new CameraVisualizer()))
-            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true }))
+            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true, ShowHistogram = true }))
             {
                 Assert.Empty(gui.FindIdConflicts(() => ticks.OnNext(0)));
             }

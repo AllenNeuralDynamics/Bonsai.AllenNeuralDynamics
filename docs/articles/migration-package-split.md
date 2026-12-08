@@ -43,8 +43,8 @@ shader names, etc.).
 | `AllenNeuralDynamics.Core:RenderResources.bonsai` | `AllenNeuralDynamics.Rendering:RenderResources.bonsai` |
 | `AllenNeuralDynamics.Core:Shaders.DisplayColorAdjustments.frag` | `AllenNeuralDynamics.Rendering:Shaders.DisplayColorAdjustments.frag` |
 | `AllenNeuralDynamics.Core:Shaders.ScaledTexturedModel.frag` | `AllenNeuralDynamics.Rendering:Shaders.ScaledTexturedModel.frag` |
-| `AllenNeuralDynamics.Core.Design:CameraQcVisualizer.bonsai` | `AllenNeuralDynamics.Video.Design:CameraQcVisualizer.bonsai` |
-| `AllenNeuralDynamics.Core.Design:SpinnakerCameraControllerVisualizer.bonsai` | `AllenNeuralDynamics.Video.Design:SpinnakerCameraControllerVisualizer.bonsai` |
+| `AllenNeuralDynamics.Core.Design:CameraQcVisualizer.bonsai` | Removed. Use `CameraVisualizer` with **Histogram** on; the reference-image blend is gone. |
+| `AllenNeuralDynamics.Core.Design:SpinnakerCameraControllerVisualizer.bonsai` | Removed. Connect `CamerasStream` to `CameraVisualizer` (it has a camera picker). |
 | `AllenNeuralDynamics.AindManipulator:AindManipulatorGui.bonsai` | Removed. Use `CreateManipulatorChannel` + `ConnectManipulatorChannel` + `AindManipulatorVisualizer` (see [AindManipulator](aind-manipulator.md)). |
 
 ### Operators and visualizers (XML namespaces)
@@ -58,10 +58,10 @@ the prefix (`p1:FfmpegVideoWriter`). The prefix is also used for the type's prop
 |---|---|---|
 | `AindSpinnakerCapture` | `AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core` | `AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video` |
 | `FfmpegVideoWriter` | `AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core` | `AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video` |
-| `AddImageWeighted` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
-| `IplImageRotateVisualizer` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
-| `IplImageSaturationVisualizer` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
-| `IplImageSaturationVisualizerBuilder` | `AllenNeuralDynamics.VrForaging;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
+| `AddImageWeighted` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | Removed (the reference-image blend of the QC view is gone). |
+| `IplImageRotateVisualizer` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | Removed. Use `CameraVisualizer` (see [Video - ImGui camera visualizer](video-imgui.md)). Flips and rotation are in its toolbar. |
+| `IplImageSaturationVisualizer` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | Removed. Use `CameraVisualizer` (see [Video - ImGui camera visualizer](video-imgui.md)). Saturation is in its toolbar. |
+| `IplImageSaturationVisualizerBuilder` | `AllenNeuralDynamics.VrForaging;assembly=AllenNeuralDynamics.Core.Design` | Removed. Use `CameraVisualizer` (see [Video - ImGui camera visualizer](video-imgui.md)). |
 
 For each workflow file and each prefix that points to an old namespace above:
 
@@ -80,8 +80,8 @@ To find the uses of a prefix: search for `"p1:` (in `xsi:type` and `TypeArgument
 | Old | New |
 |---|---|
 | `using AllenNeuralDynamics.Core;` for `AindSpinnakerCapture`, `FfmpegVideoWriter` | `using AllenNeuralDynamics.Video;` |
-| `using AllenNeuralDynamics.Core.Design;` for `AddImageWeighted`, `IplImageRotateVisualizer`, `IplImageSaturationVisualizer` | `using AllenNeuralDynamics.Video.Design;` |
-| `using AllenNeuralDynamics.VrForaging;` for `IplImageSaturationVisualizerBuilder` | `using AllenNeuralDynamics.Video.Design;` |
+| `using AllenNeuralDynamics.Core.Design;` for `AddImageWeighted`, `IplImageRotateVisualizer`, `IplImageSaturationVisualizer` | Removed; use `CameraVisualizer` (`using AllenNeuralDynamics.Video.Design;`). |
+| `using AllenNeuralDynamics.VrForaging;` for `IplImageSaturationVisualizerBuilder` | Removed; use `CameraVisualizer`. |
 
 Package references in `.csproj` files:
 
@@ -108,11 +108,11 @@ If a workflow uses them directly, add them to the Bonsai environment:
 |---|---|
 | `Bonsai.Spinnaker` | `AllenNeuralDynamics.Video` |
 | `Bonsai.Vision` | `AllenNeuralDynamics.Video`, `AllenNeuralDynamics.Rendering` |
-| `Bonsai.Vision.Design` | `AllenNeuralDynamics.Video.Design` |
+| `Bonsai.Vision.Design` | Nothing (add directly if used) |
 | `BonVision` (and `Bonsai.Shaders`) | `AllenNeuralDynamics.Rendering` |
 | `Hexa.NET.ImGui`, `Hexa.NET.ImGui.Backends`, `Hexa.NET.ImPlot`, `OpenTK.GLControl` | Nothing (add directly if used) |
 | `MathNet.Numerics` | Nothing (add directly if used) |
-| `Bonsai.Gui` | `AllenNeuralDynamics.AindManipulator.Design`, `AllenNeuralDynamics.Video.Design` |
+| `Bonsai.Gui` | Nothing (add directly if used) |
 
 `AllenNeuralDynamics.Core` now references `Bonsai.System` directly (it used to come through `Bonsai.Vision`).
 
