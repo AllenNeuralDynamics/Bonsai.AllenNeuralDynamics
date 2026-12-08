@@ -8,6 +8,8 @@
     href: core-logging.md
   - name: Core ImGui visualizers
     href: core-imgui.md
+  - name: Video ImGui camera visualizer
+    href: video-imgui.md
   - name: Harp Utilities
     href: harp-utils.md
   - name: LicketySplitLickDetector

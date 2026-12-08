@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
   <PropertyGroup>
     <UseWindowsForms>true</UseWindowsForms>
     <Title>AllenNeuralDynamics.Video.Design</Title>
@@ -6,7 +6,12 @@
     <PackageTags>Bonsai Rx Video Camera AllenNeuralDynamics</PackageTags>
     <TargetFramework>net472</TargetFramework>
     <PackageGroup>video</PackageGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AllenNeuralDynamics.Video.Design.Tests" />
+  </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="**\*.bonsai" />
