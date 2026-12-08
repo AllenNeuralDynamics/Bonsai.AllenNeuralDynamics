@@ -24,7 +24,8 @@ The visualizer is built so that a fast camera (hundreds of frames per second) is
 - Only the latest image is kept; earlier ones are released as soon as a newer one arrives.
 - At most one image is uploaded to the GPU per UI frame (the latest), so the UI rate, not the camera
   rate, sets the cost. Images in between are skipped on purpose.
-- The saturation overlay is computed on the UI thread, only when the image or the thresholds changed.
+- The saturation overlay is a fragment shader on the GPU (as in the previous WinForms visualizer): zero CPU
+  work per pixel and no extra buffers. If the shader cannot be built on a machine, a CPU overlay is used instead.
 
 Because the image is not copied, a producer that overwrites one buffer in place can show a partly
 updated frame (never a crash). Cameras that deliver a new buffer per frame, such as `AindSpinnakerCapture`, are not affected.

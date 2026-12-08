@@ -182,7 +182,9 @@ namespace AllenNeuralDynamics.Video.Design
                     texture.Upload(image);
                     uploaded = count;
                 }
-                if (image != null && settings.ShowSaturation) UpdateOverlay(image, count);
+                // The overlay is a shader on the image draw (no per-pixel CPU work); the CPU
+                // overlay is only a fallback if the shader cannot be built.
+                if (image != null && settings.ShowSaturation && !SaturationShader.IsAvailable) UpdateOverlay(image, count);
 
                 var hoveredPixel = DrawImage(image, regionMin, regionSize, out var px, out var py);
                 ImGui.SetCursorScreenPos(new Vector2(regionMin.X, regionMin.Y + regionSize.Y));
@@ -322,10 +324,19 @@ namespace AllenNeuralDynamics.Video.Design
                 var tr = new Vector2(max.X, min.Y);
                 var br = max;
                 var bl = new Vector2(min.X, max.Y);
-                draw.AddImageQuad(texture.Reference, tl, tr, br, bl, uvTL, uvTR, uvBR, uvBL, white);
-                if (settings.ShowSaturation && overlayTexture.IsValid)
+                if (settings.ShowSaturation && SaturationShader.IsAvailable)
                 {
-                    draw.AddImageQuad(overlayTexture.Reference, tl, tr, br, bl, uvTL, uvTR, uvBR, uvBL, white);
+                    var parameters = SaturationShader.Normalize(settings.LowThreshold, settings.HighThreshold, settings.OverlayOpacity,
+                        SaturationOverlay.FullScale(image.Depth), integer: image.Depth != IplDepth.F32);
+                    SaturationShader.AddImageQuad(draw, texture.Reference, parameters, tl, tr, br, bl, uvTL, uvTR, uvBR, uvBL, white);
+                }
+                else
+                {
+                    draw.AddImageQuad(texture.Reference, tl, tr, br, bl, uvTL, uvTR, uvBR, uvBL, white);
+                    if (settings.ShowSaturation && overlayTexture.IsValid)
+                    {
+                        draw.AddImageQuad(overlayTexture.Reference, tl, tr, br, bl, uvTL, uvTR, uvBR, uvBL, white);
+                    }
                 }
                 draw.PopClipRect();
 
@@ -342,7 +353,8 @@ namespace AllenNeuralDynamics.Video.Design
                 }
                 var info = string.Format(CultureInfo.InvariantCulture, "{0} × {1}   {2}   {3,5:F1} fps   {4,4:F0}%",
                     image.Width, image.Height, FormatKind(image), rate, transform.Zoom * 100);
-                ImGui.TextColored(ImGuiWidgets.Muted, info);
+                // Unformatted: the zoom ends with "%", which TextColored would drop.
+                ImGuiWidgets.ColoredText(ImGuiWidgets.Muted, info);
 
                 // The readout keeps its place (right-aligned, fixed width) as the cursor moves.
                 var readoutWidth = ImGui.CalcTextSize("x 00000  y 00000   000000, 000000, 000000").X;

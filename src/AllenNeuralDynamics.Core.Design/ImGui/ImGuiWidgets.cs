@@ -92,9 +92,21 @@ namespace AllenNeuralDynamics.Core.Design
         {
             ImGui.PushStyleColor(ImGuiCol.ChildBg, TileColor);
             ImGui.BeginChild(id, size, ImGuiChildFlags.AlwaysUseWindowPadding, ImGuiWindowFlags.NoScrollbar);
-            ImGui.TextColored(Muted, label);
-            ImGui.TextColored(valueColor, value);
+            ColoredText(Muted, label);
+            ColoredText(valueColor, value);
             ImGui.EndChild();
+            ImGui.PopStyleColor();
+        }
+
+        /// <summary>
+        /// Draws <paramref name="text"/> in <paramref name="color"/> as is. Unlike
+        /// <c>ImGui.TextColored</c>, the text is not a printf format, so "%" and other format
+        /// characters in values are shown unchanged.
+        /// </summary>
+        public static void ColoredText(Vector4 color, string text)
+        {
+            ImGui.PushStyleColor(ImGuiCol.Text, color);
+            ImGui.TextUnformatted(text ?? string.Empty);
             ImGui.PopStyleColor();
         }
 
