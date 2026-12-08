@@ -139,13 +139,18 @@ jobs:
   # =====================================================================================================================================================================
   # Publish packages to NuGet.org
   # =====================================================================================================================================================================
-  # Requires the "public-release" environment with the NUGET_API_KEY secret and the NUGET_API_URL variable.
+  # Uses NuGet trusted publishing (OIDC): no API key is stored in the repository.
+  # Requires the "public-release" environment with the NUGET_USER secret (the nuget.org account that owns the
+  # trusted publishing policy) and the NUGET_API_URL variable, plus a matching policy on nuget.org.
   publish-packages-nuget-org:
     name: Publish packages to NuGet.org
     runs-on: ubuntu-latest
     environment: public-release
     needs: build
     if: github.event_name == 'release'
+    permissions:
+      # Needed for NuGet trusted publishing (OIDC token)
+      id-token: write
     steps:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
@@ -158,8 +163,14 @@ jobs:
           name: Packages
           path: artifacts/packages/
 
+      - name: Log in to NuGet.org with OIDC
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: ${{secrets.NUGET_USER}}
+
       - name: Push to NuGet.org
-        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key ${{secrets.NUGET_API_KEY}} --source ${{vars.NUGET_API_URL}}
+        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source ${{vars.NUGET_API_URL}}
         env:
           # This is a workaround for https://github.com/NuGet/Home/issues/9775
           DOTNET_SYSTEM_NET_HTTP_USESOCKETSHTTPHANDLER: 0
