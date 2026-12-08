@@ -79,6 +79,40 @@ namespace AllenNeuralDynamics.AindManipulator.Tests
         }
 
         [Fact]
+        public void AxisPastALimitIsNotPulledBack()
+        {
+            // Pushing further out holds the axis where it is; pushing back towards the limits moves it.
+            var outward = new JogController { MaxSpeed = 1, Lead = 10 }.Update(State(x: 5, min: 0, max: 1), Speed(x: 1), 1);
+            Assert.Equal(5, outward.Position.X);
+            var inward = new JogController { MaxSpeed = 1, Lead = 10 }.Update(State(x: 5, min: 0, max: 1), Speed(x: -1), 1);
+            Assert.Equal(4, inward.Position.X, 6);
+        }
+
+        [Fact]
+        public void DisabledAxesDoNotMove()
+        {
+            var calibration = new AindManipulatorCalibration
+            {
+                AxisConfiguration = new List<AxisConfiguration> { new AxisConfiguration { Axis = Axis.X, MinLimit = -10, MaxLimit = 10 } }
+            };
+            var state = new ManipulatorState(new ManipulatorPosition(), false, true, false, calibration);
+            var jog = new JogController { MaxSpeed = 1, Lead = 10 };
+            Assert.Null(jog.Update(state, Speed(y2: 1), 1));
+            var command = jog.Update(state, Speed(x: 1, y2: 1), 1);
+            Assert.Equal(1, command.Position.X, 6);
+            Assert.Equal(0, command.Position.Y2);
+        }
+
+        [Fact]
+        public void InvalidLimitsAreReported()
+        {
+            var state = State(min: 5, max: 5);
+            Assert.True(state.HasInvalidLimits(Axis.X));
+            Assert.False(state.TryGetLimits(Axis.X, out _, out _));
+            Assert.False(State().HasInvalidLimits(Axis.X));
+        }
+
+        [Fact]
         public void ReleaseStopsOnce()
         {
             var jog = new JogController();

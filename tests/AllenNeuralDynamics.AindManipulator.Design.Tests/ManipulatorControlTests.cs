@@ -94,6 +94,55 @@ namespace AllenNeuralDynamics.AindManipulator.Design.Tests
             Assert.True(control.CanMove(State()));
         }
 
+        static ManipulatorState Limited(double x, params Axis[] axes)
+        {
+            var calibration = new AindManipulatorCalibration
+            {
+                AxisConfiguration = axes.Select(axis => new AxisConfiguration { Axis = axis, MinLimit = 0, MaxLimit = 1 }).ToList()
+            };
+            return new ManipulatorState(new ManipulatorPosition { X = x }, false, true, false, calibration);
+        }
+
+        [Fact]
+        public void StepStopsAtTheLimit()
+        {
+            var control = new ManipulatorControl { StepSize = 0.5 };
+            Assert.Equal(0.2, control.Step(Limited(0.8, Axis.X), Axis.X, +1).Position.X, 6);
+            Assert.Null(control.Step(Limited(1, Axis.X), Axis.X, +1));
+            Assert.False(control.CanStep(Limited(1, Axis.X), Axis.X, +1));
+            Assert.Equal(-0.5, control.Step(Limited(1, Axis.X), Axis.X, -1).Position.X, 6);
+        }
+
+        [Fact]
+        public void DisabledAxesDoNotStep()
+        {
+            var control = new ManipulatorControl();
+            var state = Limited(0.5, Axis.X);
+            Assert.False(state.IsEnabled(Axis.Y2));
+            Assert.Null(control.Step(state, Axis.Y2, +1));
+        }
+
+        [Fact]
+        public void DrawsDisabledAxesAndBadCalibrations()
+        {
+            var panel = new AindManipulatorVisualizer.ManipulatorPanel(new AindManipulatorVisualizer());
+            var channel = new ManipulatorChannel("ignored");
+            using (var gui = new HeadlessImGui())
+            {
+                channel.Publish(Limited(0.5, Axis.X));
+                gui.Frames(2, () => Assert.Empty(panel.Draw(channel, true)));
+                channel.Publish(Limited(5, Axis.Y1, Axis.Z));
+                gui.Frames(2, () => Assert.Empty(panel.Draw(channel, true)));
+                var invalid = new AindManipulatorCalibration
+                {
+                    AxisConfiguration = new List<AxisConfiguration> { new AxisConfiguration { Axis = Axis.X, MinLimit = 2, MaxLimit = 1 } }
+                };
+                channel.Publish(new ManipulatorState(new ManipulatorPosition(), false, true, false, invalid));
+                gui.Frames(2, () => Assert.Empty(panel.Draw(channel, true)));
+                Assert.Empty(gui.Errors);
+            }
+        }
+
         [Fact]
         public void ClosingTheVisualizerStopsAJog()
         {

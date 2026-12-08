@@ -119,6 +119,38 @@ namespace AllenNeuralDynamics.AindManipulator
             max = config?.MaxLimit ?? 0;
             return config != null && max > min;
         }
+
+        /// <summary>Gets whether <paramref name="axis"/> is configured in the calibration (enabled).</summary>
+        public bool IsEnabled(Axis axis) => Axes.Contains(axis);
+
+        /// <summary>
+        /// Gets whether the calibration configures <paramref name="axis"/> with limits that are
+        /// not a valid range (max not greater than min). Such an axis moves without limits.
+        /// </summary>
+        public bool HasInvalidLimits(Axis axis)
+        {
+            var config = Calibration?.AxisConfiguration?.FirstOrDefault(c => c.Axis == axis);
+            return config != null && !(config.MaxLimit > config.MinLimit);
+        }
+
+        /// <summary>Gets whether <paramref name="value"/> is within the limits of <paramref name="axis"/> (true when it has none).</summary>
+        public bool IsWithinLimits(Axis axis, double value)
+        {
+            return !TryGetLimits(axis, out var min, out var max) || (value >= min && value <= max);
+        }
+
+        /// <summary>
+        /// Clamps a target for <paramref name="axis"/> so that motion from <paramref name="position"/>
+        /// never goes further past a limit. An axis already outside its limits may move back
+        /// towards them but is never pulled there.
+        /// </summary>
+        public double ClampToLimits(Axis axis, double position, double target)
+        {
+            if (!TryGetLimits(axis, out var min, out var max)) return target;
+            var lower = Math.Min(min, position);
+            var upper = Math.Max(max, position);
+            return Math.Max(lower, Math.Min(upper, target));
+        }
     }
 
     /// <summary>

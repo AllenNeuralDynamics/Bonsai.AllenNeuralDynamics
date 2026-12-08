@@ -101,7 +101,7 @@ namespace AllenNeuralDynamics.Core.Design
         /// <summary>Shows <paramref name="text"/> as a tooltip when the previous item is hovered.</summary>
         public static void Tooltip(string text)
         {
-            if (!string.IsNullOrEmpty(text) && ImGui.IsItemHovered(ImGuiHoveredFlags.DelayShort))
+            if (!string.IsNullOrEmpty(text) && ImGui.IsItemHovered(ImGuiHoveredFlags.DelayShort | ImGuiHoveredFlags.AllowWhenDisabled))
             {
                 ImGui.SetTooltip(text);
             }

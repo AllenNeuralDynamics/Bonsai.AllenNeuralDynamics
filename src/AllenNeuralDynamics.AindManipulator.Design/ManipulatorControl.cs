@@ -80,14 +80,30 @@ namespace AllenNeuralDynamics.AindManipulator.Design
 
         /// <summary>
         /// Returns the command that moves <paramref name="axis"/> by one step in
-        /// <paramref name="direction"/> (+1 or -1), or null when motion is not allowed.
+        /// <paramref name="direction"/> (+1 or -1), or null when motion is not allowed. A step
+        /// that would cross a limit stops at the limit; at (or past) the limit it is null.
+        /// Disabled axes never step.
         /// </summary>
         public ManipulatorCommand Step(ManipulatorState state, Axis axis, int direction)
         {
-            if (!CanMove(state) || direction == 0) return null;
+            if (!CanStep(state, axis, direction)) return null;
+            var position = state.Position[axis];
+            var target = state.ClampToLimits(axis, position, position + Math.Sign(direction) * StepSize);
             var offset = new ManipulatorPosition();
-            offset[axis] = Math.Sign(direction) * StepSize;
+            offset[axis] = target - position;
             return ManipulatorCommand.MoveBy(offset);
+        }
+
+        /// <summary>
+        /// Gets whether a step of <paramref name="axis"/> in <paramref name="direction"/> would
+        /// move it: motion is allowed, the axis is enabled and not at the limit in that direction.
+        /// </summary>
+        public bool CanStep(ManipulatorState state, Axis axis, int direction)
+        {
+            if (!CanMove(state) || direction == 0 || !state.IsEnabled(axis)) return false;
+            var position = state.Position[axis];
+            var target = state.ClampToLimits(axis, position, position + Math.Sign(direction) * StepSize);
+            return Math.Abs(target - position) > 1e-9;
         }
 
         /// <summary>Stops any jog in progress. Returns the Stop command, or null.</summary>

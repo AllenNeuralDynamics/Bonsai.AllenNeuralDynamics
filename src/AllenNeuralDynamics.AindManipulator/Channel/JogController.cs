@@ -15,14 +15,13 @@ namespace AllenNeuralDynamics.AindManipulator
     /// <para>
     /// The target never leads the measured position by more than <see cref="Lead"/> seconds of
     /// travel, so if updates stop (for example, the UI freezes) the motor coasts at most that far.
-    /// Targets are clamped to the axis limits of the calibration. Releasing (all speeds zero)
+    /// Only the axes of the calibration move. Targets never go past the axis limits; an axis
+    /// already outside its limits can only move back towards them. Releasing (all speeds zero)
     /// returns one Stop command.
     /// </para>
     /// </remarks>
     public sealed class JogController
     {
-        static readonly Axis[] Axes = { Axis.X, Axis.Y1, Axis.Y2, Axis.Z };
-
         ManipulatorPosition target;
         double sinceSend;
         double maxSpeed = 0.5;
@@ -65,7 +64,7 @@ namespace AllenNeuralDynamics.AindManipulator
         /// <returns>The command to send, or null.</returns>
         public ManipulatorCommand Update(ManipulatorState state, ManipulatorPosition speeds, double elapsed)
         {
-            if (state == null || speeds is null || !HasSpeed(speeds)) return Release();
+            if (state == null || speeds is null || !HasSpeed(state, speeds)) return Release();
 
             elapsed = Math.Max(0, elapsed);
             var first = target is null;
@@ -75,18 +74,14 @@ namespace AllenNeuralDynamics.AindManipulator
             }
 
             var maxLead = MaxSpeed * Lead;
-            foreach (var axis in Axes)
+            foreach (var axis in state.Axes)
             {
                 var speed = Math.Max(-1, Math.Min(1, speeds[axis]));
                 if (speed == 0) continue;
                 var position = state.Position[axis];
                 var next = target[axis] + speed * MaxSpeed * elapsed;
                 next = Math.Max(position - maxLead, Math.Min(position + maxLead, next));
-                if (state.TryGetLimits(axis, out var min, out var max))
-                {
-                    next = Math.Max(min, Math.Min(max, next));
-                }
-                target[axis] = next;
+                target[axis] = state.ClampToLimits(axis, position, next);
             }
 
             sinceSend += elapsed;
@@ -104,9 +99,14 @@ namespace AllenNeuralDynamics.AindManipulator
             return ManipulatorCommand.Stop();
         }
 
-        static bool HasSpeed(ManipulatorPosition speeds)
+        // Only enabled axes count: a speed on a disabled axis is ignored.
+        static bool HasSpeed(ManipulatorState state, ManipulatorPosition speeds)
         {
-            return speeds.X != 0 || speeds.Y1 != 0 || speeds.Y2 != 0 || speeds.Z != 0;
+            foreach (var axis in state.Axes)
+            {
+                if (speeds[axis] != 0) return true;
+            }
+            return false;
         }
     }
 }

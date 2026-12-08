@@ -87,7 +87,8 @@ The controls:
   How far a control is pushed sets the speed, up to the selected max speed (0.1, 0.5 or 2 mm/s).
 - **Step buttons** (- / +) next to each axis position move that axis by the selected step (0.01, 0.1 or 1 mm) per click.
 - **Go to init**, and **Move to…** (pre-filled with the current position; warns when a target is outside the axis limits).
-- Axes the calibration does not list are hidden.
+- **Disabled axes:** axes the calibration does not list in `AxisConfiguration` are shown greyed out as *Disabled* and never move.
+- **Limits** (`MinLimit`/`MaxLimit`, in mm) are enforced by the UI: jogging and the step buttons stop at a limit (an axis already outside its limits can only move back towards them), **Move to…** refuses targets outside the limits, and **Go to init** is disabled when the initial position is outside them. A bar under each position shows where the axis is between its limits; invalid limits (max not greater than min) are flagged with a dashed warning line.
 
 Jogging streams absolute moves (`MoveTo`) about every 50 ms. Each target is at most `Lead`
 seconds of travel (0.3 s by default) ahead of the measured position and is clamped to the axis

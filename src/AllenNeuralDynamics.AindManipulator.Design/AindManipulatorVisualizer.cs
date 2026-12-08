@@ -104,6 +104,8 @@ namespace AllenNeuralDynamics.AindManipulator.Design
             static readonly string[] StepLabels = { "0.01", "0.1", "1" };
             static readonly string[] LinkLabels = { "Linked", "Independent" };
             static readonly Vector4 ValueColor = new Vector4(0.93f, 0.94f, 0.96f, 1f);
+            static readonly Vector4 Faded = new Vector4(0.60f, 0.63f, 0.66f, 0.45f);
+            static readonly Axis[] AllAxes = { Axis.X, Axis.Y1, Axis.Y2, Axis.Z };
 
             readonly AindManipulatorVisualizer settings;
             readonly ManipulatorControl control = new ManipulatorControl();
@@ -152,8 +154,13 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                     X = stick.X,
                     Z = stick.Y,
                     Y1 = throttle1,
-                    Y2 = yoked ? throttle1 : throttle2
+                    Y2 = yoked && state != null && state.IsEnabled(Axis.Y1) ? throttle1 : throttle2
                 };
+                // Disabled axes never move (the jog controller ignores them too).
+                foreach (var axis in AllAxes)
+                {
+                    if (state == null || !state.IsEnabled(axis)) deflection[axis] = 0;
+                }
                 var motion = new List<ManipulatorCommand>();
                 control.Update(state, deflection, elapsed, motion);
                 commands.InsertRange(0, motion);
@@ -275,25 +282,31 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                     ImGui.TableSetupColumn("axis", ImGuiTableColumnFlags.WidthFixed, ImGuiWidgets.FitWidest("Y2"));
                     ImGui.TableSetupColumn("value", ImGuiTableColumnFlags.WidthStretch);
                     ImGui.TableSetupColumn("step", ImGuiTableColumnFlags.WidthFixed, 2 * buttonSize + ImGui.GetStyle().ItemSpacing.X);
-                    foreach (var axis in state.Axes)
+                    // Every axis gets a row, so the layout is the same on every rig; axes the
+                    // calibration does not configure are shown disabled.
+                    foreach (var axis in AllAxes)
                     {
+                        var enabled = state.IsEnabled(axis);
                         ImGui.PushID(axis.ToString());
                         ImGui.TableNextRow(ImGuiTableRowFlags.None, buttonSize + ImGuiDpi.Px(10f));
                         ImGui.TableNextColumn();
                         ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ImGuiDpi.Px(4f));
-                        ImGui.TextColored(ImGuiWidgets.Muted, axis.ToString());
+                        ImGui.TextColored(enabled ? ImGuiWidgets.Muted : Faded, axis.ToString());
 
                         ImGui.TableNextColumn();
-                        DrawAxisValue(state, axis, buttonSize);
+                        if (enabled) DrawAxisValue(state, axis, buttonSize);
+                        else DrawDisabledAxis(buttonSize);
 
                         ImGui.TableNextColumn();
-                        ImGui.BeginDisabled(!canMove);
+                        ImGui.BeginDisabled(!control.CanStep(state, axis, -1));
                         if (ImGui.Button("-##down", new Vector2(buttonSize, buttonSize))) Add(control.Step(state, axis, -1));
-                        ImGuiWidgets.Tooltip($"Move {axis} by -{FormatNumber(settings.StepSize)} mm");
-                        ImGui.SameLine();
-                        if (ImGui.Button("+##up", new Vector2(buttonSize, buttonSize))) Add(control.Step(state, axis, +1));
-                        ImGuiWidgets.Tooltip($"Move {axis} by +{FormatNumber(settings.StepSize)} mm");
                         ImGui.EndDisabled();
+                        if (enabled) ImGuiWidgets.Tooltip(StepTooltip(state, axis, -1));
+                        ImGui.SameLine();
+                        ImGui.BeginDisabled(!control.CanStep(state, axis, +1));
+                        if (ImGui.Button("+##up", new Vector2(buttonSize, buttonSize))) Add(control.Step(state, axis, +1));
+                        ImGui.EndDisabled();
+                        if (enabled) ImGuiWidgets.Tooltip(StepTooltip(state, axis, +1));
                         ImGui.PopID();
                     }
                     ImGui.EndTable();
@@ -304,31 +317,84 @@ namespace AllenNeuralDynamics.AindManipulator.Design
             static void DrawAxisValue(ManipulatorState state, Axis axis, float rowHeight)
             {
                 var value = state.Position[axis];
+                var hasLimits = state.TryGetLimits(axis, out var min, out var max);
+                var outside = !state.IsWithinLimits(axis, value);
+                var invalid = state.HasInvalidLimits(axis);
                 var origin = ImGui.GetCursorScreenPos();
                 var width = ImGui.GetContentRegionAvail().X - ImGuiDpi.Px(8f);
+                var draw = ImGui.GetWindowDrawList();
 
                 ImGui.PushFont(ImGui.GetFont(), AindImGuiStyle.FontSize * 1.35f);
                 var text = value.ToString("F3", CultureInfo.InvariantCulture);
                 var size = ImGui.CalcTextSize(text);
                 var unitSize = ImGui.CalcTextSize(" mm");
-                var draw = ImGui.GetWindowDrawList();
                 var textX = origin.X + width - size.X - unitSize.X;
-                draw.AddText(new Vector2(textX, origin.Y), ImGui.ColorConvertFloat4ToU32(ValueColor), text);
+                draw.AddText(new Vector2(textX, origin.Y), ImGui.ColorConvertFloat4ToU32(outside ? ImGuiWidgets.Warning : ValueColor), text);
                 ImGui.PopFont();
                 draw.AddText(new Vector2(origin.X + width - ImGui.CalcTextSize("mm").X, origin.Y + size.Y - ImGui.GetTextLineHeight()), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.Muted), "mm");
 
-                // Where the axis is between its limits.
-                if (state.TryGetLimits(axis, out var min, out var max))
+                var barY = origin.Y + size.Y + ImGuiDpi.Px(4f);
+                var start = new Vector2(origin.X, barY);
+                var end = new Vector2(origin.X + width, barY);
+                if (hasLimits)
                 {
-                    var barY = origin.Y + size.Y + ImGuiDpi.Px(4f);
-                    var start = new Vector2(origin.X, barY);
-                    var end = new Vector2(origin.X + width, barY);
+                    // Where the axis is between its limits.
                     draw.AddLine(start, end, ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.25f), ImGuiDpi.Px(3f));
                     var fraction = (float)Math.Max(0, Math.Min(1, (value - min) / (max - min)));
-                    draw.AddLine(start, new Vector2(origin.X + width * fraction, barY), ImGuiWidgets.WithAlpha(ImGuiWidgets.Primary, 0.9f), ImGuiDpi.Px(3f));
+                    draw.AddLine(start, new Vector2(origin.X + width * fraction, barY), ImGuiWidgets.WithAlpha(outside ? ImGuiWidgets.Warning : ImGuiWidgets.Primary, 0.9f), ImGuiDpi.Px(3f));
                 }
+                else
+                {
+                    // No usable limits: a dashed warning line instead of the bar.
+                    var dash = ImGuiDpi.Px(6f);
+                    var color = ImGuiWidgets.WithAlpha(invalid ? ImGuiWidgets.Warning : ImGuiWidgets.Muted, invalid ? 0.8f : 0.3f);
+                    for (var x = start.X; x < end.X; x += 2 * dash)
+                    {
+                        draw.AddLine(new Vector2(x, barY), new Vector2(Math.Min(end.X, x + dash), barY), color, ImGuiDpi.Px(2f));
+                    }
+                }
+
                 ImGui.Dummy(new Vector2(width, rowHeight));
+                ImGuiWidgets.Tooltip(LimitsText(state, axis));
             }
+
+            static string LimitsText(ManipulatorState state, Axis axis)
+            {
+                if (state.TryGetLimits(axis, out var min, out var max))
+                {
+                    var range = $"Limits: {FormatMm(min)} to {FormatMm(max)} mm";
+                    return state.IsWithinLimits(axis, state.Position[axis])
+                        ? range
+                        : range + Environment.NewLine + "Outside the limits: it can only move back towards them.";
+                }
+                if (state.HasInvalidLimits(axis))
+                {
+                    return "The calibration limits are not a valid range (max must be greater than min)." + Environment.NewLine + "The UI does not limit this axis; check the calibration.";
+                }
+                return "No limits: the calibration is not loaded yet.";
+            }
+
+            static void DrawDisabledAxis(float rowHeight)
+            {
+                ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ImGuiDpi.Px(4f));
+                ImGui.TextColored(Faded, "Disabled");
+                ImGuiWidgets.Tooltip("This axis is not in the calibration (AxisConfiguration), so it is not used.");
+                ImGui.Dummy(new Vector2(0, Math.Max(0, rowHeight - ImGui.GetTextLineHeightWithSpacing())));
+            }
+
+            string StepTooltip(ManipulatorState state, Axis axis, int direction)
+            {
+                var sign = direction > 0 ? "+" : "-";
+                if (!control.CanMove(state)) return $"Move {axis} by {sign}{FormatNumber(settings.StepSize)} mm (locked)";
+                if (!control.CanStep(state, axis, direction)) return $"{axis} is at its {(direction > 0 ? "maximum" : "minimum")} limit.";
+                var command = control.Step(state, axis, direction);
+                var distance = Math.Abs(command.Position[axis]);
+                return distance < settings.StepSize - 1e-9
+                    ? $"Move {axis} by {sign}{FormatMm(distance)} mm (stops at the limit)"
+                    : $"Move {axis} by {sign}{FormatNumber(settings.StepSize)} mm";
+            }
+
+            static string FormatMm(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
 
             void DrawJogCard(ManipulatorState state, bool canMove, float width)
             {
@@ -339,28 +405,31 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 var hasY2 = state.Axes.Contains(Axis.Y2);
                 var size = ImGuiDpi.Px(156f);
 
-                ImGui.BeginDisabled(!canMove);
-                if (hasX || hasZ)
-                {
-                    stick = Joystick("##joystick", size, hasX, hasZ, canMove);
-                    ImGui.SameLine(0, ImGuiDpi.Px(14f));
-                }
-                if (hasY1)
-                {
-                    throttle1 = Throttle("##y1", "Y1", size, 0, canMove);
-                    ImGui.SameLine();
-                }
-                if (hasY2)
-                {
-                    if (yoked && hasY1) Throttle("##y2", "Y2", size, throttle1, false);
-                    else throttle2 = Throttle("##y2", "Y2", size, 0, canMove);
-                }
+                // Every control is drawn; those of disabled axes stay inert and greyed out.
+                ImGui.BeginDisabled(!canMove || !(hasX || hasZ));
+                stick = Joystick("##joystick", size, hasX, hasZ, canMove && (hasX || hasZ));
                 ImGui.EndDisabled();
+                ImGuiWidgets.Tooltip(!(hasX || hasZ) ? "X and Z are not in the calibration." : !hasX ? "X is not in the calibration." : !hasZ ? "Z is not in the calibration." : null);
+                ImGui.SameLine(0, ImGuiDpi.Px(14f));
+
+                ImGui.BeginDisabled(!canMove || !hasY1);
+                throttle1 = Throttle("##y1", "Y1", size, 0, canMove && hasY1);
+                ImGui.EndDisabled();
+                if (!hasY1) ImGuiWidgets.Tooltip("Y1 is not in the calibration.");
+                ImGui.SameLine();
+
+                var linked = yoked && hasY1 && hasY2;
+                ImGui.BeginDisabled(!canMove || !hasY2);
+                if (linked) Throttle("##y2", "Y2", size, throttle1, false);
+                else throttle2 = Throttle("##y2", "Y2", size, 0, canMove && hasY2);
+                ImGui.EndDisabled();
+                if (!hasY2) ImGuiWidgets.Tooltip("Y2 is not in the calibration.");
 
                 ImGui.Spacing();
                 var labelWidth = ImGuiWidgets.FitWidest("Speed (mm/s)");
-                if (hasY1 && hasY2)
                 {
+                    // Always one row, so the card does not change size; only usable with both Y axes.
+                    ImGui.BeginDisabled(!(hasY1 && hasY2));
                     ImGui.AlignTextToFramePadding();
                     ImGui.TextColored(ImGuiWidgets.Muted, "Y axes");
                     ImGui.SameLine(labelWidth + ImGui.GetStyle().WindowPadding.X);
@@ -370,7 +439,8 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                         yoked = link == 0;
                         throttle2 = 0;
                     }
-                    ImGuiWidgets.Tooltip("Linked: Y1 and Y2 move together, keeping their offset.");
+                    ImGui.EndDisabled();
+                    ImGuiWidgets.Tooltip(hasY1 && hasY2 ? "Linked: Y1 and Y2 move together, keeping their offset." : "Needs both Y1 and Y2 in the calibration.");
                 }
 
                 ImGui.AlignTextToFramePadding();
@@ -404,10 +474,14 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 ImGuiWidgets.Tooltip("Home all axes. Homing unlocks the controls.");
 
                 ImGui.SameLine();
-                ImGui.BeginDisabled(!canMove);
+                var initial = state.Calibration?.InitialPosition;
+                var initialProblem = InitialPositionProblem(state, initial);
+                ImGui.BeginDisabled(!canMove || initialProblem != null);
                 if (ImGui.Button("Go to init", new Vector2(buttonWidth, height))) commands.Add(ManipulatorCommand.GoToInitialPosition());
-                ImGuiWidgets.Tooltip("Move to the initial position of the calibration.");
+                ImGui.EndDisabled();
+                ImGuiWidgets.Tooltip(initialProblem ?? "Move to the initial position of the calibration: " + FormatPosition(state, initial));
                 ImGui.SameLine();
+                ImGui.BeginDisabled(!canMove);
                 if (ImGui.Button("Move to…", new Vector2(buttonWidth, height)))
                 {
                     moveTarget = ManipulatorCommand.MoveTo(state.Position).Position;
@@ -445,14 +519,32 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 }
                 ImGui.Spacing();
                 var width = ImGuiWidgets.FitWidest("Cancel") + ImGuiDpi.Px(24f);
+                // Targets outside the limits are not sent.
+                var allWithin = state.Axes.All(axis => state.IsWithinLimits(axis, moveTarget[axis]));
+                ImGui.BeginDisabled(!allWithin);
                 if (ImGuiWidgets.ColoredButton("Move", ImGuiWidgets.Primary, new Vector2(width, 0)))
                 {
                     commands.Add(ManipulatorCommand.MoveTo(moveTarget));
                     ImGui.CloseCurrentPopup();
                 }
+                ImGui.EndDisabled();
+                if (!allWithin) ImGuiWidgets.Tooltip("Every target must be within the axis limits.");
                 ImGui.SameLine();
                 if (ImGui.Button("Cancel", new Vector2(width, 0)) || ImGui.IsKeyPressed(ImGuiKey.Escape)) ImGui.CloseCurrentPopup();
                 ImGui.EndPopup();
+            }
+
+            static string InitialPositionProblem(ManipulatorState state, ManipulatorPosition initial)
+            {
+                if (initial is null) return "The calibration has no initial position.";
+                var outside = state.Axes.Where(axis => !state.IsWithinLimits(axis, initial[axis])).ToArray();
+                if (outside.Length == 0) return null;
+                return "The initial position is outside the limits of " + string.Join(", ", outside) + ": " + FormatPosition(state, initial) + ". Check the calibration.";
+            }
+
+            static string FormatPosition(ManipulatorState state, ManipulatorPosition position)
+            {
+                return string.Join(", ", state.Axes.Select(axis => $"{axis} {FormatMm(position[axis])}")) + " mm";
             }
 
             static void CenterNextPopup()
