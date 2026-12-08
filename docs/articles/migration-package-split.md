@@ -133,7 +133,7 @@ and targets `net472` (was `net480`).
 
 | Before | After |
 |---|---|
-| WinForms `AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer` (text box, name filter) | ImGui `AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer`: same type name, so saved layouts still open it. Adds search, per-name toggles, pause and an event inspector. See [Core - ImGui visualizers](core-imgui.md). |
+| WinForms type visualizer `AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer` (double-click a `SoftwareEvent` node) | Combinator `SoftwareEventVisualizer` (same namespace): place it under an `ImGuiVisualizer`/`ImPlotVisualizer`/`ImGuiPanel`, with the frame tick as Source1 and the events as Source2. Adds search, per-name toggles, pause and an event inspector. Saved layouts that pinned the old visualizer fall back to the default one. See [Core - ImGui visualizers](core-imgui.md). |
 | `imviz:ImGuiVisualizerBuilder` / `imviz:ImPlotVisualizerBuilder` (Bonsai.ImGui) in AIND panels | `ImGuiPanel` from `clr-namespace:AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` (adds `FrameRate`, `VSync`, `Theme`; ImPlot always on). Optional; the Bonsai.ImGui builders still work. |
 | Local copies of `Latest<T>`, style, DPI and widget helpers (for example `HsfpStyle`, `HsfpDpi`, `HsfpUi`) | `Latest<T>`, `AindImGuiStyle`, `ImGuiDpi`, `ImGuiWidgets` in Core.Design. |
 | `ImGui.GetIO().Handle->ConfigErrorRecoveryEnableAssert = 0;` in each visualizer | Not needed: Bonsai.ImGui 0.2.0 turns assertions off, and `AindImGuiStyle` does it too. |

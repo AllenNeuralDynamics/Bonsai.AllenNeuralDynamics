@@ -20,22 +20,29 @@ Bonsai.ImGui builders. It adds:
 ImPlot is always available inside a panel. Frame rate and vertical sync apply to the top-level
 panel of a visualizer window; panels nested inside it draw at its rate.
 
-## Type visualizers: `ImGuiDialogVisualizer`
+## Convention: every UI draws on the tick
 
-For a visualizer of one type (double-click on a node), derive from `ImGuiDialogVisualizer` and implement:
+Every ImGui UI in these packages is a combinator whose first input is the frame tick of a
+Bonsai.ImGui visualizer builder (`ImGuiVisualizer`, `ImPlotVisualizer` or `ImGuiPanel`), as in
+VR Foraging (`PatchStateVisualizer`):
 
-- `Receive(object value)`: called on the thread that produced the value, as it arrives.
-- `Draw()`: called on the UI thread, once per frame, inside a window filling the visualizer.
+```csharp
+public IObservable<Unit> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<TData> data)
+```
 
-Hand values from one to the other safely: keep the latest with `Latest<T>`, or a buffer behind a
-lock. `FrameRate`, `VSync`, `Theme` and `DefaultSize` can be overridden. Recoverable ImGui errors
-(for example, an unbalanced `Push`/`Pop`) are counted and shown at the bottom of the window instead
-of stopping the visualizer.
+- Data arrives on its own thread; keep it with `Latest<T>` (or a buffer behind a lock), and draw
+  only on `frames`.
+- UIs without data take the tick alone and pass it through: `IObservable<TSource> Process<TSource>(IObservable<TSource> source)`.
+- UIs that send commands return them instead of `Unit`.
+- Call `ImGuiDpi.Apply()` before drawing so sizes follow the monitor, whatever builder is used.
+  Colors belong to the builder (`ImGuiPanel.Theme`), so a UI does not set them.
+
+There are no self-hosted type visualizers: the window, frame rate and layout always come from the
+workflow.
 
 ## Style, DPI and widgets
 
-- `AindImGuiStyle.Apply(theme)`: sizes, font (Segoe UI) and colors. Panels and dialog visualizers
-  call it for you; call it yourself only when drawing in a host of your own.
+- `AindImGuiStyle.Apply(theme)`: sizes, font (Segoe UI) and colors. `ImGuiPanel` calls it for you; call it yourself only when drawing in a host of your own.
 - `ImGuiDpi.Px(value)`: converts a size written for 96 DPI to the current monitor. Write every
   fixed size through it. `ImGuiDpi.FitWidth(text, min)` sizes buttons and columns to their text.
 - `ImGuiWidgets`: shared colors (`Muted`, `Good`, `Bad`, `Warning`, `Primary`, `Danger`) and
@@ -44,7 +51,7 @@ of stopping the visualizer.
 
 ## Software events
 
-Double-click any `SoftwareEvent` stream to open `SoftwareEventVisualizer`:
+`SoftwareEventVisualizer` takes the frame tick and a `SoftwareEvent` stream:
 
 - Search by name (comma-separated terms, any match), optionally in the event data too.
 - Show or hide names from the **Names** list, with a count per name.
@@ -53,8 +60,6 @@ Double-click any `SoftwareEvent` stream to open `SoftwareEventVisualizer`:
   (**Copy** puts it on the clipboard).
 - Choose how many events are kept (100 to 20000).
 
-To place the same view inside a panel, use `SoftwareEventLogPanel`, with the panel frames as the
-first input and the software events as the second.
 
 ## Testing
 
