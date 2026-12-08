@@ -554,8 +554,22 @@ namespace AllenNeuralDynamics.Video.Design
                     : string.Format(CultureInfo.InvariantCulture, "mean {0}   ≥ high {1:0.00}%   ≤ low {2:0.00}%",
                         FormatLevel(histogram.Mean, image.Depth), histogram.HighFraction * 100, histogram.LowFraction * 100);
                 draw.AddText(new Vector2(pos.X + pad, panelMax.Y - pad - lineHeight), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.Muted), readout);
+                if (hasHistogram && histogram.Channels == 3)
+                {
+                    // Legend, so a color image reads as three curves even when they coincide.
+                    var x = panelMax.X - pad;
+                    for (int c = 2; c >= 0; c--)
+                    {
+                        var label = ChannelLabels[c];
+                        x -= ImGui.CalcTextSize(label).X + (c < 2 ? ImGuiDpi.Px(6f) : 0);
+                        draw.AddText(new Vector2(x, panelMax.Y - pad - lineHeight), ImGui.ColorConvertFloat4ToU32(ChannelColors[c]), label);
+                    }
+                }
                 ImGui.PopID();
             }
+
+            static readonly Vector4[] ChannelColors = { new Vector4(0.35f, 0.55f, 1f, 1f), new Vector4(0.35f, 0.9f, 0.45f, 1f), new Vector4(1f, 0.4f, 0.4f, 1f) };
+            static readonly string[] ChannelLabels = { "B", "G", "R" };
 
             void DrawHistogram(ImDrawListPtr draw, IplImage image, Vector2 min, Vector2 max)
             {
@@ -582,11 +596,11 @@ namespace AllenNeuralDynamics.Video.Design
                 else
                 {
                     // B, G, R as lines.
-                    var colors = new[] { new Vector4(0.35f, 0.55f, 1f, 1f), new Vector4(0.35f, 0.9f, 0.45f, 1f), new Vector4(1f, 0.4f, 0.4f, 1f) };
                     for (int c = 0; c < 3; c++)
                     {
                         var counts = histogram.Counts(c);
-                        var color = ImGuiWidgets.WithAlpha(colors[c], 0.9f);
+                        // Translucent, so channels with the same counts blend rather than hide each other.
+                        var color = ImGuiWidgets.WithAlpha(ChannelColors[c], 0.6f);
                         var previous = new Vector2(min.X + binWidth / 2, max.Y - heightOf(counts[0]));
                         for (int i = 1; i < ImageHistogram.Bins; i++)
                         {
