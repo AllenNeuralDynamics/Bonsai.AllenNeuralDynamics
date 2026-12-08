@@ -45,7 +45,7 @@ shader names, etc.).
 | `AllenNeuralDynamics.Core:Shaders.ScaledTexturedModel.frag` | `AllenNeuralDynamics.Rendering:Shaders.ScaledTexturedModel.frag` |
 | `AllenNeuralDynamics.Core.Design:CameraQcVisualizer.bonsai` | `AllenNeuralDynamics.Video.Design:CameraQcVisualizer.bonsai` |
 | `AllenNeuralDynamics.Core.Design:SpinnakerCameraControllerVisualizer.bonsai` | `AllenNeuralDynamics.Video.Design:SpinnakerCameraControllerVisualizer.bonsai` |
-| `AllenNeuralDynamics.AindManipulator:AindManipulatorGui.bonsai` | `AllenNeuralDynamics.AindManipulator.Design:AindManipulatorGui.bonsai` |
+| `AllenNeuralDynamics.AindManipulator:AindManipulatorGui.bonsai` | Removed. Use `CreateManipulatorChannel` + `ConnectManipulatorChannel` + `AindManipulatorVisualizer` (see [AindManipulator](aind-manipulator.md)). |
 
 ### Operators and visualizers (XML namespaces)
 
@@ -90,7 +90,7 @@ Package references in `.csproj` files:
 | `AindSpinnakerCapture`, `FfmpegVideoWriter`, Spinnaker logging workflows | `AllenNeuralDynamics.Video` |
 | Camera visualizers | `AllenNeuralDynamics.Video.Design` |
 | Rendering workflows or shaders | `AllenNeuralDynamics.Rendering` |
-| `AindManipulatorGui` | `AllenNeuralDynamics.AindManipulator.Design` |
+| `AindManipulatorGui` | Removed; replaced by `AindManipulatorVisualizer` in `AllenNeuralDynamics.AindManipulator.Design` |
 
 ## Removed
 

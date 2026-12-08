@@ -13,14 +13,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="**\*.bonsai" />
-  </ItemGroup>
-
-  <ItemGroup>
     <ProjectReference Include="..\AllenNeuralDynamics.AindManipulator\AllenNeuralDynamics.AindManipulator.csproj" />
     <ProjectReference Include="..\AllenNeuralDynamics.Core.Design\AllenNeuralDynamics.Core.Design.csproj" />
-    <PackageReference Include="Bonsai.Gui" Version="0.1.0" />
-    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
   </ItemGroup>
 
 </Project>

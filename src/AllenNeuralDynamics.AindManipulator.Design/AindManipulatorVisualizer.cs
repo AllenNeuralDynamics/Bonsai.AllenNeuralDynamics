@@ -15,23 +15,20 @@ using ImGui = Hexa.NET.ImGui.ImGui;
 namespace AllenNeuralDynamics.AindManipulator.Design
 {
     /// <summary>
-    /// Represents an operator that draws the manipulator controls on every frame tick: position,
-    /// an X/Z joystick, Y1/Y2 throttles (yoked or separate), Home, Go to initial position,
-    /// Move to and Stop.
+    /// Represents an operator that draws the manipulator controls on every frame tick: position
+    /// with per-axis step buttons, an X/Z joystick and Y1/Y2 throttles, Home, Go to initial
+    /// position, Move to and Stop.
     /// </summary>
     /// <remarks>
     /// Motion controls start locked until the axes are homed. Unlocking before homing asks for
-    /// confirmation. Stop always works. Releasing a control stops the motion; so does closing
-    /// the visualizer.
+    /// confirmation. Stop always works. Releasing the joystick or a throttle stops the motion;
+    /// so does closing the visualizer.
     /// </remarks>
     [Combinator]
     [WorkflowElementCategory(ElementCategory.Combinator)]
     [Description("Draws the manipulator controls on every frame tick and sends the commands to the channel. Source1 = the frame tick of a Bonsai.ImGui visualizer builder; Source2 = the ManipulatorChannel. Emits every command sent.")]
     public class AindManipulatorVisualizer
     {
-        static readonly double[] SpeedOptions = { 0.1, 0.5, 2 };
-        static readonly double[] StepOptions = { 0.01, 0.1, 1 };
-
         /// <summary>Gets or sets the name shown in the title bar. Empty to use the channel name.</summary>
         [Description("The name of the manipulator, shown in the title bar. Empty to use the channel name.")]
         public string Name { get; set; }
@@ -40,14 +37,14 @@ namespace AllenNeuralDynamics.AindManipulator.Design
         [Description("Whether the controls are drawn.")]
         public bool Visible { get; set; } = true;
 
-        /// <summary>Gets or sets the speed at full deflection, in mm/s.</summary>
+        /// <summary>Gets or sets the speed of the joystick and throttles at full deflection, in mm/s.</summary>
         [Category("Jog")]
-        [Description("The speed at full deflection, in mm/s.")]
+        [Description("The speed of the joystick and throttles at full deflection, in mm/s.")]
         public double MaxSpeed { get; set; } = 0.5;
 
-        /// <summary>Gets or sets the step size in step mode, in mm.</summary>
+        /// <summary>Gets or sets the distance of one step button press, in mm.</summary>
         [Category("Jog")]
-        [Description("The step size in step mode, in mm.")]
+        [Description("The distance of one step button press, in mm.")]
         public double StepSize { get; set; } = 0.1;
 
         /// <summary>Gets or sets how far ahead of the position a jog target may be, in seconds of travel.</summary>
@@ -77,8 +74,7 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                     {
                         ImGuiDpi.Apply();
                         var target = latest.Value;
-                        var commands = panel.Draw(target, Visible);
-                        foreach (var command in commands)
+                        foreach (var command in panel.Draw(target, Visible))
                         {
                             target?.Send(command);
                             observer.OnNext(command);
@@ -102,6 +98,12 @@ namespace AllenNeuralDynamics.AindManipulator.Design
         {
             const string UnlockPopup = "Unlock before homing?##ManipulatorUnlock";
             const string MoveToPopup = "Move to##ManipulatorMoveTo";
+            static readonly double[] SpeedOptions = { 0.1, 0.5, 2 };
+            static readonly string[] SpeedLabels = { "0.1", "0.5", "2" };
+            static readonly double[] StepOptions = { 0.01, 0.1, 1 };
+            static readonly string[] StepLabels = { "0.01", "0.1", "1" };
+            static readonly string[] LinkLabels = { "Linked", "Independent" };
+            static readonly Vector4 ValueColor = new Vector4(0.93f, 0.94f, 0.96f, 1f);
 
             readonly AindManipulatorVisualizer settings;
             readonly ManipulatorControl control = new ManipulatorControl();
@@ -121,6 +123,12 @@ namespace AllenNeuralDynamics.AindManipulator.Design
 
             internal ManipulatorControl Control => control;
 
+            internal bool Yoked
+            {
+                get => yoked;
+                set => yoked = value;
+            }
+
             public ManipulatorCommand Release() => control.Release();
 
             public List<ManipulatorCommand> Draw(ManipulatorChannel channel, bool visible)
@@ -137,7 +145,7 @@ namespace AllenNeuralDynamics.AindManipulator.Design
 
                 var state = channel?.LatestState;
                 if (visible) DrawPanel(channel, state);
-                else stick = Vector2.Zero;
+                if (!visible || !control.CanMove(state)) ResetControls();
 
                 var deflection = new ManipulatorPosition
                 {
@@ -152,57 +160,70 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 return new List<ManipulatorCommand>(commands);
             }
 
+            void ResetControls()
+            {
+                stick = Vector2.Zero;
+                throttle1 = throttle2 = 0;
+            }
+
             void DrawPanel(ManipulatorChannel channel, ManipulatorState state)
             {
                 var name = !string.IsNullOrEmpty(settings.Name) ? settings.Name : channel?.Name;
-                DrawTitle(string.IsNullOrEmpty(name) ? "Manipulator" : name, state);
+                DrawHeader(string.IsNullOrEmpty(name) ? "Manipulator" : name, state);
+                ImGui.Spacing();
                 if (state == null)
                 {
+                    ImGuiWidgets.BeginCard("##waiting", null);
                     ImGui.TextDisabled(channel == null ? "Waiting for the manipulator channel…" : "Waiting for the manipulator…");
-                    stick = Vector2.Zero;
-                    throttle1 = throttle2 = 0;
+                    ImGuiWidgets.EndCard();
                     return;
                 }
 
-                DrawPositions(state);
-                ImGui.Spacing();
+                var canMove = control.CanMove(state);
+                var spacing = ImGui.GetStyle().ItemSpacing.X;
+                var available = ImGui.GetContentRegionAvail().X;
+                var sideBySide = available >= ImGuiDpi.Px(620f);
+                var positionWidth = sideBySide ? (float)Math.Floor((available - spacing) * 0.5f) : 0f;
 
-                var locked = control.IsLocked(state) || state.IsHoming;
-                ImGui.BeginDisabled(locked);
-                DrawControls(state);
-                ImGui.EndDisabled();
-                if (locked)
-                {
-                    stick = Vector2.Zero;
-                    throttle1 = throttle2 = 0;
-                }
+                DrawPositionCard(state, canMove, positionWidth);
+                if (sideBySide) ImGui.SameLine();
+                DrawJogCard(state, canMove, sideBySide ? available - positionWidth - spacing : 0f);
 
                 ImGui.Spacing();
-                DrawOptions();
-                ImGui.Separator();
-                DrawActions(state, locked);
+                DrawActions(state, canMove);
             }
 
-            void DrawTitle(string name, ManipulatorState state)
+            void DrawHeader(string name, ManipulatorState state)
             {
-                ImGui.PushFont(ImGui.GetFont(), AindImGuiStyle.FontSize * 1.5f);
+                ImGui.PushFont(ImGui.GetFont(), AindImGuiStyle.FontSize * 1.6f);
+                var titleY = ImGui.GetCursorPosY();
                 ImGui.TextUnformatted(name);
+                var titleHeight = ImGui.GetItemRectSize().Y;
                 ImGui.PopFont();
 
-                ImGui.SameLine();
+                // Fixed-width chips, right-aligned, vertically centred on the title.
+                var dot = ImGuiDpi.Px(22f);
+                var homedWidth = ImGuiWidgets.FitWidest("Not homed") + dot;
+                var motionWidth = ImGuiWidgets.FitWidest("Homing", "Moving", "Idle") + dot;
+                var lockWidth = ImGuiWidgets.FitWidest("Unlocked", "Locked") + dot;
+                var spacing = ImGui.GetStyle().ItemSpacing.X;
+                var total = homedWidth + motionWidth + lockWidth + 2 * spacing;
+                ImGui.SameLine(Math.Max(0, ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - total));
+                ImGui.SetCursorPosY(titleY + (titleHeight - ImGui.GetFrameHeight()) / 2);
+
                 if (state == null)
                 {
-                    ImGuiWidgets.Pill("No data", ImGuiWidgets.Muted, false);
+                    ImGui.Dummy(new Vector2(total, ImGui.GetFrameHeight()));
                     return;
                 }
-                ImGuiWidgets.Pill(state.IsHomed ? "Homed" : "Not homed", state.IsHomed ? ImGuiWidgets.Good : ImGuiWidgets.Warning, true);
+
+                ImGuiWidgets.StatusChip("##homed", state.IsHomed ? "Homed" : "Not homed", state.IsHomed ? ImGuiWidgets.Good : ImGuiWidgets.Warning, homedWidth);
                 ImGui.SameLine();
                 var motion = state.IsHoming ? "Homing" : state.IsMoving ? "Moving" : "Idle";
-                ImGuiWidgets.Pill(motion, state.IsHoming || state.IsMoving ? ImGuiWidgets.Primary : ImGuiWidgets.Muted, state.IsHoming || state.IsMoving);
-
+                ImGuiWidgets.StatusChip("##motion", motion, state.IsHoming || state.IsMoving ? ImGuiWidgets.Primary : ImGuiWidgets.Muted, motionWidth);
                 ImGui.SameLine();
                 var locked = control.IsLocked(state);
-                if (ImGuiWidgets.Pill(locked ? "Locked" : "Unlocked", locked ? ImGuiWidgets.Warning : ImGuiWidgets.Good, locked))
+                if (ImGuiWidgets.StatusChip("##lock", locked ? "Locked" : "Unlocked", locked ? ImGuiWidgets.Warning : ImGuiWidgets.Good, lockWidth))
                 {
                     if (!locked) control.Lock();
                     else if (!control.Unlock(state, confirmed: false)) ImGui.OpenPopup(UnlockPopup);
@@ -213,11 +234,12 @@ namespace AllenNeuralDynamics.AindManipulator.Design
 
             void DrawUnlockPopup(ManipulatorState state)
             {
-                if (!ImGui.BeginPopupModal(UnlockPopup, ImGuiWindowFlags.AlwaysAutoResize)) return;
+                CenterNextPopup();
+                if (!ImGui.BeginPopupModal(UnlockPopup, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoMove)) return;
                 ImGui.TextUnformatted("The manipulator is not homed.");
-                ImGui.TextUnformatted("Positions may be wrong and limits are not known. Unlock anyway?");
+                ImGui.TextColored(ImGuiWidgets.Muted, "Positions may be wrong and limits are not known.");
                 ImGui.Spacing();
-                var width = ImGuiDpi.FitWidth("Unlock anyway", 110f);
+                var width = ImGuiWidgets.FitWidest("Unlock anyway");
                 if (ImGuiWidgets.ColoredButton("Unlock anyway", ImGuiWidgets.Danger, new Vector2(width, 0)))
                 {
                     control.Unlock(state, confirmed: true);
@@ -228,102 +250,165 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 ImGui.EndPopup();
             }
 
-            static void DrawPositions(ManipulatorState state)
+            void DrawPositionCard(ManipulatorState state, bool canMove, float width)
             {
-                var width = ImGui.GetContentRegionAvail().X / Math.Max(1, state.Axes.Count) - ImGui.GetStyle().ItemSpacing.X;
-                var height = ImGui.GetTextLineHeightWithSpacing() * 2 + ImGui.GetStyle().WindowPadding.Y * 2;
-                var first = true;
-                foreach (var axis in state.Axes)
+                ImGuiWidgets.BeginCard("##position", null, width);
+
+                // Title on the left, step size on the right.
+                ImGuiWidgets.SectionHeader("Position");
+                var segment = ImGuiWidgets.FitWidest("0.01");
+                var stepWidth = 3 * segment + 2 * ImGuiDpi.Px(2f);
+                var stepLabel = "Step (mm)";
+                var labelWidth = ImGui.CalcTextSize(stepLabel).X + ImGui.GetStyle().ItemSpacing.X;
+                ImGui.SameLine(Math.Max(0, ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - stepWidth - labelWidth));
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextColored(ImGuiWidgets.Muted, stepLabel);
+                ImGui.SameLine();
+                var stepIndex = IndexOf(StepOptions, settings.StepSize);
+                if (ImGuiWidgets.Segmented("##step", StepLabels, ref stepIndex, segment)) settings.StepSize = StepOptions[stepIndex];
+                ImGui.Spacing();
+
+                var buttonSize = ImGui.GetFrameHeight() * 1.15f;
+                const ImGuiTableFlags flags = ImGuiTableFlags.SizingFixedFit | ImGuiTableFlags.NoPadOuterX;
+                if (ImGui.BeginTable("##axes", 3, flags))
                 {
-                    if (!first) ImGui.SameLine();
-                    first = false;
-                    ImGuiWidgets.Tile("##position" + axis, axis + " (mm)", state.Position[axis].ToString("F3", CultureInfo.InvariantCulture), new Vector4(1, 1, 1, 1), new Vector2(width, height));
+                    ImGui.TableSetupColumn("axis", ImGuiTableColumnFlags.WidthFixed, ImGuiWidgets.FitWidest("Y2"));
+                    ImGui.TableSetupColumn("value", ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn("step", ImGuiTableColumnFlags.WidthFixed, 2 * buttonSize + ImGui.GetStyle().ItemSpacing.X);
+                    foreach (var axis in state.Axes)
+                    {
+                        ImGui.PushID(axis.ToString());
+                        ImGui.TableNextRow(ImGuiTableRowFlags.None, buttonSize + ImGuiDpi.Px(10f));
+                        ImGui.TableNextColumn();
+                        ImGui.SetCursorPosY(ImGui.GetCursorPosY() + ImGuiDpi.Px(4f));
+                        ImGui.TextColored(ImGuiWidgets.Muted, axis.ToString());
+
+                        ImGui.TableNextColumn();
+                        DrawAxisValue(state, axis, buttonSize);
+
+                        ImGui.TableNextColumn();
+                        ImGui.BeginDisabled(!canMove);
+                        if (ImGui.Button("-##down", new Vector2(buttonSize, buttonSize))) Add(control.Step(state, axis, -1));
+                        ImGuiWidgets.Tooltip($"Move {axis} by -{FormatNumber(settings.StepSize)} mm");
+                        ImGui.SameLine();
+                        if (ImGui.Button("+##up", new Vector2(buttonSize, buttonSize))) Add(control.Step(state, axis, +1));
+                        ImGuiWidgets.Tooltip($"Move {axis} by +{FormatNumber(settings.StepSize)} mm");
+                        ImGui.EndDisabled();
+                        ImGui.PopID();
+                    }
+                    ImGui.EndTable();
                 }
+                ImGuiWidgets.EndCard();
             }
 
-            void DrawControls(ManipulatorState state)
+            static void DrawAxisValue(ManipulatorState state, Axis axis, float rowHeight)
             {
+                var value = state.Position[axis];
+                var origin = ImGui.GetCursorScreenPos();
+                var width = ImGui.GetContentRegionAvail().X - ImGuiDpi.Px(8f);
+
+                ImGui.PushFont(ImGui.GetFont(), AindImGuiStyle.FontSize * 1.35f);
+                var text = value.ToString("F3", CultureInfo.InvariantCulture);
+                var size = ImGui.CalcTextSize(text);
+                var unitSize = ImGui.CalcTextSize(" mm");
+                var draw = ImGui.GetWindowDrawList();
+                var textX = origin.X + width - size.X - unitSize.X;
+                draw.AddText(new Vector2(textX, origin.Y), ImGui.ColorConvertFloat4ToU32(ValueColor), text);
+                ImGui.PopFont();
+                draw.AddText(new Vector2(origin.X + width - ImGui.CalcTextSize("mm").X, origin.Y + size.Y - ImGui.GetTextLineHeight()), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.Muted), "mm");
+
+                // Where the axis is between its limits.
+                if (state.TryGetLimits(axis, out var min, out var max))
+                {
+                    var barY = origin.Y + size.Y + ImGuiDpi.Px(4f);
+                    var start = new Vector2(origin.X, barY);
+                    var end = new Vector2(origin.X + width, barY);
+                    draw.AddLine(start, end, ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.25f), ImGuiDpi.Px(3f));
+                    var fraction = (float)Math.Max(0, Math.Min(1, (value - min) / (max - min)));
+                    draw.AddLine(start, new Vector2(origin.X + width * fraction, barY), ImGuiWidgets.WithAlpha(ImGuiWidgets.Primary, 0.9f), ImGuiDpi.Px(3f));
+                }
+                ImGui.Dummy(new Vector2(width, rowHeight));
+            }
+
+            void DrawJogCard(ManipulatorState state, bool canMove, float width)
+            {
+                ImGuiWidgets.BeginCard("##jog", "Jog", width);
                 var hasX = state.Axes.Contains(Axis.X);
                 var hasZ = state.Axes.Contains(Axis.Z);
                 var hasY1 = state.Axes.Contains(Axis.Y1);
                 var hasY2 = state.Axes.Contains(Axis.Y2);
-                var size = ImGuiDpi.Px(150f);
+                var size = ImGuiDpi.Px(156f);
 
+                ImGui.BeginDisabled(!canMove);
                 if (hasX || hasZ)
                 {
-                    stick = Joystick("##joystick", size, hasX, hasZ);
-                    ImGui.SameLine();
+                    stick = Joystick("##joystick", size, hasX, hasZ, canMove);
+                    ImGui.SameLine(0, ImGuiDpi.Px(14f));
                 }
-                else stick = Vector2.Zero;
-
                 if (hasY1)
                 {
-                    throttle1 = Throttle("##y1", "Y1", size);
+                    throttle1 = Throttle("##y1", "Y1", size, 0, canMove);
                     ImGui.SameLine();
                 }
-                else throttle1 = 0;
-
                 if (hasY2)
                 {
-                    ImGui.BeginGroup();
-                    if (yoked) Throttle("##y2", "Y2", size, throttle1, interactive: false);
-                    else throttle2 = Throttle("##y2", "Y2", size);
-                    ImGui.EndGroup();
-                    if (hasY1)
-                    {
-                        ImGui.SameLine();
-                        ImGui.Checkbox("Yoked", ref yoked);
-                        ImGuiWidgets.Tooltip("Move Y1 and Y2 together, keeping their offset.");
-                    }
+                    if (yoked && hasY1) Throttle("##y2", "Y2", size, throttle1, false);
+                    else throttle2 = Throttle("##y2", "Y2", size, 0, canMove);
                 }
-                if (!hasY2 || yoked) throttle2 = 0;
+                ImGui.EndDisabled();
+
+                ImGui.Spacing();
+                var labelWidth = ImGuiWidgets.FitWidest("Speed (mm/s)");
+                if (hasY1 && hasY2)
+                {
+                    ImGui.AlignTextToFramePadding();
+                    ImGui.TextColored(ImGuiWidgets.Muted, "Y axes");
+                    ImGui.SameLine(labelWidth + ImGui.GetStyle().WindowPadding.X);
+                    var link = yoked ? 0 : 1;
+                    if (ImGuiWidgets.Segmented("##link", LinkLabels, ref link, ImGuiWidgets.FitWidest(LinkLabels)))
+                    {
+                        yoked = link == 0;
+                        throttle2 = 0;
+                    }
+                    ImGuiWidgets.Tooltip("Linked: Y1 and Y2 move together, keeping their offset.");
+                }
+
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextColored(ImGuiWidgets.Muted, "Speed (mm/s)");
+                ImGui.SameLine(labelWidth + ImGui.GetStyle().WindowPadding.X);
+                var speed = IndexOf(SpeedOptions, settings.MaxSpeed);
+                if (ImGuiWidgets.Segmented("##speed", SpeedLabels, ref speed, ImGuiWidgets.FitWidest("0.5", "2", "0.1") + ImGuiDpi.Px(8f)))
+                {
+                    settings.MaxSpeed = SpeedOptions[speed];
+                }
+                ImGuiWidgets.Tooltip("Speed at full deflection.");
+
+                // Always one line, so the layout does not move when the lock changes.
+                ImGui.TextColored(ImGuiWidgets.Muted, canMove
+                    ? "Drag to move; release to stop."
+                    : state.IsHoming ? "Homing…" : "Locked. Home, or click Locked to unlock.");
+                ImGuiWidgets.EndCard();
             }
 
-            void DrawOptions()
+            void DrawActions(ManipulatorState state, bool canMove)
             {
-                ImGui.TextColored(ImGuiWidgets.Muted, "Mode");
-                ImGui.SameLine();
-                if (ImGuiWidgets.Pill("Velocity", ImGuiWidgets.Primary, control.Mode == ManipulatorJogMode.Velocity)) control.Mode = ManipulatorJogMode.Velocity;
-                ImGui.SameLine();
-                if (ImGuiWidgets.Pill("Step", ImGuiWidgets.Primary, control.Mode == ManipulatorJogMode.Step)) control.Mode = ManipulatorJogMode.Step;
-                ImGui.SameLine();
-                if (control.Mode == ManipulatorJogMode.Velocity)
-                {
-                    ImGui.TextColored(ImGuiWidgets.Muted, "Max speed");
-                    foreach (var option in SpeedOptions)
-                    {
-                        ImGui.SameLine();
-                        if (ImGuiWidgets.Pill(option.ToString(CultureInfo.InvariantCulture) + " mm/s", ImGuiWidgets.Primary, Math.Abs(settings.MaxSpeed - option) < 1e-9)) settings.MaxSpeed = option;
-                    }
-                }
-                else
-                {
-                    ImGui.TextColored(ImGuiWidgets.Muted, "Step");
-                    foreach (var option in StepOptions)
-                    {
-                        ImGui.SameLine();
-                        if (ImGuiWidgets.Pill(option.ToString(CultureInfo.InvariantCulture) + " mm", ImGuiWidgets.Primary, Math.Abs(settings.StepSize - option) < 1e-9)) settings.StepSize = option;
-                    }
-                }
-            }
-
-            void DrawActions(ManipulatorState state, bool locked)
-            {
-                var height = Math.Max(ImGui.GetFrameHeight() * 1.5f, ImGuiDpi.Px(32f));
+                var height = Math.Max(ImGui.GetFrameHeight() * 1.6f, ImGuiDpi.Px(36f));
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
-                var width = (ImGui.GetContentRegionAvail().X - 3 * spacing) / 4;
+                var available = ImGui.GetContentRegionAvail().X;
+                var stopWidth = Math.Max(ImGuiDpi.Px(140f), available * 0.25f);
+                var buttonWidth = (available - stopWidth - ImGuiDpi.Px(16f) - 2 * spacing) / 3;
 
                 ImGui.BeginDisabled(state.IsHoming);
-                if (ImGui.Button("Home", new Vector2(width, height))) commands.Add(ManipulatorCommand.Home());
+                if (ImGui.Button("Home", new Vector2(buttonWidth, height))) commands.Add(ManipulatorCommand.Home());
                 ImGui.EndDisabled();
                 ImGuiWidgets.Tooltip("Home all axes. Homing unlocks the controls.");
 
                 ImGui.SameLine();
-                ImGui.BeginDisabled(locked);
-                if (ImGui.Button("Go to init", new Vector2(width, height))) commands.Add(ManipulatorCommand.GoToInitialPosition());
+                ImGui.BeginDisabled(!canMove);
+                if (ImGui.Button("Go to init", new Vector2(buttonWidth, height))) commands.Add(ManipulatorCommand.GoToInitialPosition());
                 ImGuiWidgets.Tooltip("Move to the initial position of the calibration.");
                 ImGui.SameLine();
-                if (ImGui.Button("Move to…", new Vector2(width, height)))
+                if (ImGui.Button("Move to…", new Vector2(buttonWidth, height)))
                 {
                     moveTarget = ManipulatorCommand.MoveTo(state.Position).Position;
                     ImGui.OpenPopup(MoveToPopup);
@@ -331,33 +416,35 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 ImGui.EndDisabled();
                 DrawMoveToPopup(state);
 
-                ImGui.SameLine();
                 // Stop always works, even while locked or homing.
-                if (ImGuiWidgets.ColoredButton("STOP", ImGuiWidgets.Danger, new Vector2(width, height)))
+                ImGui.SameLine(0, spacing + ImGuiDpi.Px(16f));
+                if (ImGuiWidgets.ColoredButton("STOP", ImGuiWidgets.Danger, new Vector2(stopWidth, height)))
                 {
-                    var stop = control.Release();
-                    commands.Add(stop ?? ManipulatorCommand.Stop());
-                    stick = Vector2.Zero;
-                    throttle1 = throttle2 = 0;
+                    commands.Add(control.Release() ?? ManipulatorCommand.Stop());
+                    ResetControls();
                 }
             }
 
             void DrawMoveToPopup(ManipulatorState state)
             {
-                if (!ImGui.BeginPopupModal(MoveToPopup, ImGuiWindowFlags.AlwaysAutoResize)) return;
+                CenterNextPopup();
+                if (!ImGui.BeginPopupModal(MoveToPopup, ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoMove)) return;
+                ImGui.TextColored(ImGuiWidgets.Muted, "Target position (mm)");
+                ImGui.Spacing();
+                var warningWidth = ImGui.CalcTextSize("outside 000.00 to 000.00").X;
                 foreach (var axis in state.Axes)
                 {
                     var value = moveTarget[axis];
-                    ImGui.SetNextItemWidth(ImGuiDpi.Px(120f));
-                    if (ImGui.InputDouble(axis + " (mm)", ref value, 0.1, 1, "%.3f")) moveTarget[axis] = value;
-                    if (state.TryGetLimits(axis, out var min, out var max) && (value < min || value > max))
-                    {
-                        ImGui.SameLine();
-                        ImGui.TextColored(ImGuiWidgets.Warning, $"outside {min:F2} to {max:F2}");
-                    }
+                    ImGui.SetNextItemWidth(ImGuiDpi.Px(140f));
+                    if (ImGui.InputDouble(axis.ToString(), ref value, 0.1, 1, "%.3f")) moveTarget[axis] = value;
+                    ImGui.SameLine();
+                    var outside = state.TryGetLimits(axis, out var min, out var max) && (value < min || value > max);
+                    // Reserve the space either way, so the popup does not resize while typing.
+                    if (outside) ImGui.TextColored(ImGuiWidgets.Warning, $"outside {min:F2} to {max:F2}");
+                    else ImGui.Dummy(new Vector2(warningWidth, ImGui.GetTextLineHeight()));
                 }
                 ImGui.Spacing();
-                var width = ImGuiDpi.FitWidth("Cancel", 80f);
+                var width = ImGuiWidgets.FitWidest("Cancel") + ImGuiDpi.Px(24f);
                 if (ImGuiWidgets.ColoredButton("Move", ImGuiWidgets.Primary, new Vector2(width, 0)))
                 {
                     commands.Add(ManipulatorCommand.MoveTo(moveTarget));
@@ -368,68 +455,116 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 ImGui.EndPopup();
             }
 
-            // A square pad. Returns the deflection (x right, y up), from -1 to 1, while dragged; zero otherwise.
-            static Vector2 Joystick(string id, float size, bool enableX, bool enableY)
+            static void CenterNextPopup()
+            {
+                var center = ImGui.GetWindowPos() + ImGui.GetWindowSize() * 0.5f;
+                ImGui.SetNextWindowPos(center, ImGuiCond.Appearing, new Vector2(0.5f, 0.5f));
+            }
+
+            // A round pad. Returns the deflection (x right, y up), from -1 to 1, while dragged; zero otherwise.
+            static Vector2 Joystick(string id, float size, bool enableX, bool enableY, bool enabled)
             {
                 var origin = ImGui.GetCursorScreenPos();
                 ImGui.InvisibleButton(id, new Vector2(size, size));
+                var active = enabled && ImGui.IsItemActive();
+                var hovered = enabled && ImGui.IsItemHovered();
                 var center = origin + new Vector2(size / 2, size / 2);
-                var radius = size / 2 - ImGuiDpi.Px(12f);
+                var radius = size / 2 - ImGuiDpi.Px(4f);
+                var travel = radius - ImGuiDpi.Px(14f);
                 var value = Vector2.Zero;
-                if (ImGui.IsItemActive())
+                if (active)
                 {
-                    var delta = (ImGui.GetIO().MousePos - center) / Math.Max(1f, radius);
+                    var delta = (ImGui.GetIO().MousePos - center) / Math.Max(1f, travel);
                     if (delta.Length() > 1) delta = Vector2.Normalize(delta);
                     value = new Vector2(enableX ? delta.X : 0, enableY ? -delta.Y : 0);
                 }
 
                 var draw = ImGui.GetWindowDrawList();
-                draw.AddRectFilled(origin, origin + new Vector2(size, size), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.TileColor), ImGuiDpi.Px(6f));
-                var line = ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.4f);
-                draw.AddLine(new Vector2(center.X, origin.Y + ImGuiDpi.Px(6f)), new Vector2(center.X, origin.Y + size - ImGuiDpi.Px(6f)), line);
-                draw.AddLine(new Vector2(origin.X + ImGuiDpi.Px(6f), center.Y), new Vector2(origin.X + size - ImGuiDpi.Px(6f), center.Y), line);
-                draw.AddCircle(center, radius, line);
-                var muted = ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.Muted);
-                draw.AddText(new Vector2(center.X + ImGuiDpi.Px(4f), origin.Y + ImGuiDpi.Px(2f)), muted, "+Z");
-                draw.AddText(new Vector2(origin.X + size - ImGuiDpi.Px(22f), center.Y + ImGuiDpi.Px(2f)), muted, "+X");
-                var knob = center + new Vector2(value.X, -value.Y) * radius;
-                var color = ImGui.IsItemActive() ? ImGuiWidgets.Primary : ImGuiWidgets.Muted;
-                draw.AddCircleFilled(knob, ImGuiDpi.Px(10f), ImGui.ColorConvertFloat4ToU32(color));
+                draw.AddCircleFilled(center, radius, ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.TileColor), 48);
+                draw.AddCircle(center, radius, ImGuiWidgets.WithAlpha(hovered || active ? ImGuiWidgets.Primary : ImGuiWidgets.Muted, hovered || active ? 0.6f : 0.25f), 48, ImGuiDpi.Px(1.5f));
+                draw.AddCircle(center, travel * 0.5f, ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.12f), 48);
+                var guide = ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.18f);
+                if (enableY) draw.AddLine(center - new Vector2(0, travel), center + new Vector2(0, travel), guide);
+                if (enableX) draw.AddLine(center - new Vector2(travel, 0), center + new Vector2(travel, 0), guide);
+
+                var label = ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.Muted);
+                var pad = ImGuiDpi.Px(4f);
+                if (enableY)
+                {
+                    DrawCentered(draw, "+Z", new Vector2(center.X, origin.Y + pad + ImGui.GetTextLineHeight() / 2), label);
+                    DrawCentered(draw, "-Z", new Vector2(center.X, origin.Y + size - pad - ImGui.GetTextLineHeight() / 2), label);
+                }
+                if (enableX)
+                {
+                    DrawCentered(draw, "-X", new Vector2(origin.X + pad + ImGuiDpi.Px(9f), center.Y), label);
+                    DrawCentered(draw, "+X", new Vector2(origin.X + size - pad - ImGuiDpi.Px(9f), center.Y), label);
+                }
+
+                var knob = center + new Vector2(value.X, -value.Y) * travel;
+                if (active) draw.AddLine(center, knob, ImGuiWidgets.WithAlpha(ImGuiWidgets.Primary, 0.5f), ImGuiDpi.Px(2f));
+                draw.AddCircleFilled(knob, ImGuiDpi.Px(13f), ImGui.ColorConvertFloat4ToU32(active ? ImGuiWidgets.Primary : new Vector4(0.36f, 0.38f, 0.42f, 1f)), 32);
+                draw.AddCircle(knob, ImGuiDpi.Px(13f), ImGuiWidgets.WithAlpha(new Vector4(1, 1, 1, 1), active ? 0.35f : 0.12f), 32, ImGuiDpi.Px(1f));
                 return value;
             }
 
             // A vertical throttle. Returns the deflection (up positive), from -1 to 1, while dragged; zero otherwise.
-            static float Throttle(string id, string label, float height, float shown = 0, bool interactive = true)
+            static float Throttle(string id, string label, float height, float shown, bool interactive)
             {
-                var width = ImGuiDpi.Px(36f);
+                var width = ImGuiDpi.Px(34f);
+                var labelHeight = ImGui.GetTextLineHeight();
+                var trackHeight = height - labelHeight - ImGuiDpi.Px(6f);
                 ImGui.BeginGroup();
                 var origin = ImGui.GetCursorScreenPos();
-                ImGui.InvisibleButton(id, new Vector2(width, height));
-                var center = origin.Y + height / 2;
-                var travel = height / 2 - ImGuiDpi.Px(8f);
-                var value = shown;
+                ImGui.InvisibleButton(id, new Vector2(width, trackHeight));
                 var active = interactive && ImGui.IsItemActive();
-                if (active)
-                {
-                    value = Math.Max(-1f, Math.Min(1f, (center - ImGui.GetIO().MousePos.Y) / Math.Max(1f, travel)));
-                }
-                else if (interactive)
-                {
-                    value = 0;
-                }
+                var hovered = interactive && ImGui.IsItemHovered();
+                var center = origin.Y + trackHeight / 2;
+                var travel = trackHeight / 2 - ImGuiDpi.Px(10f);
+                var value = shown;
+                if (active) value = Math.Max(-1f, Math.Min(1f, (center - ImGui.GetIO().MousePos.Y) / Math.Max(1f, travel)));
+                else if (interactive) value = 0;
 
                 var draw = ImGui.GetWindowDrawList();
-                draw.AddRectFilled(origin, origin + new Vector2(width, height), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.TileColor), ImGuiDpi.Px(6f));
-                draw.AddLine(new Vector2(origin.X + ImGuiDpi.Px(4f), center), new Vector2(origin.X + width - ImGuiDpi.Px(4f), center), ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.4f));
+                var rounding = width / 2;
+                draw.AddRectFilled(origin, origin + new Vector2(width, trackHeight), ImGui.ColorConvertFloat4ToU32(ImGuiWidgets.TileColor), rounding);
+                draw.AddRect(origin, origin + new Vector2(width, trackHeight), ImGuiWidgets.WithAlpha(hovered || active ? ImGuiWidgets.Primary : ImGuiWidgets.Muted, hovered || active ? 0.6f : 0.25f), rounding, ImDrawFlags.None, ImGuiDpi.Px(1.5f));
+                var mid = origin.X + width / 2;
+                draw.AddLine(new Vector2(mid - ImGuiDpi.Px(6f), center), new Vector2(mid + ImGuiDpi.Px(6f), center), ImGuiWidgets.WithAlpha(ImGuiWidgets.Muted, 0.3f));
                 var y = center - value * travel;
-                var color = active || (!interactive && value != 0) ? ImGuiWidgets.Primary : ImGuiWidgets.Muted;
-                draw.AddRectFilled(new Vector2(origin.X + ImGuiDpi.Px(4f), y - ImGuiDpi.Px(5f)), new Vector2(origin.X + width - ImGuiDpi.Px(4f), y + ImGuiDpi.Px(5f)), ImGui.ColorConvertFloat4ToU32(color), ImGuiDpi.Px(3f));
+                var showing = active || (!interactive && value != 0);
+                if (showing) draw.AddLine(new Vector2(mid, center), new Vector2(mid, y), ImGuiWidgets.WithAlpha(ImGuiWidgets.Primary, 0.5f), ImGuiDpi.Px(2f));
+                var knobHalf = new Vector2(width / 2 - ImGuiDpi.Px(4f), ImGuiDpi.Px(6f));
+                draw.AddRectFilled(new Vector2(mid, y) - knobHalf, new Vector2(mid, y) + knobHalf, ImGui.ColorConvertFloat4ToU32(showing ? ImGuiWidgets.Primary : new Vector4(0.36f, 0.38f, 0.42f, 1f)), ImGuiDpi.Px(4f));
+
+                ImGui.SetCursorScreenPos(new Vector2(origin.X, origin.Y + trackHeight + ImGuiDpi.Px(6f)));
                 var labelSize = ImGui.CalcTextSize(label);
-                ImGui.SetCursorScreenPos(new Vector2(origin.X + (width - labelSize.X) / 2, origin.Y + height + ImGui.GetStyle().ItemSpacing.Y));
-                ImGui.TextUnformatted(label);
+                ImGui.SetCursorPosX(ImGui.GetCursorPosX() + (width - labelSize.X) / 2);
+                ImGui.TextColored(ImGuiWidgets.Muted, label);
                 ImGui.EndGroup();
                 return interactive ? value : 0;
             }
+
+            static void DrawCentered(ImDrawListPtr draw, string text, Vector2 center, uint color)
+            {
+                var size = ImGui.CalcTextSize(text);
+                draw.AddText(center - size / 2, color, text);
+            }
+
+            void Add(ManipulatorCommand command)
+            {
+                if (command != null) commands.Add(command);
+            }
+
+            static int IndexOf(double[] options, double value)
+            {
+                for (int i = 0; i < options.Length; i++)
+                {
+                    if (Math.Abs(options[i] - value) < 1e-9) return i;
+                }
+                return -1;
+            }
+
+            static string FormatNumber(double value) => value.ToString(CultureInfo.InvariantCulture);
         }
     }
 }

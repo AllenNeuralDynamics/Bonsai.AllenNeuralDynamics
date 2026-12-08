@@ -107,6 +107,96 @@ namespace AllenNeuralDynamics.Core.Design
             }
         }
 
+        /// <summary>Background of cards.</summary>
+        public static readonly Vector4 CardColor = new Vector4(0.165f, 0.173f, 0.192f, 1f);
+
+        /// <summary>
+        /// Returns the width that fits the widest of <paramref name="labels"/> on a button, so a
+        /// control keeps its size when its text changes.
+        /// </summary>
+        public static float FitWidest(params string[] labels)
+        {
+            var padding = ImGui.GetStyle().FramePadding.X * 2;
+            var widest = 0f;
+            foreach (var label in labels) widest = Math.Max(widest, ImGui.CalcTextSize(label).X);
+            return widest + padding;
+        }
+
+        /// <summary>
+        /// Draws a status chip: a colored dot and a label, at a fixed width so changing the label
+        /// does not move what follows. Returns true when clicked.
+        /// </summary>
+        public static bool StatusChip(string id, string label, Vector4 color, float width)
+        {
+            var height = ImGui.GetFrameHeight();
+            var origin = ImGui.GetCursorScreenPos();
+            var clicked = ImGui.InvisibleButton(id, new Vector2(width, height));
+            var hovered = ImGui.IsItemHovered();
+            var draw = ImGui.GetWindowDrawList();
+            var rounding = height / 2;
+            draw.AddRectFilled(origin, origin + new Vector2(width, height), WithAlpha(color, hovered ? 0.24f : 0.14f), rounding);
+            var dot = origin + new Vector2(rounding, height / 2);
+            draw.AddCircleFilled(dot, ImGuiDpi.Px(3.5f), ImGui.ColorConvertFloat4ToU32(color));
+            var textSize = ImGui.CalcTextSize(label);
+            var textX = origin.X + rounding + ImGuiDpi.Px(8f);
+            draw.AddText(new Vector2(textX, origin.Y + (height - textSize.Y) / 2), ImGui.ColorConvertFloat4ToU32(color), label);
+            return clicked;
+        }
+
+        /// <summary>
+        /// Draws a segmented control: equal-width options, the selected one filled. Returns true
+        /// when the selection changed.
+        /// </summary>
+        public static bool Segmented(string id, string[] options, ref int selected, float segmentWidth)
+        {
+            var changed = false;
+            ImGui.PushID(id);
+            ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(ImGuiDpi.Px(2f), ImGui.GetStyle().ItemSpacing.Y));
+            for (int i = 0; i < options.Length; i++)
+            {
+                if (i > 0) ImGui.SameLine();
+                var isSelected = i == selected;
+                ImGui.PushStyleColor(ImGuiCol.Button, isSelected ? Primary : TileColor);
+                ImGui.PushStyleColor(ImGuiCol.ButtonHovered, isSelected ? Primary : new Vector4(0.24f, 0.25f, 0.28f, 1f));
+                ImGui.PushStyleColor(ImGuiCol.ButtonActive, Primary);
+                ImGui.PushStyleColor(ImGuiCol.Text, isSelected ? new Vector4(1, 1, 1, 1) : Muted);
+                if (ImGui.Button(options[i] + "##" + i, new Vector2(segmentWidth, 0)) && !isSelected)
+                {
+                    selected = i;
+                    changed = true;
+                }
+                ImGui.PopStyleColor(4);
+            }
+            ImGui.PopStyleVar();
+            ImGui.PopID();
+            return changed;
+        }
+
+        /// <summary>
+        /// Begins a card: a rounded panel with an optional title, sized to its content height.
+        /// Always call <see cref="EndCard"/>.
+        /// </summary>
+        public static void BeginCard(string id, string title, float width = 0)
+        {
+            ImGui.PushStyleColor(ImGuiCol.ChildBg, CardColor);
+            ImGui.PushStyleVar(ImGuiStyleVar.ChildRounding, ImGuiDpi.Px(8f));
+            ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(ImGuiDpi.Px(12f), ImGuiDpi.Px(10f)));
+            ImGui.BeginChild(id, new Vector2(width, 0), ImGuiChildFlags.AlwaysUseWindowPadding | ImGuiChildFlags.AutoResizeY, ImGuiWindowFlags.NoScrollbar);
+            if (!string.IsNullOrEmpty(title))
+            {
+                SectionHeader(title);
+                ImGui.Spacing();
+            }
+        }
+
+        /// <summary>Ends a card started with <see cref="BeginCard"/>.</summary>
+        public static void EndCard()
+        {
+            ImGui.EndChild();
+            ImGui.PopStyleVar(2);
+            ImGui.PopStyleColor();
+        }
+
         /// <summary>Draws a muted "(?)" marker that shows <paramref name="text"/> when hovered.</summary>
         public static void HelpMarker(string text)
         {

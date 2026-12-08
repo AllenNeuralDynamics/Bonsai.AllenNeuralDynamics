@@ -75,17 +75,23 @@ namespace AllenNeuralDynamics.AindManipulator.Design.Tests
         }
 
         [Fact]
-        public void StepModeMovesOneStepPerPush()
+        public void StepMovesOneAxisByTheStepSize()
         {
-            var control = new ManipulatorControl { Mode = ManipulatorJogMode.Step, StepSize = 0.5 };
-            var first = Update(control, State(), y1: -1).Single();
-            Assert.Equal(ManipulatorCommandKind.MoveBy, first.Kind);
-            Assert.Equal(-0.5, first.Position.Y1);
-            Assert.Equal(0, first.Position.X);
+            var control = new ManipulatorControl { StepSize = 0.5 };
+            var command = control.Step(State(), Axis.Y1, -1);
+            Assert.Equal(ManipulatorCommandKind.MoveBy, command.Kind);
+            Assert.Equal(-0.5, command.Position.Y1);
+            Assert.Equal(0, command.Position.X);
+        }
 
-            Assert.Empty(Update(control, State(), y1: -1));
-            Assert.Empty(Update(control, State(), y1: 0));
-            Assert.Single(Update(control, State(), y1: -1));
+        [Fact]
+        public void StepIsIgnoredWhileLockedOrHoming()
+        {
+            var control = new ManipulatorControl();
+            Assert.False(control.CanMove(State(homed: false)));
+            Assert.Null(control.Step(State(homed: false), Axis.X, 1));
+            Assert.Null(control.Step(State(homing: true), Axis.X, 1));
+            Assert.True(control.CanMove(State()));
         }
 
         [Fact]
@@ -110,7 +116,7 @@ namespace AllenNeuralDynamics.AindManipulator.Design.Tests
                 gui.Frames(2, () => Assert.Empty(panel.Draw(channel, true)));
                 channel.Publish(State(homed: true));
                 gui.Frames(2, () => Assert.Empty(panel.Draw(channel, true)));
-                panel.Control.Mode = ManipulatorJogMode.Step;
+                panel.Yoked = false;
                 gui.Frame(() => panel.Draw(channel, true));
                 channel.Publish(State(homing: true));
                 gui.Frame(() => panel.Draw(channel, true));
