@@ -148,6 +148,17 @@ namespace AllenNeuralDynamics.Video.Design
             return ProcessCameras(frames, cameras, frame => frame.Value?.Image);
         }
 
+        /// <summary>
+        /// Draws the camera picked in the toolbar from a stream of Harp-timestamped cameras grouped
+        /// by name (for example webcams from <c>VideoCaptureDevice</c> + <c>CreateTimestamped</c>);
+        /// only the selected camera is subscribed.
+        /// </summary>
+        /// <returns>The images of the selected camera.</returns>
+        public IObservable<IplImage> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<IGroupedObservable<string, Timestamped<IplImage>>> cameras)
+        {
+            return ProcessCameras(frames, cameras, frame => frame.Value);
+        }
+
         IObservable<IplImage> ProcessCameras<TTickSource, TFrame>(IObservable<TTickSource> frames, IObservable<IGroupedObservable<string, TFrame>> cameras, Func<TFrame, IplImage> getImage)
         {
             return Observable.Create<IplImage>(observer =>

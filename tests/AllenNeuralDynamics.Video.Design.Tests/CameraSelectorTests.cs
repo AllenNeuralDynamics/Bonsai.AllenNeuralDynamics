@@ -122,6 +122,7 @@ namespace AllenNeuralDynamics.Video.Design.Tests
             Build(ticks, Expression.Constant(Observable.Never<IplImage>()));
             Build(ticks, Expression.Constant(Observable.Never<IGroupedObservable<string, IplImage>>()));
             Build(ticks, Expression.Constant(Observable.Never<IGroupedObservable<string, Bonsai.Harp.Timestamped<SpinnakerDataFrame>>>()));
+            Build(ticks, Expression.Constant(Observable.Never<IGroupedObservable<string, Bonsai.Harp.Timestamped<IplImage>>>()));
         }
 
         static void Build(params Expression[] arguments)
