@@ -11,15 +11,12 @@ using Bonsai.ImPlot;
 namespace AllenNeuralDynamics.Core.Design
 {
     /// <summary>
-    /// Displays an <see cref="ImGuiPanelBuilder"/> panel, drawing at its frame rate and with its
-    /// vertical sync setting.
+    /// Displays an <see cref="ImGuiPanelBuilder"/> panel, with its vertical sync setting.
+    /// The frame rate is the one of the Bonsai.ImGui host.
     /// </summary>
     public class ImGuiPanelVisualizer : ImGuiMashupVisualizer
     {
         ImGuiPanelBuilder builder;
-
-        /// <inheritdoc/>
-        protected override int TargetInterval => builder?.FrameInterval ?? base.TargetInterval;
 
         /// <inheritdoc/>
         protected override IEnumerable<IExtensionFactory> GetExtensions()

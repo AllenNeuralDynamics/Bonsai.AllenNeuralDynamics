@@ -13,12 +13,11 @@ Bonsai.ImGui builders. It adds:
 
 | Property | Default | What it does |
 |---|---|---|
-| `FrameRate` | 50 | Frames drawn per second. Lower it to leave more CPU and GPU time to the rest of the workflow (for example, the VR render loop). |
 | `VSync` | false | Whether buffer swaps wait for the monitor refresh. It is set explicitly, because drivers differ in their default; when on, every frame can block the UI thread until the next refresh. |
 | `Theme` | Dark | `Dark` or `Light`. Applied before anything downstream draws. |
 
-ImPlot is always available inside a panel. Frame rate and vertical sync apply to the top-level
-panel of a visualizer window; panels nested inside it draw at its rate.
+ImPlot is always available inside a panel. The frame rate is set by the Bonsai.ImGui host. Vertical sync applies to the top-level
+panel of a visualizer window.
 
 ## Convention: every UI draws on the tick
 
