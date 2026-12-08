@@ -124,6 +124,7 @@ The packages now need **Bonsai 2.9 or newer**:
 |---|---|---|
 | `Bonsai.Core` | 2.8.x | 2.9.0 |
 | `Bonsai.Scripting.Expressions` | 2.8.0 | 2.10.0 |
+| `Harp.StepperDriver` (AindManipulator, HarpUtils) | 0.3.0 | 0.4.0 (what `CreateAindManipulator.bonsai` already needed; it failed to build with 0.3.0) |
 
 `AllenNeuralDynamics.Core` and `AllenNeuralDynamics.AindManipulator` now also ship `net8.0` builds.
 `AllenNeuralDynamics.AindManipulator` no longer depends on the `Bonsai` metapackage; it references `Bonsai.Core` and `Bonsai.Harp` instead,

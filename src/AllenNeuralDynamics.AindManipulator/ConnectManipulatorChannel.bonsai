@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WorkflowBuilder Version="2.9.0"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xmlns:p1="clr-namespace:AllenNeuralDynamics.AindManipulator;assembly=AllenNeuralDynamics.AindManipulator"
+                 xmlns="https://bonsai-rx.org/2018/workflow">
+  <Description>Connects a ManipulatorChannel (input) to the manipulator created by CreateAindManipulator: publishes its state to the channel, and forwards the channel commands to MoveTo, MoveBy, StopMotors, HomeMotors and GoToInitialPosition.</Description>
+  <Workflow>
+    <Nodes>
+      <Expression xsi:type="WorkflowInput" TypeArguments="p1:ManipulatorChannel">
+        <Name>Source1</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>ManipulatorPosition</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>IsMoving</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>IsHomed</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>Homing</Name>
+      </Expression>
+      <Expression xsi:type="SubscribeSubject">
+        <Name>AindManipulatorSettings</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ConnectManipulatorChannel" />
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ManipulatorCommandOfKind">
+          <p1:Kind>MoveTo</p1:Kind>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Position</Selector>
+      </Expression>
+      <Expression xsi:type="MulticastSubject">
+        <Name>MoveTo</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ManipulatorCommandOfKind">
+          <p1:Kind>MoveBy</p1:Kind>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="MemberSelector">
+        <Selector>Position</Selector>
+      </Expression>
+      <Expression xsi:type="MulticastSubject">
+        <Name>MoveBy</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ManipulatorCommandOfKind">
+          <p1:Kind>Stop</p1:Kind>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Unit" />
+      <Expression xsi:type="MulticastSubject">
+        <Name>StopMotors</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ManipulatorCommandOfKind">
+          <p1:Kind>Home</p1:Kind>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Unit" />
+      <Expression xsi:type="MulticastSubject">
+        <Name>HomeMotors</Name>
+      </Expression>
+      <Expression xsi:type="Combinator">
+        <Combinator xsi:type="p1:ManipulatorCommandOfKind">
+          <p1:Kind>GoToInitialPosition</p1:Kind>
+        </Combinator>
+      </Expression>
+      <Expression xsi:type="Unit" />
+      <Expression xsi:type="MulticastSubject">
+        <Name>GoToInitialPosition</Name>
+      </Expression>
+    </Nodes>
+    <Edges>
+      <Edge From="0" To="6" Label="Source1" />
+      <Edge From="1" To="6" Label="Source2" />
+      <Edge From="2" To="6" Label="Source3" />
+      <Edge From="3" To="6" Label="Source4" />
+      <Edge From="4" To="6" Label="Source5" />
+      <Edge From="5" To="6" Label="Source6" />
+      <Edge From="6" To="7" Label="Source1" />
+      <Edge From="7" To="8" Label="Source1" />
+      <Edge From="8" To="9" Label="Source1" />
+      <Edge From="6" To="10" Label="Source1" />
+      <Edge From="10" To="11" Label="Source1" />
+      <Edge From="11" To="12" Label="Source1" />
+      <Edge From="6" To="13" Label="Source1" />
+      <Edge From="13" To="14" Label="Source1" />
+      <Edge From="14" To="15" Label="Source1" />
+      <Edge From="6" To="16" Label="Source1" />
+      <Edge From="16" To="17" Label="Source1" />
+      <Edge From="17" To="18" Label="Source1" />
+      <Edge From="6" To="19" Label="Source1" />
+      <Edge From="19" To="20" Label="Source1" />
+      <Edge From="20" To="21" Label="Source1" />
+    </Edges>
+  </Workflow>
+</WorkflowBuilder>

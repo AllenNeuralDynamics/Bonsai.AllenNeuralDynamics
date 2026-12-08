@@ -38,6 +38,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9FDEE4F6
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.Core.Design.Tests", "tests\AllenNeuralDynamics.Core.Design.Tests\AllenNeuralDynamics.Core.Design.Tests.csproj", "{10DAF716-BD71-42ED-A555-DD1C8D3205EB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.AindManipulator.Tests", "tests\AllenNeuralDynamics.AindManipulator.Tests\AllenNeuralDynamics.AindManipulator.Tests.csproj", "{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -96,6 +98,10 @@ Global
 		{10DAF716-BD71-42ED-A555-DD1C8D3205EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{10DAF716-BD71-42ED-A555-DD1C8D3205EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{10DAF716-BD71-42ED-A555-DD1C8D3205EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -109,5 +115,6 @@ Global
 		{C310584C-9417-40BE-A1B9-24CB989A7B87} = {6113BD0C-FB50-413F-93C2-CBE0BC75CA91}
 		{B36F9E2B-3950-42E3-8399-04E5895F1C74} = {6113BD0C-FB50-413F-93C2-CBE0BC75CA91}
 		{10DAF716-BD71-42ED-A555-DD1C8D3205EB} = {9FDEE4F6-7C3D-4876-8713-63C8DC128391}
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA} = {9FDEE4F6-7C3D-4876-8713-63C8DC128391}
 	EndGlobalSection
 EndGlobal

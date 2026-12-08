@@ -13,7 +13,7 @@
     <PackageReference Include="Bonsai.Harp" Version="3.6.0" />
     <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="Harp.StepperDriver" Version="0.3.0" />
+    <PackageReference Include="Harp.StepperDriver" Version="0.4.0" />
   </ItemGroup>
  
   <ItemGroup>
