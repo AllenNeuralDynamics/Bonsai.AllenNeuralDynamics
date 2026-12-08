@@ -67,6 +67,32 @@ namespace AllenNeuralDynamics.Core.Design.Tests
             for (int i = 0; i < count; i++) Frame(draw);
         }
 
+        /// <summary>
+        /// Hovers the mouse over a grid of points and returns the points where ImGui saw two or
+        /// more items with the hovered ID (the "conflicting ID" programmer error, which ImGui only
+        /// detects under the mouse). Empty when every hovered item has a unique ID.
+        /// </summary>
+        public IReadOnlyList<Vector2> FindIdConflicts(Action draw, float step = 12f)
+        {
+            var io = ImGui.GetIO();
+            io.ConfigDebugHighlightIdConflicts = true;
+            var conflicts = new List<Vector2>();
+            Frames(2, draw); // lay out once before hovering
+            for (var y = step / 2; y < io.DisplaySize.Y; y += step)
+            {
+                for (var x = step / 2; x < io.DisplaySize.X; x += step)
+                {
+                    io.AddMousePosEvent(x, y);
+                    // The hovered ID settles one frame after the mouse moves; the count is from the frame before.
+                    Frames(2, draw);
+                    if (context.HoveredIdPreviousFrameItemCount > 1) conflicts.Add(new Vector2(x, y));
+                }
+            }
+            io.AddMousePosEvent(-float.MaxValue, -float.MaxValue);
+            Frame(draw);
+            return conflicts;
+        }
+
         public void Dispose()
         {
             AindImGuiStyle.Forget((IntPtr)context.Handle);

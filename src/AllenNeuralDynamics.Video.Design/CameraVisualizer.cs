@@ -215,6 +215,8 @@ namespace AllenNeuralDynamics.Video.Design
             long rateCount;
             double rate;
 
+            readonly int id = ImGuiWidgets.NewScopeId();
+
             public CameraView(CameraVisualizer settings)
             {
                 this.settings = settings;
@@ -246,6 +248,14 @@ namespace AllenNeuralDynamics.Video.Design
             public void Draw(bool visible)
             {
                 if (!visible) return;
+                // Each view has its own ID scope, so several views in one panel never conflict.
+                ImGui.PushID(id);
+                try { DrawView(); }
+                finally { ImGui.PopID(); }
+            }
+
+            void DrawView()
+            {
                 transform.FlipHorizontal = settings.FlipHorizontal;
                 transform.FlipVertical = settings.FlipVertical;
                 transform.Rotation = settings.Rotation;
@@ -349,7 +359,7 @@ namespace AllenNeuralDynamics.Video.Design
                 // At least a fixed width, so the toolbar does not shift as cameras arrive.
                 var width = Math.Max(ImGuiDpi.Px(200f), ImGuiWidgets.FitWidest(names) + ImGui.GetFrameHeight() + ImGuiDpi.Px(8f));
                 ImGui.SetNextItemWidth(width);
-                if (ImGui.BeginCombo("##camera", selected ?? "Waiting for cameras…"))
+                if (ImGui.BeginCombo("##picker", selected ?? "Waiting for cameras…"))
                 {
                     foreach (var name in names)
                     {
@@ -395,7 +405,7 @@ namespace AllenNeuralDynamics.Video.Design
             {
                 px = py = -1;
                 ImGui.SetCursorScreenPos(regionMin);
-                ImGui.InvisibleButton("##camera", regionSize, ImGuiButtonFlags.MouseButtonLeft);
+                ImGui.InvisibleButton("##image", regionSize, ImGuiButtonFlags.MouseButtonLeft);
                 var hovered = ImGui.IsItemHovered();
                 var active = ImGui.IsItemActive();
                 var io = ImGui.GetIO();

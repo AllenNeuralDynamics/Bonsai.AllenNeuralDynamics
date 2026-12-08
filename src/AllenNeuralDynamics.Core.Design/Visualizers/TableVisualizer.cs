@@ -48,14 +48,21 @@ namespace AllenNeuralDynamics.Core.Design
         /// <returns>The notifications of <paramref name="source"/>, after drawing.</returns>
         public IObservable<TSource> Process<TSource>(IObservable<TSource> source)
         {
-            return source.Do(_ =>
+            return Observable.Defer(() =>
             {
-                ImGuiDpi.Apply();
-                if (!Visible) return;
-                // Font sizes are scaled by the DPI factor (style.FontScaleDpi) by ImGui itself.
-                ImGui.PushFont(ImGui.GetFont(), FontSize);
-                Draw(Item, HideHeader, IncludeInherited);
-                ImGui.PopFont();
+                // One ID scope per subscription: several tables can share one window.
+                var scopeId = ImGuiWidgets.NewScopeId();
+                return source.Do(_ =>
+                {
+                    ImGuiDpi.Apply();
+                    if (!Visible) return;
+                    ImGui.PushID(scopeId);
+                    // Font sizes are scaled by the DPI factor (style.FontScaleDpi) by ImGui itself.
+                    ImGui.PushFont(ImGui.GetFont(), FontSize);
+                    Draw(Item, HideHeader, IncludeInherited);
+                    ImGui.PopFont();
+                    ImGui.PopID();
+                });
             });
         }
 

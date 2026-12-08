@@ -118,6 +118,8 @@ namespace AllenNeuralDynamics.AindManipulator.Design
             bool yoked = true;
             double lastFrame;
 
+            readonly int id = ImGuiWidgets.NewScopeId();
+
             public ManipulatorPanel(AindManipulatorVisualizer settings)
             {
                 this.settings = settings;
@@ -146,7 +148,13 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 control.StepSize = settings.StepSize;
 
                 var state = channel?.LatestState;
-                if (visible) DrawPanel(channel, state);
+                if (visible)
+                {
+                    // Each panel has its own ID scope, so several manipulators in one window never conflict.
+                    ImGui.PushID(id);
+                    try { DrawPanel(channel, state); }
+                    finally { ImGui.PopID(); }
+                }
                 if (!visible || !control.CanMove(state)) ResetControls();
 
                 var deflection = new ManipulatorPosition

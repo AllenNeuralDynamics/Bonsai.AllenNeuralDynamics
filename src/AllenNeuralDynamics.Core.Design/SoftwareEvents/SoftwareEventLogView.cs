@@ -51,7 +51,17 @@ namespace AllenNeuralDynamics.Core.Design
         public IReadOnlyList<SoftwareEventEntry> Rows => rows;
 
         /// <summary>Draws the view filling the available region.</summary>
+        readonly int scopeId = ImGuiWidgets.NewScopeId();
+
         public void Draw()
+        {
+            // Own ID scope: several logs can share one window.
+            ImGui.PushID(scopeId);
+            try { DrawView(); }
+            finally { ImGui.PopID(); }
+        }
+
+        void DrawView()
         {
             if (!paused) rows = log.Snapshot(filter);
 

@@ -152,6 +152,23 @@ namespace AllenNeuralDynamics.AindManipulator.Design.Tests
         }
 
         [Fact]
+        public void TwoManipulatorsInOnePanelHaveNoIdConflicts()
+        {
+            var left = new AindManipulatorVisualizer.ManipulatorPanel(new AindManipulatorVisualizer { Name = "Left" });
+            var right = new AindManipulatorVisualizer.ManipulatorPanel(new AindManipulatorVisualizer { Name = "Right" });
+            var channel = new ManipulatorChannel("ignored");
+            channel.Publish(State(homed: true));
+            using (var gui = new HeadlessImGui(900, 1400))
+            {
+                Assert.Empty(gui.FindIdConflicts(() =>
+                {
+                    left.Draw(channel, true);
+                    right.Draw(channel, true);
+                }, step: 16f));
+            }
+        }
+
+        [Fact]
         public void DrawsEveryStateWithoutErrors()
         {
             var settings = new AindManipulatorVisualizer { Name = "Left arm" };

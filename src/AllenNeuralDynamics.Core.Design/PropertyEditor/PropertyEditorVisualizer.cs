@@ -59,7 +59,17 @@ namespace AllenNeuralDynamics.Core.Design
         /// Draws the editor (on the UI thread). Returns a copy of the edited object when it should
         /// be emitted, or null.
         /// </summary>
+        readonly int scopeId = ImGuiWidgets.NewScopeId();
+
         public T Draw()
+        {
+            // Own ID scope: several editors can share one window.
+            ImGui.PushID(scopeId);
+            try { return DrawEditor(); }
+            finally { ImGui.PopID(); }
+        }
+
+        T DrawEditor()
         {
             var version = input.Version;
             if (version != seenVersion)

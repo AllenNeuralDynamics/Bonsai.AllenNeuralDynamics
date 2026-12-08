@@ -178,7 +178,17 @@ namespace AllenNeuralDynamics.Core.Design
                 return commands;
             }
 
+            readonly int scopeId = ImGuiWidgets.NewScopeId();
+
             public List<LauncherCommand> Draw(LauncherVisualizer settings)
+            {
+                // Own ID scope: several launchers can share one window.
+                ImGui.PushID(scopeId);
+                try { return DrawLauncher(settings); }
+                finally { ImGui.PopID(); }
+            }
+
+            List<LauncherCommand> DrawLauncher(LauncherVisualizer settings)
             {
                 var available = ImGui.GetContentRegionAvail();
                 var buttonSize = new Vector2(available.X, Math.Max(ImGui.GetFrameHeight() * 1.8f, ImGuiDpi.Px(44f)));

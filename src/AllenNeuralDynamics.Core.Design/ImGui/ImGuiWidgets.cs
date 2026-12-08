@@ -110,6 +110,15 @@ namespace AllenNeuralDynamics.Core.Design
             ImGui.PopStyleColor();
         }
 
+        static int nextScopeId;
+
+        /// <summary>
+        /// Returns a new ID for <c>ImGui.PushID</c>, unique in the process. A view that pushes
+        /// its own ID around its drawing can appear several times in one window without
+        /// "conflicting ID" errors (ImGui IDs are only unique within their ID stack).
+        /// </summary>
+        public static int NewScopeId() => System.Threading.Interlocked.Increment(ref nextScopeId);
+
         /// <summary>Shows <paramref name="text"/> as a tooltip when the previous item is hovered.</summary>
         public static void Tooltip(string text)
         {
