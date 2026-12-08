@@ -1,0 +1,7 @@
+<!--
+  Stops projects under docs/ (Harp device interfaces in submodules, harp.schemaprocessor) from
+  inheriting the repository build configuration in ../Directory.Build.props. They are built with
+  their own settings, as in their source repositories.
+-->
+<Project>
+</Project>

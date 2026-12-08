@@ -3,13 +3,9 @@
   <PropertyGroup>
     <Title>AllenNeuralDynamics.AindManipulator</Title>
     <Description>A package with utilities for interfacing with the AIND manipulator</Description>
-    <GeneratePackageOnBuild Condition="'$(Configuration)'=='Release'">true</GeneratePackageOnBuild>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryType>git</RepositoryType>
     <PackageTags>Bonsai Rx Manipulator AllenNeuralDynamics</PackageTags>
     <TargetFramework>net480</TargetFramework>
-    <Features>strict</Features>
-    <Version>0.4.1</Version>
+    <PackageGroup>manipulator</PackageGroup>
   </PropertyGroup>
 
   <ItemGroup>
@@ -22,10 +18,6 @@
  
   <ItemGroup>
     <EmbeddedResource Include="**\*.bonsai" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="README.md" PackagePath="/" />
   </ItemGroup>
 
   <ItemGroup>

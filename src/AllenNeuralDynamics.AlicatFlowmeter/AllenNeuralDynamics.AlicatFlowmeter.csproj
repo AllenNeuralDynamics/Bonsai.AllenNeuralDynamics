@@ -3,13 +3,9 @@
   <PropertyGroup>
     <Title>AllenNeuralDynamics.AlicatFlowmeter</Title>
     <Description>A bonsai package for communicating with Alicat Scientific Flowmeter.</Description>
-    <GeneratePackageOnBuild Condition="'$(Configuration)'=='Release'">true</GeneratePackageOnBuild>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryType>git</RepositoryType>
     <PackageTags>Bonsai Rx Alicat Flowmeter AllenNeuralDynamics</PackageTags>
-    <TargetFramework>net472</TargetFramework>
-    <Features>strict</Features>
-    <Version>0.1.0</Version>
+    <TargetFrameworks>net472;net8.0</TargetFrameworks>
+    <PackageGroup>alicat-flowmeter</PackageGroup>
   </PropertyGroup>
 
   <ItemGroup>
@@ -19,10 +15,6 @@
 
   <ItemGroup>
     <EmbeddedResource Include="**\*.bonsai" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="README.md" PackagePath="/" />
   </ItemGroup>
 
 </Project>

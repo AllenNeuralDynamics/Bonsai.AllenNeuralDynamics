@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <Authors>Bruno Cruz</Authors>
+    <Copyright>Copyright © Allen Institute for Neural Dynamics</Copyright>
+    <PackageProjectUrl>https://allenneuraldynamics.github.io/Bonsai.AllenNeuralDynamics/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+</Project>

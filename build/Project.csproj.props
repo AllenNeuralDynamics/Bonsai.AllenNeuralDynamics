@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>annotations</Nullable>
+    <!-- Missing XML documentation is not an error while the existing code base is being documented. -->
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- Package icon shown by the Bonsai package manager. -->
+  <ItemGroup>
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)AllenNeuralDynamics.svg" Visible="false">
+      <LogicalName>$(MSBuildProjectName).$(MSBuildProjectName).svg</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

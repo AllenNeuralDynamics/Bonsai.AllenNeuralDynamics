@@ -18,3 +18,7 @@
     href: aind-manipulator.md
   - name: EnvironmentSensor
     href: environment-sensor.md
+- name: Contributing
+  items:
+  - name: Building and releasing
+    href: releasing.md
