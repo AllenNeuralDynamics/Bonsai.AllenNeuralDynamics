@@ -6,6 +6,8 @@
     href: version-control.md
   - name: Core Logging
     href: core-logging.md
+  - name: Core ImGui visualizers
+    href: core-imgui.md
   - name: Harp Utilities
     href: harp-utils.md
   - name: LicketySplitLickDetector

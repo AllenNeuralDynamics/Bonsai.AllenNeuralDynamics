@@ -3,14 +3,20 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Title>AllenNeuralDynamics.Core.Design</Title>
     <Description>A bonsai design package for core primitives used in AIND experiments.</Description>
-    <PackageTags>Bonsai Rx Core AllenNeuralDynamics</PackageTags>
+    <PackageTags>Bonsai Rx Core AllenNeuralDynamics ImGui</PackageTags>
     <TargetFramework>net472</TargetFramework>
     <PackageGroup>core</PackageGroup>
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="AllenNeuralDynamics.Core.Design.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\AllenNeuralDynamics.Core\AllenNeuralDynamics.Core.csproj" />
-    <PackageReference Include="Bonsai.Design" Version="2.8.1" />
+    <PackageReference Include="Bonsai.Design" Version="2.9.0" />
+    <PackageReference Include="Bonsai.ImGui.Design" Version="0.2.0" />
+    <PackageReference Include="Bonsai.ImPlot" Version="0.2.0" />
     <PackageReference Include="System.Collections.Immutable" Version="8.0.0" />
   </ItemGroup>
 

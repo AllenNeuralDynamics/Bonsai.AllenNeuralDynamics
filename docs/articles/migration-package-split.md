@@ -128,3 +128,15 @@ The packages now need **Bonsai 2.9 or newer**:
 `AllenNeuralDynamics.Core` and `AllenNeuralDynamics.AindManipulator` now also ship `net8.0` builds.
 `AllenNeuralDynamics.AindManipulator` no longer depends on the `Bonsai` metapackage; it references `Bonsai.Core` and `Bonsai.Harp` instead,
 and targets `net472` (was `net480`).
+
+## ImGui foundation (Core.Design)
+
+| Before | After |
+|---|---|
+| WinForms `AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer` (text box, name filter) | ImGui `AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer`: same type name, so saved layouts still open it. Adds search, per-name toggles, pause and an event inspector. See [Core - ImGui visualizers](core-imgui.md). |
+| `imviz:ImGuiVisualizerBuilder` / `imviz:ImPlotVisualizerBuilder` (Bonsai.ImGui) in AIND panels | `ImGuiPanel` from `clr-namespace:AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` (adds `FrameRate`, `VSync`, `Theme`; ImPlot always on). Optional; the Bonsai.ImGui builders still work. |
+| Local copies of `Latest<T>`, style, DPI and widget helpers (for example `HsfpStyle`, `HsfpDpi`, `HsfpUi`) | `Latest<T>`, `AindImGuiStyle`, `ImGuiDpi`, `ImGuiWidgets` in Core.Design. |
+| `ImGui.GetIO().Handle->ConfigErrorRecoveryEnableAssert = 0;` in each visualizer | Not needed: Bonsai.ImGui 0.2.0 turns assertions off, and `AindImGuiStyle` does it too. |
+
+`AllenNeuralDynamics.Core.Design` now depends on `Bonsai.ImGui.Design` 0.2.0 and `Bonsai.ImPlot` 0.2.0
+(and through them `Bonsai.Design` 2.9.0).
