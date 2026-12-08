@@ -69,6 +69,7 @@ namespace AllenNeuralDynamics.Core.Design.Tests
 
         public void Dispose()
         {
+            AindImGuiStyle.Forget((IntPtr)context.Handle);
             ImPlot.SetCurrentContext(null);
             ImPlot.DestroyContext(plotContext);
             ImGui.SetCurrentContext(null);
