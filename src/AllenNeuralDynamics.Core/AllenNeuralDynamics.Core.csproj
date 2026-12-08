@@ -4,7 +4,7 @@
     <Title>AllenNeuralDynamics.Core</Title>
     <Description>A bonsai package for core primitives used in AIND experiments.</Description>
     <PackageTags>Bonsai Rx Core AllenNeuralDynamics</PackageTags>
-    <TargetFramework>net472</TargetFramework>
+    <TargetFrameworks>net472;net8.0</TargetFrameworks>
     <PackageGroup>core</PackageGroup>
   </PropertyGroup>
 
@@ -13,9 +13,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Bonsai.Core" Version="2.8.2" />
+    <PackageReference Include="Bonsai.Core" Version="2.9.0" />
     <PackageReference Include="Bonsai.Harp" Version="3.6.0" />
-    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.8.0" />
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
     <PackageReference Include="Bonsai.System" Version="2.8.1" />
     <ProjectReference Include="..\AllenNeuralDynamics.AindBehaviorServices\AllenNeuralDynamics.AindBehaviorServices.csproj" />
   </ItemGroup>

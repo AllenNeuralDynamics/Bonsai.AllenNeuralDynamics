@@ -4,7 +4,7 @@
     <Title>AllenNeuralDynamics.AindManipulator.Design</Title>
     <Description>A bonsai design package with the user interface for the AIND manipulator.</Description>
     <PackageTags>Bonsai Rx Manipulator AllenNeuralDynamics</PackageTags>
-    <TargetFramework>net480</TargetFramework>
+    <TargetFramework>net472</TargetFramework>
     <PackageGroup>manipulator</PackageGroup>
   </PropertyGroup>
 
@@ -15,7 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AllenNeuralDynamics.AindManipulator\AllenNeuralDynamics.AindManipulator.csproj" />
     <PackageReference Include="Bonsai.Gui" Version="0.1.0" />
-    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.8.0" />
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
   </ItemGroup>
 
 </Project>

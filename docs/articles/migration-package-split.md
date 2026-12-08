@@ -115,3 +115,16 @@ If a workflow uses them directly, add them to the Bonsai environment:
 | `Bonsai.Gui` | `AllenNeuralDynamics.AindManipulator.Design`, `AllenNeuralDynamics.Video.Design` |
 
 `AllenNeuralDynamics.Core` now references `Bonsai.System` directly (it used to come through `Bonsai.Vision`).
+
+## Minimum Bonsai version
+
+The packages now need **Bonsai 2.9 or newer**:
+
+| Package | Old minimum | New minimum |
+|---|---|---|
+| `Bonsai.Core` | 2.8.x | 2.9.0 |
+| `Bonsai.Scripting.Expressions` | 2.8.0 | 2.10.0 |
+
+`AllenNeuralDynamics.Core` and `AllenNeuralDynamics.AindManipulator` now also ship `net8.0` builds.
+`AllenNeuralDynamics.AindManipulator` no longer depends on the `Bonsai` metapackage; it references `Bonsai.Core` and `Bonsai.Harp` instead,
+and targets `net472` (was `net480`).

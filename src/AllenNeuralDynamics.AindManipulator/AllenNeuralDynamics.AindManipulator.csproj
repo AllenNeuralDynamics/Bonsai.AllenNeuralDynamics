@@ -4,13 +4,14 @@
     <Title>AllenNeuralDynamics.AindManipulator</Title>
     <Description>A package with utilities for interfacing with the AIND manipulator</Description>
     <PackageTags>Bonsai Rx Manipulator AllenNeuralDynamics</PackageTags>
-    <TargetFramework>net480</TargetFramework>
+    <TargetFrameworks>net472;net8.0</TargetFrameworks>
     <PackageGroup>manipulator</PackageGroup>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Bonsai" Version="2.8.4" />
-    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.8.0" />
+    <PackageReference Include="Bonsai.Core" Version="2.9.0" />
+    <PackageReference Include="Bonsai.Harp" Version="3.6.0" />
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Harp.StepperDriver" Version="0.3.0" />
   </ItemGroup>
@@ -23,7 +24,7 @@
     <Folder Include="DataSchemas\" />
   </ItemGroup>
 
-  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+  <Target Name="GenerateDataSchemaClasses" BeforeTargets="DispatchToInnerBuilds">
     <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/v0.13.4/schema/aind_manipulator.json -o $(ProjectDir)DataSchemas/aind_manipulator.json&#xD;&#xA;          dotnet tool restore&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_manipulator.json --namespace AllenNeuralDynamics.AindManipulator --serializer json --name AllenNeuralDynamics.AindManipulator.Generated.cs" />
   </Target>
 

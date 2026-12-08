@@ -15,7 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\AllenNeuralDynamics.Core\AllenNeuralDynamics.Core.csproj" />
     <PackageReference Include="Bonsai.Harp" Version="3.6.0" />
-    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.8.0" />
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
     <PackageReference Include="Bonsai.Spinnaker" Version="0.7.1" />
     <PackageReference Include="Bonsai.System" Version="2.8.1" />
     <PackageReference Include="Bonsai.Vision" Version="2.8.1" />
