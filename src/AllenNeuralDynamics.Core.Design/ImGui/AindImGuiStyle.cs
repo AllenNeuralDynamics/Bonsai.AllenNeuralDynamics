@@ -83,7 +83,7 @@ namespace AllenNeuralDynamics.Core.Design
         /// Forgets that a context was styled. Call when the context is destroyed, so a new
         /// context at the same address is styled again.
         /// </summary>
-        internal static void Forget(IntPtr context)
+        public static void Forget(IntPtr context)
         {
             lock (styledContexts) styledContexts.Remove(context);
             lock (paintedFrames) paintedFrames.Remove(context);
