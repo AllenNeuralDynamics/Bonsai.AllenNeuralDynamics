@@ -18,8 +18,8 @@ frame tick is its first input and the images (`IplImage`) its second; the images
 ## Several cameras
 
 The second input can also be a stream of cameras grouped by name: `IGroupedObservable<string, IplImage>`, or
-the Spinnaker `CamerasStream` (`IGroupedObservable<string, Timestamped<SpinnakerDataFrame>>`) as is. A camera
-picker then appears in the toolbar:
+the Spinnaker `CamerasStream` (`IGroupedObservable<string, Timestamped<SpinnakerDataFrame>>`) as is, or Harp-timestamped
+images such as webcams (`IGroupedObservable<string, Timestamped<IplImage>>`). A camera picker then appears in the toolbar:
 
 - Only the selected camera is subscribed (like `Switch`): the other cameras are never observed by the UI.
 - The selection is saved in the `Camera` property; until that camera appears, the first camera is shown.

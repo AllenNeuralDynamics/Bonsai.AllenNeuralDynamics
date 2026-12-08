@@ -116,6 +116,13 @@ If a workflow uses them directly, add them to the Bonsai environment:
 
 `AllenNeuralDynamics.Core` now references `Bonsai.System` directly (it used to come through `Bonsai.Vision`).
 
+> [!WARNING]
+> When the old `AllenNeuralDynamics.Core` is replaced, Bonsai's package restore also uninstalls the packages that
+> only came in through it, and removes them from `Bonsai.config`. In the VR Foraging environment this removed
+> `Bonsai.Vision`, `Bonsai.Vision.Design`, `Bonsai.Shaders` (and `.Design`, `.Rendering`), `Bonsai.Spinnaker`,
+> `BonVision`, `Bonsai.Numerics`, `Bonsai.VR`, `Bonsai.System.Design` and `AssimpNet`. After upgrading, compare
+> `Bonsai.config` with the previous version and add back every package your workflows use directly.
+
 ## Minimum Bonsai version
 
 The packages now need **Bonsai 2.9 or newer**:
