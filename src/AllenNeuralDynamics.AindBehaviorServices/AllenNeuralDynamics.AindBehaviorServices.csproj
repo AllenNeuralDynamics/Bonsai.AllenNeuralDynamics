@@ -19,7 +19,8 @@
     <Folder Include="DataSchemas\" />
   </ItemGroup>
 
-  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+  <!-- Runs once in the outer (multi-target) build, so the per-framework builds do not regenerate the file in parallel. -->
+  <Target Name="GenerateDataSchemaClasses" BeforeTargets="DispatchToInnerBuilds">
       <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/refs/tags/v$(SchemaVersion)/schema/data_types.json -o $(ProjectDir)DataSchemas/aind_behavior_data_types.json&#xD;&#xA;          dotnet tool restore&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_behavior_data_types.json --namespace AllenNeuralDynamics.AindBehaviorServices.DataTypes -n DataTypes.Generated.cs --serializer json" />  </Target>
 
 </Project>
