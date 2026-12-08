@@ -22,3 +22,5 @@
   items:
   - name: Building and releasing
     href: releasing.md
+  - name: "Migration: package split"
+    href: migration-package-split.md

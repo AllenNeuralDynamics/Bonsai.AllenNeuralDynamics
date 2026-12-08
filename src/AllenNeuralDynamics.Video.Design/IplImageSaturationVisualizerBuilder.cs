@@ -6,11 +6,10 @@ using System.ComponentModel;
 using System.Linq;
 using System.Linq.Expressions;
 using Bonsai;
-using AllenNeuralDynamics.Core.Design;
 using OpenCV.Net;
 using System.Configuration;
 
-namespace AllenNeuralDynamics.VrForaging
+namespace AllenNeuralDynamics.Video.Design
 {
     [TypeVisualizer(typeof(IplImageSaturationVisualizer))]
     [WorkflowElementCategory(ElementCategory.Combinator)]

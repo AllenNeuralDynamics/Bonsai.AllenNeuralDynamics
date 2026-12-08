@@ -10,7 +10,6 @@
 
   <ItemGroup>
     <PackageReference Include="Bonsai" Version="2.8.4" />
-    <PackageReference Include="Bonsai.Gui" Version="0.1.0" />
     <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.8.0" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="Harp.StepperDriver" Version="0.3.0" />

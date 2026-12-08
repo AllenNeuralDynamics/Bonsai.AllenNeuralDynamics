@@ -26,7 +26,7 @@
               </gl:BufferBindings>
               <gl:FramebufferAttachments />
               <gl:VertexShader>BonVision:Shaders.TexturedModel.vert</gl:VertexShader>
-              <gl:FragmentShader>AllenNeuralDynamics.Core:Shaders.ScaledTexturedModel.frag</gl:FragmentShader>
+              <gl:FragmentShader>AllenNeuralDynamics.Rendering:Shaders.ScaledTexturedModel.frag</gl:FragmentShader>
             </gl:ShaderConfiguration>
             <gl:ShaderConfiguration xsi:type="gl:Material">
               <gl:Name>DisplayColorAdjustments</gl:Name>
@@ -41,7 +41,7 @@
               </gl:BufferBindings>
               <gl:FramebufferAttachments />
               <gl:VertexShader>BonVision:Shaders.Quad.vert</gl:VertexShader>
-              <gl:FragmentShader>AllenNeuralDynamics.Core:Shaders.DisplayColorAdjustments.frag</gl:FragmentShader>
+              <gl:FragmentShader>AllenNeuralDynamics.Rendering:Shaders.DisplayColorAdjustments.frag</gl:FragmentShader>
             </gl:ShaderConfiguration>
           </gl:Shaders>
         </Combinator>

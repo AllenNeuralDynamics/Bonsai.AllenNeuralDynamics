@@ -7,7 +7,7 @@ using SpinnakerNET;
 using OpenCV.Net;
 using System;
 
-namespace AllenNeuralDynamics.Core
+namespace AllenNeuralDynamics.Video
 {
     [Description("Configures and initializes a Spinnaker camera for triggered acquisition.")]
     public class AindSpinnakerCapture : Source<SpinnakerDataFrame>

@@ -8,7 +8,7 @@ using Bonsai.Vision;
 using Bonsai.IO;
 using System.IO;
 
-namespace AllenNeuralDynamics.Core
+namespace AllenNeuralDynamics.Video
 {
     [DefaultProperty("FileName")]
     [Description("Writes the input image sequence to an FFmpeg process.")]

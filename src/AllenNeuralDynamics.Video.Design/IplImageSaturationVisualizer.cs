@@ -3,9 +3,8 @@ using Bonsai.Vision.Design;
 using OpenTK.Graphics.OpenGL;
 using Bonsai.Design;
 using Bonsai.Expressions;
-using AllenNeuralDynamics.VrForaging;
 
-namespace AllenNeuralDynamics.Core.Design
+namespace AllenNeuralDynamics.Video.Design
 {
     public class IplImageSaturationVisualizer : IplImageVisualizer
     {

@@ -133,7 +133,7 @@ Item2.Light as Light)</scr:Expression>
           <Property Name="Brightness" />
         </PropertyMappings>
       </Expression>
-      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DisplayColorAdjustments.bonsai">
+      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DisplayColorAdjustments.bonsai">
         <ExtentX>1</ExtentX>
         <ExtentY>1</ExtentY>
         <LocationX>0</LocationX>
@@ -205,7 +205,7 @@ Item2.Light as Light)</scr:Expression>
           <Property Name="Brightness" />
         </PropertyMappings>
       </Expression>
-      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DisplayColorAdjustments.bonsai">
+      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DisplayColorAdjustments.bonsai">
         <ExtentX>1</ExtentX>
         <ExtentY>1</ExtentY>
         <LocationX>0</LocationX>
@@ -277,7 +277,7 @@ Item2.Light as Light)</scr:Expression>
           <Property Name="Brightness" />
         </PropertyMappings>
       </Expression>
-      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:DisplayColorAdjustments.bonsai">
+      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Rendering:DisplayColorAdjustments.bonsai">
         <ExtentX>1</ExtentX>
         <ExtentY>1</ExtentY>
         <LocationX>0</LocationX>

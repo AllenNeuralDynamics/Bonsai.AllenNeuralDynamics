@@ -1,0 +1,117 @@
+# Migration guide: package split
+
+Camera, rendering and manipulator UI code moved out of `AllenNeuralDynamics.Core`,
+`AllenNeuralDynamics.Core.Design` and `AllenNeuralDynamics.AindManipulator` into new packages.
+This is a breaking change: workflows and code that use the moved items must be updated.
+
+| New package | Contains |
+|---|---|
+| `AllenNeuralDynamics.Video` | Camera acquisition and video logging |
+| `AllenNeuralDynamics.Video.Design` | Camera visualizers |
+| `AllenNeuralDynamics.Rendering` | Display calibration and rendering workflows (BonVision) |
+| `AllenNeuralDynamics.AindManipulator.Design` | Manipulator user interface |
+
+## How to migrate
+
+1. Install the new packages you need (table above) in the Bonsai environment (`.bonsai/Bonsai.config`)
+   and, for C# extensions, in the `.csproj`.
+2. Apply the replacements below to every `.bonsai` file. They are literal text replacements.
+3. Apply the C# replacements to `.cs` files.
+4. Open each changed workflow in Bonsai once to confirm it loads.
+
+The replacements only touch the moved items. Everything else in `AllenNeuralDynamics.Core` and
+`AllenNeuralDynamics.Core.Design` keeps its name.
+
+## Workflow replacements (`.bonsai`)
+
+### Included workflows and shaders
+
+Replace the left column with the right column wherever it appears (`IncludeWorkflow Path="..."`,
+shader names, etc.).
+
+| Old | New |
+|---|---|
+| `AllenNeuralDynamics.Core:GenerateSpinnakerLoggingPath.bonsai` | `AllenNeuralDynamics.Video:GenerateSpinnakerLoggingPath.bonsai` |
+| `AllenNeuralDynamics.Core:LogSpinnakerFfmpeg.bonsai` | `AllenNeuralDynamics.Video:LogSpinnakerFfmpeg.bonsai` |
+| `AllenNeuralDynamics.Core:LogSpinnakerOpenCv.bonsai` | `AllenNeuralDynamics.Video:LogSpinnakerOpenCv.bonsai` |
+| `AllenNeuralDynamics.Core:DisplayCalibration.bonsai` | `AllenNeuralDynamics.Rendering:DisplayCalibration.bonsai` |
+| `AllenNeuralDynamics.Core:DisplayColorAdjustments.bonsai` | `AllenNeuralDynamics.Rendering:DisplayColorAdjustments.bonsai` |
+| `AllenNeuralDynamics.Core:DisplaySynchQuad.bonsai` | `AllenNeuralDynamics.Rendering:DisplaySynchQuad.bonsai` |
+| `AllenNeuralDynamics.Core:DrawScaledTexturedModel.bonsai` | `AllenNeuralDynamics.Rendering:DrawScaledTexturedModel.bonsai` |
+| `AllenNeuralDynamics.Core:LoadTextureBank.bonsai` | `AllenNeuralDynamics.Rendering:LoadTextureBank.bonsai` |
+| `AllenNeuralDynamics.Core:RenderLoop.bonsai` | `AllenNeuralDynamics.Rendering:RenderLoop.bonsai` |
+| `AllenNeuralDynamics.Core:RenderResources.bonsai` | `AllenNeuralDynamics.Rendering:RenderResources.bonsai` |
+| `AllenNeuralDynamics.Core:Shaders.DisplayColorAdjustments.frag` | `AllenNeuralDynamics.Rendering:Shaders.DisplayColorAdjustments.frag` |
+| `AllenNeuralDynamics.Core:Shaders.ScaledTexturedModel.frag` | `AllenNeuralDynamics.Rendering:Shaders.ScaledTexturedModel.frag` |
+| `AllenNeuralDynamics.Core.Design:CameraQcVisualizer.bonsai` | `AllenNeuralDynamics.Video.Design:CameraQcVisualizer.bonsai` |
+| `AllenNeuralDynamics.Core.Design:SpinnakerCameraControllerVisualizer.bonsai` | `AllenNeuralDynamics.Video.Design:SpinnakerCameraControllerVisualizer.bonsai` |
+| `AllenNeuralDynamics.AindManipulator:AindManipulatorGui.bonsai` | `AllenNeuralDynamics.AindManipulator.Design:AindManipulatorGui.bonsai` |
+
+### Operators and visualizers (XML namespaces)
+
+Workflows refer to types through an XML namespace declared on the root element, for example
+`xmlns:p1="clr-namespace:AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core"`, and then use
+the prefix (`p1:FfmpegVideoWriter`). The prefix is also used for the type's properties
+(`<p1:FrameRate>`).
+
+| Type | Old namespace;assembly | New namespace;assembly |
+|---|---|---|
+| `AindSpinnakerCapture` | `AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core` | `AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video` |
+| `FfmpegVideoWriter` | `AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core` | `AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video` |
+| `AddImageWeighted` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
+| `IplImageRotateVisualizer` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
+| `IplImageSaturationVisualizer` | `AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
+| `IplImageSaturationVisualizerBuilder` | `AllenNeuralDynamics.VrForaging;assembly=AllenNeuralDynamics.Core.Design` | `AllenNeuralDynamics.Video.Design;assembly=AllenNeuralDynamics.Video.Design` |
+
+For each workflow file and each prefix that points to an old namespace above:
+
+- **If the prefix is only used by moved types** (and their properties): change the `xmlns` declaration
+  to the new namespace. Nothing else changes.
+- **If the prefix is also used by types that did not move** (e.g. `p1:FfmpegVideoWriter` and
+  `p1:StripDirectoryPath` both use `p1`): add a new declaration with an unused prefix, for example
+  `xmlns:vid="clr-namespace:AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video"`, and change
+  the prefix of the moved element **and of its property elements** to `vid`. Leave the other types on `p1`.
+
+To find the uses of a prefix: search for `"p1:` (in `xsi:type` and `TypeArguments` attributes) and
+`<p1:` / `</p1:` (property elements).
+
+## C# replacements (`.cs`)
+
+| Old | New |
+|---|---|
+| `using AllenNeuralDynamics.Core;` for `AindSpinnakerCapture`, `FfmpegVideoWriter` | `using AllenNeuralDynamics.Video;` |
+| `using AllenNeuralDynamics.Core.Design;` for `AddImageWeighted`, `IplImageRotateVisualizer`, `IplImageSaturationVisualizer` | `using AllenNeuralDynamics.Video.Design;` |
+| `using AllenNeuralDynamics.VrForaging;` for `IplImageSaturationVisualizerBuilder` | `using AllenNeuralDynamics.Video.Design;` |
+
+Package references in `.csproj` files:
+
+| If the project uses | Add |
+|---|---|
+| `AindSpinnakerCapture`, `FfmpegVideoWriter`, Spinnaker logging workflows | `AllenNeuralDynamics.Video` |
+| Camera visualizers | `AllenNeuralDynamics.Video.Design` |
+| Rendering workflows or shaders | `AllenNeuralDynamics.Rendering` |
+| `AindManipulatorGui` | `AllenNeuralDynamics.AindManipulator.Design` |
+
+## Removed
+
+| Removed | Replacement |
+|---|---|
+| `AllenNeuralDynamics.Core.Design.ImGuiControl` | None (unused). ImGui visualizers use `Bonsai.ImGui`. |
+| `Hexa.NET.Utilities.Text.StrBuilder`, `Hexa.NET.Utilities.Text.Utf8Formatter`, `RuntimeTypeHandleHelper` (in Core.Design) | None (unused). |
+
+## Dependency changes
+
+These packages are no longer brought in by `AllenNeuralDynamics.Core` or `AllenNeuralDynamics.Core.Design`.
+If a workflow uses them directly, add them to the Bonsai environment:
+
+| Package | Now comes from |
+|---|---|
+| `Bonsai.Spinnaker` | `AllenNeuralDynamics.Video` |
+| `Bonsai.Vision` | `AllenNeuralDynamics.Video`, `AllenNeuralDynamics.Rendering` |
+| `Bonsai.Vision.Design` | `AllenNeuralDynamics.Video.Design` |
+| `BonVision` (and `Bonsai.Shaders`) | `AllenNeuralDynamics.Rendering` |
+| `Hexa.NET.ImGui`, `Hexa.NET.ImGui.Backends`, `Hexa.NET.ImPlot`, `OpenTK.GLControl` | Nothing (add directly if used) |
+| `MathNet.Numerics` | Nothing (add directly if used) |
+| `Bonsai.Gui` | `AllenNeuralDynamics.AindManipulator.Design`, `AllenNeuralDynamics.Video.Design` |
+
+`AllenNeuralDynamics.Core` now references `Bonsai.System` directly (it used to come through `Bonsai.Vision`).

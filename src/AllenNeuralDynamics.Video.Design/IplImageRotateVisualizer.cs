@@ -4,11 +4,10 @@ using Bonsai.Vision.Design;
 using OpenTK.Graphics.OpenGL;
 using OpenCV.Net;
 using System.Windows.Forms;
-using AllenNeuralDynamics.Core.Design;
 
-[assembly: TypeVisualizer(typeof(IplImageRotateVisualizer), Target = typeof(IplImage))]
+[assembly: TypeVisualizer(typeof(AllenNeuralDynamics.Video.Design.IplImageRotateVisualizer), Target = typeof(IplImage))]
 
-namespace AllenNeuralDynamics.Core.Design{
+namespace AllenNeuralDynamics.Video.Design{
     
     public class IplImageRotateVisualizer : IplImageVisualizer
         {

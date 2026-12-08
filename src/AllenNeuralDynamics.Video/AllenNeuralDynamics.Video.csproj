@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>AllenNeuralDynamics.Video</Title>
+    <Description>A bonsai package for camera acquisition and video logging used in AIND experiments.</Description>
+    <PackageTags>Bonsai Rx Video Camera Spinnaker AllenNeuralDynamics</PackageTags>
+    <TargetFramework>net472</TargetFramework>
+    <PackageGroup>video</PackageGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="**\*.bonsai" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AllenNeuralDynamics.Core\AllenNeuralDynamics.Core.csproj" />
+    <PackageReference Include="Bonsai.Harp" Version="3.6.0" />
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.8.0" />
+    <PackageReference Include="Bonsai.Spinnaker" Version="0.7.1" />
+    <PackageReference Include="Bonsai.System" Version="2.8.1" />
+    <PackageReference Include="Bonsai.Vision" Version="2.8.1" />
+  </ItemGroup>
+
+</Project>

@@ -24,7 +24,9 @@ Packages are released in groups. Each project declares its group in its `.csproj
 | Group | Packages |
 |---|---|
 | `core` | AllenNeuralDynamics.Core, AllenNeuralDynamics.Core.Design |
-| `manipulator` | AllenNeuralDynamics.AindManipulator |
+| `video` | AllenNeuralDynamics.Video, AllenNeuralDynamics.Video.Design |
+| `rendering` | AllenNeuralDynamics.Rendering |
+| `manipulator` | AllenNeuralDynamics.AindManipulator, AllenNeuralDynamics.AindManipulator.Design |
 | `aind-behavior-services` | AllenNeuralDynamics.AindBehaviorServices |
 | `message-protocol` | AllenNeuralDynamics.AindBehaviorServices.MessageProtocol |
 | `alicat-flowmeter` | AllenNeuralDynamics.AlicatFlowmeter |

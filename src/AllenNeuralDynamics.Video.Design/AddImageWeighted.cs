@@ -5,7 +5,7 @@ using System.Linq;
 using System.Reactive.Linq;
 using OpenCV.Net;
 
-namespace AllenNeuralDynamics.Core.Design
+namespace AllenNeuralDynamics.Video.Design
 {
     [Combinator]
     [Description("Combines two IplImages into one by performing a weighted sum.")]

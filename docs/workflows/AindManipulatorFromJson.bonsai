@@ -31,7 +31,7 @@
         <IgnoreErrors>false</IgnoreErrors>
         <PortName>COMx</PortName>
       </Expression>
-      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.AindManipulator:AindManipulatorGui.bonsai" />
+      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.AindManipulator.Design:AindManipulatorGui.bonsai" />
     </Nodes>
     <Edges>
       <Edge From="0" To="1" Label="Source1" />

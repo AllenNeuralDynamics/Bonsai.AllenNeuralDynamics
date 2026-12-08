@@ -15,7 +15,7 @@
         <Property Name="LogName" />
         <Property Name="VideoExtension" />
       </Expression>
-      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Core:GenerateSpinnakerLoggingPath.bonsai">
+      <Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Video:GenerateSpinnakerLoggingPath.bonsai">
         <SubjectName>LoggingRootPath</SubjectName>
         <Modality>BehaviorVideos</Modality>
         <LogName>FaceCamera</LogName>
