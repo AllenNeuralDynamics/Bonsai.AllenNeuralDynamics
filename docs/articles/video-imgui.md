@@ -11,6 +11,20 @@ frame tick is its first input and the images (`IplImage`) its second; the images
   colour images use their gray level.
 - **Status bar:** resolution, pixel format, image rate, zoom, and the value of the pixel under the cursor.
 
+## Several cameras
+
+The second input can also be a stream of cameras grouped by name: `IGroupedObservable<string, IplImage>`, or
+the Spinnaker `CamerasStream` (`IGroupedObservable<string, Timestamped<SpinnakerDataFrame>>`) as is. A camera
+picker then appears in the toolbar:
+
+- Only the selected camera is subscribed (like `Switch`): the other cameras are never observed by the UI.
+- The selection is saved in the `Camera` property; until that camera appears, the first camera is shown.
+- A camera that restarts (a new stream with the same name) is picked up again.
+- The output is the images of the selected camera.
+
+This replaces `SpinnakerCameraControllerVisualizer.bonsai`. The view and saturation settings are shared by
+all cameras of one visualizer; use one visualizer per camera to keep different thresholds.
+
 The toolbar changes the operator's properties, so the view settings are saved with the workflow.
 Supported images: 8 and 16-bit and 32-bit float, with 1, 3 (BGR) or 4 (BGRA) channels; other depths are
 converted to 8 bits for display.

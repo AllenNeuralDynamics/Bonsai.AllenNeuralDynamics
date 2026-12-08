@@ -7,6 +7,8 @@ using System.Reactive.Disposables;
 using System.Reactive.Linq;
 using System.Threading;
 using AllenNeuralDynamics.Core.Design;
+using Bonsai.Harp;
+using Bonsai.Spinnaker;
 using Bonsai;
 using Hexa.NET.ImGui;
 using OpenCV.Net;
@@ -41,6 +43,13 @@ namespace AllenNeuralDynamics.Video.Design
         /// <summary>Gets or sets the name shown in the toolbar.</summary>
         [Description("The name shown in the toolbar, for example the camera name.")]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets the camera shown when the input is a stream of cameras (grouped by name).
+        /// Changed by the camera picker in the toolbar; empty to show the first camera.
+        /// </summary>
+        [Description("The camera shown when the input is a stream of cameras grouped by name (for example CamerasStream). Set by the camera picker in the toolbar; empty to show the first camera.")]
+        public string Camera { get; set; }
 
         /// <summary>Gets or sets whether the image is drawn.</summary>
         [Description("Whether the image is drawn.")]
@@ -105,15 +114,85 @@ namespace AllenNeuralDynamics.Video.Design
                     },
                     observer.OnError,
                     observer.OnCompleted);
-                var frameSubscription = frames.Subscribe(
-                    _ =>
-                    {
-                        ImGuiDpi.Apply();
-                        view.Draw(Visible);
-                    },
-                    observer.OnError);
-                return new CompositeDisposable(imageSubscription, frameSubscription, view);
+                return new CompositeDisposable(imageSubscription, DrawOnTick(frames, view, observer.OnError), view);
             });
+        }
+
+        /// <summary>
+        /// Draws the camera picked in the toolbar from a stream of cameras grouped by name; only
+        /// the selected camera is subscribed.
+        /// </summary>
+        /// <returns>The images of the selected camera.</returns>
+        public IObservable<IplImage> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<IGroupedObservable<string, IplImage>> cameras)
+        {
+            return ProcessCameras(frames, cameras, image => image);
+        }
+
+        /// <summary>
+        /// Draws the camera picked in the toolbar from a stream of Spinnaker cameras grouped by
+        /// name (for example <c>CamerasStream</c>); only the selected camera is subscribed.
+        /// </summary>
+        /// <returns>The images of the selected camera.</returns>
+        public IObservable<IplImage> Process<TTickSource>(IObservable<TTickSource> frames, IObservable<IGroupedObservable<string, Timestamped<SpinnakerDataFrame>>> cameras)
+        {
+            return ProcessCameras(frames, cameras, frame => frame.Value?.Image);
+        }
+
+        IObservable<IplImage> ProcessCameras<TTickSource, TFrame>(IObservable<TTickSource> frames, IObservable<IGroupedObservable<string, TFrame>> cameras, Func<TFrame, IplImage> getImage)
+        {
+            return Observable.Create<IplImage>(observer =>
+            {
+                var view = new CameraView(this);
+                var selector = new CameraSelector<TFrame>(
+                    Camera,
+                    frame =>
+                    {
+                        var image = getImage(frame);
+                        if (image == null) return;
+                        view.Receive(image);
+                        observer.OnNext(image);
+                    },
+                    observer.OnError,
+                    view.Clear);
+                view.Picker = new CameraPicker(() => selector.Names, () => selector.Selected, name =>
+                {
+                    if (!selector.Select(name)) return;
+                    Camera = name;
+                });
+                // The cameras stream usually never completes (a ReplaySubject); the output ends with the selected camera.
+                var camerasSubscription = cameras.Subscribe(group => selector.Add(group.Key, group), observer.OnError);
+                return new CompositeDisposable(camerasSubscription, selector, DrawOnTick(frames, view, observer.OnError), view);
+            });
+        }
+
+        IDisposable DrawOnTick<TTickSource>(IObservable<TTickSource> frames, CameraView view, Action<Exception> onError)
+        {
+            return frames.Subscribe(
+                _ =>
+                {
+                    ImGuiDpi.Apply();
+                    view.Draw(Visible);
+                },
+                onError);
+        }
+
+        /// <summary>The camera list and selection, as the toolbar sees them.</summary>
+        internal sealed class CameraPicker
+        {
+            readonly Func<string[]> names;
+            readonly Func<string> selected;
+            readonly Action<string> select;
+
+            public CameraPicker(Func<string[]> names, Func<string> selected, Action<string> select)
+            {
+                this.names = names;
+                this.selected = selected;
+                this.select = select;
+            }
+
+            public string[] Names => names();
+            public string Selected => selected();
+            public void Select(string name) => select(name);
         }
 
         internal sealed class CameraView : IDisposable
@@ -142,6 +221,12 @@ namespace AllenNeuralDynamics.Video.Design
             }
 
             internal ImageViewTransform Transform => transform;
+
+            /// <summary>Gets or sets the camera picker shown in the toolbar, or null for a single image stream.</summary>
+            internal CameraPicker Picker { get; set; }
+
+            /// <summary>Forgets the latest image (the camera changed), so the old camera is not shown.</summary>
+            public void Clear() => Volatile.Write(ref latest, null);
 
             /// <summary>Gets the latest image received (the same reference, not a copy).</summary>
             internal IplImage Latest => Volatile.Read(ref latest);
@@ -213,9 +298,13 @@ namespace AllenNeuralDynamics.Video.Design
 
             void DrawToolbar(IplImage image)
             {
-                var name = string.IsNullOrEmpty(settings.Name) ? "Camera" : settings.Name;
-                ImGui.AlignTextToFramePadding();
-                ImGui.TextUnformatted(name);
+                if (Picker != null) DrawPicker();
+                else
+                {
+                    var name = string.IsNullOrEmpty(settings.Name) ? "Camera" : settings.Name;
+                    ImGui.AlignTextToFramePadding();
+                    ImGui.TextUnformatted(name);
+                }
 
                 // Right-aligned controls with fixed widths, so nothing moves when a value changes.
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
@@ -251,6 +340,25 @@ namespace AllenNeuralDynamics.Video.Design
                 ImGuiWidgets.Tooltip("Show the whole image (or double-click it).");
 
                 if (settings.ShowSaturation) DrawSaturationControls(image);
+            }
+
+            void DrawPicker()
+            {
+                var names = Picker.Names;
+                var selected = Picker.Selected;
+                // At least a fixed width, so the toolbar does not shift as cameras arrive.
+                var width = Math.Max(ImGuiDpi.Px(200f), ImGuiWidgets.FitWidest(names) + ImGui.GetFrameHeight() + ImGuiDpi.Px(8f));
+                ImGui.SetNextItemWidth(width);
+                if (ImGui.BeginCombo("##camera", selected ?? "Waiting for cameras…"))
+                {
+                    foreach (var name in names)
+                    {
+                        if (ImGui.Selectable(name, name == selected)) Picker.Select(name);
+                        if (name == selected) ImGui.SetItemDefaultFocus();
+                    }
+                    ImGui.EndCombo();
+                }
+                ImGuiWidgets.Tooltip(names.Length == 0 ? "No camera yet." : "The camera to show. Only this camera's frames are received.");
             }
 
             void DrawSaturationControls(IplImage image)
