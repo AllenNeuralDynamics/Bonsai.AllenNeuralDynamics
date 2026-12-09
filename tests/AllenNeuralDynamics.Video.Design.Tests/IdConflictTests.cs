@@ -46,5 +46,27 @@ namespace AllenNeuralDynamics.Video.Design.Tests
                 Assert.Empty(gui.FindIdConflicts(() => ticks.OnNext(0)));
             }
         }
+
+        [Fact]
+        public void CameraViewsInImGuiTableColumnsHaveNoIdConflicts()
+        {
+            // As Bonsai.ImGui TableBuilder + TableNextColumnBuilder lay them out: one view per column.
+            var columns = new[] { new Subject<int>(), new Subject<int>(), new Subject<int>() };
+            using (var gui = new HeadlessImGui())
+            using (Picker(columns[0], new CameraVisualizer { ShowSaturation = true }))
+            using (Picker(columns[1], new CameraVisualizer { ShowSaturation = true, ShowHistogram = true }))
+            using (Picker(columns[2], new CameraVisualizer()))
+            {
+                Assert.Empty(gui.FindIdConflicts(() =>
+                {
+                    if (Hexa.NET.ImGui.ImGui.BeginTable("##Cameras", 3, Hexa.NET.ImGui.ImGuiTableFlags.Resizable))
+                    {
+                        foreach (var column in columns)
+                            if (Hexa.NET.ImGui.ImGui.TableNextColumn()) column.OnNext(0);
+                        Hexa.NET.ImGui.ImGui.EndTable();
+                    }
+                }));
+            }
+        }
     }
 }

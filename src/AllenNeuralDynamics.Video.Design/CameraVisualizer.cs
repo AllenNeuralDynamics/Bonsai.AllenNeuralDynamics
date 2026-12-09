@@ -336,7 +336,10 @@ namespace AllenNeuralDynamics.Video.Design
 
             void DrawToolbar(IplImage image)
             {
-                if (Picker != null) DrawPicker();
+                // The view can be narrow (for example a table cell): measure from where the line starts.
+                var lineStart = ImGui.GetCursorPosX();
+                var lineWidth = ImGui.GetContentRegionAvail().X;
+                if (Picker != null) DrawPicker(lineWidth);
                 else
                 {
                     var name = string.IsNullOrEmpty(settings.Name) ? "Camera" : settings.Name;
@@ -349,8 +352,13 @@ namespace AllenNeuralDynamics.Video.Design
                 var toggle = ImGuiWidgets.FitWidest("Flip H", "Flip V", "Saturation", "Histogram", "Fit");
                 var segment = ImGuiWidgets.FitWidest(RotationLabels);
                 var rotationWidth = 4 * segment + 3 * ImGuiDpi.Px(2f);
-                var total = 4 * toggle + rotationWidth + ImGuiWidgets.FitWidest("Fit") + 5 * spacing;
-                ImGui.SameLine(Math.Max(ImGui.GetCursorPosX(), ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - total));
+                var orientationWidth = 2 * toggle + rotationWidth + 2 * spacing;  // Flip H, Flip V, rotation
+                var overlayWidth = 2 * toggle + ImGuiWidgets.FitWidest("Fit") + 2 * spacing;  // Saturation, Histogram, Fit
+                var total = orientationWidth + spacing + overlayWidth;
+                // Right-aligned next to the name when it fits, otherwise on its own line.
+                var nameEnd = ImGui.GetItemRectMax().X - ImGui.GetWindowPos().X + ImGui.GetScrollX();
+                var right = lineStart + lineWidth - total;
+                if (right >= nameEnd + spacing) ImGui.SameLine(right);
 
                 var flipH = settings.FlipHorizontal;
                 if (Toggle("Flip H", ref flipH, toggle)) settings.FlipHorizontal = flipH;
@@ -367,7 +375,9 @@ namespace AllenNeuralDynamics.Video.Design
                     transform.Reset();
                 }
                 ImGuiWidgets.Tooltip("Rotate clockwise (after the flips).");
+                // The overlay group follows on the same line when it fits, otherwise on the next one.
                 ImGui.SameLine();
+                if (ImGui.GetCursorPosX() + overlayWidth > lineStart + lineWidth) ImGui.NewLine();
                 var saturation = settings.ShowSaturation;
                 if (Toggle("Saturation", ref saturation, toggle)) settings.ShowSaturation = saturation;
                 ImGuiWidgets.Tooltip("Paint pixels at or above the high threshold red, and at or below the low threshold blue.");
@@ -384,12 +394,12 @@ namespace AllenNeuralDynamics.Video.Design
                 if (settings.ShowSaturation) DrawSaturationControls(image);
             }
 
-            void DrawPicker()
+            void DrawPicker(float available)
             {
                 var names = Picker.Names;
                 var selected = Picker.Selected;
                 // At least a fixed width, so the toolbar does not shift as cameras arrive.
-                var width = Math.Max(ImGuiDpi.Px(200f), ImGuiWidgets.FitWidest(names) + ImGui.GetFrameHeight() + ImGuiDpi.Px(8f));
+                var width = Math.Min(available, Math.Max(ImGuiDpi.Px(200f), ImGuiWidgets.FitWidest(names) + ImGui.GetFrameHeight() + ImGuiDpi.Px(8f)));
                 ImGui.SetNextItemWidth(width);
                 if (ImGui.BeginCombo("##picker", selected ?? "Waiting for cameras…"))
                 {
@@ -411,6 +421,18 @@ namespace AllenNeuralDynamics.Video.Design
                 var format = integer ? "%.0f" : "%.3f";
                 var step = integer ? 1.0 : 0.001;
 
+                var lineRight = ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X;
+                var gap = ImGuiDpi.Px(16f);
+                var labelGap = ImGui.GetStyle().ItemSpacing.X;
+                // Each group (label + field) stays together and wraps to a new line when it does not fit.
+                void NextGroup(string label, float fieldWidth)
+                {
+                    var groupWidth = ImGui.CalcTextSize(label).X + labelGap + fieldWidth;
+                    ImGui.SameLine(0, gap);
+                    if (ImGui.GetCursorPosX() + groupWidth > lineRight) ImGui.NewLine();
+                    ImGui.AlignTextToFramePadding();
+                }
+
                 ImGui.AlignTextToFramePadding();
                 ImGui.TextColored(new Vector4(0.45f, 0.6f, 1f, 1f), "Low");
                 ImGui.SameLine();
@@ -418,14 +440,14 @@ namespace AllenNeuralDynamics.Video.Design
                 var low = settings.LowThreshold;
                 if (ImGui.InputDouble("##low", ref low, step, step * 10, format)) settings.LowThreshold = Math.Max(0, Math.Min(full, low));
                 ImGuiWidgets.Tooltip("Pixels at or below this value are painted blue.");
-                ImGui.SameLine(0, ImGuiDpi.Px(16f));
+                NextGroup("High", width);
                 ImGui.TextColored(new Vector4(1f, 0.45f, 0.45f, 1f), "High");
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(width);
                 var high = settings.HighThreshold;
                 if (ImGui.InputDouble("##high", ref high, step, step * 10, format)) settings.HighThreshold = Math.Max(0, Math.Min(full, high));
                 ImGuiWidgets.Tooltip("Pixels at or above this value are painted red.");
-                ImGui.SameLine(0, ImGuiDpi.Px(16f));
+                NextGroup("Opacity", ImGuiDpi.Px(110f));
                 ImGui.TextColored(ImGuiWidgets.Muted, "Opacity");
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(ImGuiDpi.Px(110f));
@@ -644,19 +666,33 @@ namespace AllenNeuralDynamics.Video.Design
                 }
                 var info = string.Format(CultureInfo.InvariantCulture, "{0} × {1}   {2}   {3,5:F1} fps   {4,4:F0}%",
                     image.Width, image.Height, FormatKind(image), rate, transform.Zoom * 100);
-                // Unformatted: the zoom ends with "%", which TextColored would drop.
-                ImGuiWidgets.ColoredText(ImGuiWidgets.Muted, info);
+                var hovering = hoveredPixel && px < image.Width && py < image.Height;
+                var readout = hovering
+                    ? string.Format(CultureInfo.InvariantCulture, "x {0}  y {1}   {2}", px, py, FormatPixel(image, px, py))
+                    : "Scroll to zoom, drag to pan";
 
+                // Measured against this view's own width (it can be a table cell, not the whole window).
+                var lineStart = ImGui.GetCursorPosX();
+                var lineRight = lineStart + ImGui.GetContentRegionAvail().X;
                 // The readout keeps its place (right-aligned, fixed width) as the cursor moves.
                 var readoutWidth = ImGui.CalcTextSize("x 00000  y 00000   000000, 000000, 000000").X;
-                ImGui.SameLine(Math.Max(ImGui.GetCursorPosX(), ImGui.GetWindowWidth() - ImGui.GetStyle().WindowPadding.X - readoutWidth));
-                if (hoveredPixel && px < image.Width && py < image.Height)
+                var infoWidth = ImGui.CalcTextSize(info).X;
+                if (lineStart + infoWidth + ImGui.GetStyle().ItemSpacing.X + readoutWidth <= lineRight)
                 {
-                    ImGui.TextUnformatted(string.Format(CultureInfo.InvariantCulture, "x {0}  y {1}   {2}", px, py, FormatPixel(image, px, py)));
+                    // Unformatted: the zoom ends with "%", which TextColored would drop.
+                    ImGuiWidgets.ColoredText(ImGuiWidgets.Muted, info);
+                    ImGui.SameLine(lineRight - readoutWidth);
+                    if (hovering) ImGui.TextUnformatted(readout);
+                    else ImGuiWidgets.ColoredText(ImGuiWidgets.Muted, readout);
+                }
+                else if (hovering)
+                {
+                    // Narrow: one line, the pixel value while hovering, the image info otherwise.
+                    ImGui.TextUnformatted(readout);
                 }
                 else
                 {
-                    ImGui.TextColored(ImGuiWidgets.Muted, "Scroll to zoom, drag to pan");
+                    ImGuiWidgets.ColoredText(ImGuiWidgets.Muted, info);
                 }
             }
 
