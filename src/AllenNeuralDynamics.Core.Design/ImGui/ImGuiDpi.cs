@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using Hexa.NET.ImGui;
 using System.Runtime.InteropServices;
 using ImGui = Hexa.NET.ImGui.ImGui;
 
@@ -28,7 +30,38 @@ namespace AllenNeuralDynamics.Core.Design
         /// </summary>
         public static void Apply()
         {
-            Apply(Query());
+            Apply(Query() * contentScale);
+        }
+
+        // Scale of the content being drawn, from PushScale; 1 outside any scope.
+        [ThreadStatic] static float contentScaleValue;
+        [ThreadStatic] static Stack<KeyValuePair<float, ImGuiStyle>> savedStyles;
+
+        static float contentScale => contentScaleValue > 0 ? contentScaleValue : 1f;
+
+        /// <summary>
+        /// Scales everything drawn until <see cref="PopScale"/> (sizes, spacing and fonts) by
+        /// <paramref name="factor"/>, on top of the DPI scale. Calls to <see cref="Apply()"/> inside
+        /// keep the factor. The style is restored exactly by <see cref="PopScale"/>.
+        /// </summary>
+        public static unsafe void PushScale(float factor)
+        {
+            factor = Math.Max(MinScale, factor);
+            var style = ImGui.GetStyle();
+            if (savedStyles == null) savedStyles = new Stack<KeyValuePair<float, ImGuiStyle>>();
+            savedStyles.Push(new KeyValuePair<float, ImGuiStyle>(contentScale, *style.Handle));
+            contentScaleValue = contentScale * factor;
+            style.ScaleAllSizes(factor);
+            style.Handle->FontScaleDpi = Math.Max(MinScale, style.Handle->FontScaleDpi * factor);
+        }
+
+        /// <summary>Ends the scope of the last <see cref="PushScale"/>.</summary>
+        public static unsafe void PopScale()
+        {
+            if (savedStyles == null || savedStyles.Count == 0) return;
+            var saved = savedStyles.Pop();
+            contentScaleValue = saved.Key;
+            *ImGui.GetStyle().Handle = saved.Value;
         }
 
         /// <summary>Scales the style sizes and fonts of the current context to <paramref name="scale"/>.</summary>

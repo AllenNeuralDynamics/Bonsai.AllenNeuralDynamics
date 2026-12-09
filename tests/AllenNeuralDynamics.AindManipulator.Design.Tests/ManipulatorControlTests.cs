@@ -190,5 +190,22 @@ namespace AllenNeuralDynamics.AindManipulator.Design.Tests
                 Assert.Empty(gui.Errors);
             }
         }
+
+        [Theory]
+        [InlineData(ManipulatorLayout.Horizontal, false)]
+        [InlineData(ManipulatorLayout.Vertical, true)]
+        [InlineData(ManipulatorLayout.Auto, false)]
+        public void DrawsEachLayoutWithoutErrors(ManipulatorLayout layout, bool showTitle)
+        {
+            var settings = new AindManipulatorVisualizer { Layout = layout, ShowTitle = showTitle };
+            var panel = new AindManipulatorVisualizer.ManipulatorPanel(settings);
+            var channel = new ManipulatorChannel("ignored");
+            channel.Publish(State(homed: true));
+            using (var gui = new HeadlessImGui(400, 900))
+            {
+                gui.Frames(2, () => panel.Draw(channel, true));
+                Assert.Empty(gui.Errors);
+            }
+        }
     }
 }

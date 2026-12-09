@@ -33,6 +33,17 @@ namespace AllenNeuralDynamics.AindManipulator.Design
         [Description("The name of the manipulator, shown in the title bar. Empty to use the channel name.")]
         public string Name { get; set; }
 
+        /// <summary>
+        /// Gets or sets how the position and jog cards are arranged. Auto puts them side by side
+        /// when there is room (620 px at 96 DPI) and stacks them otherwise.
+        /// </summary>
+        [Description("How the position and jog cards are arranged. Auto puts them side by side when there is room and stacks them otherwise.")]
+        public ManipulatorLayout Layout { get; set; }
+
+        /// <summary>Gets or sets whether the header shows the name, as a large title.</summary>
+        [Description("Whether the header shows the name as a large title. Turn off when a tab or card already names it.")]
+        public bool ShowTitle { get; set; } = true;
+
         /// <summary>Gets or sets whether the controls are drawn.</summary>
         [Description("Whether the controls are drawn.")]
         public bool Visible { get; set; } = true;
@@ -197,24 +208,43 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 var canMove = control.CanMove(state);
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
                 var available = ImGui.GetContentRegionAvail().X;
-                var sideBySide = available >= ImGuiDpi.Px(620f);
+                var sideBySide = settings.Layout == ManipulatorLayout.Horizontal
+                    || (settings.Layout == ManipulatorLayout.Auto && available >= ImGuiDpi.Px(620f));
                 var positionWidth = sideBySide ? (float)Math.Floor((available - spacing) * 0.5f) : 0f;
 
-                DrawPositionCard(state, canMove, positionWidth);
-                if (sideBySide) ImGui.SameLine();
-                DrawJogCard(state, canMove, sideBySide ? available - positionWidth - spacing : 0f);
+                if (sideBySide)
+                {
+                    // Side by side: the actions go in a 2x2 grid under the position card,
+                    // in the space the taller jog card leaves free.
+                    ImGui.BeginGroup();
+                    DrawPositionCard(state, canMove, positionWidth);
+                    ImGui.Spacing();
+                    DrawActionGrid(state, canMove, positionWidth);
+                    ImGui.EndGroup();
+                    ImGui.SameLine();
+                    DrawJogCard(state, canMove, available - positionWidth - spacing);
+                    return;
+                }
 
+                DrawPositionCard(state, canMove, 0f);
+                DrawJogCard(state, canMove, 0f);
                 ImGui.Spacing();
                 DrawActions(state, canMove);
             }
 
             void DrawHeader(string name, ManipulatorState state)
             {
-                ImGui.PushFont(ImGui.GetFont(), AindImGuiStyle.FontSize * 1.6f);
+                var rowWidth = ImGui.GetContentRegionAvail().X;
                 var titleY = ImGui.GetCursorPosY();
-                ImGui.TextUnformatted(name);
-                var titleHeight = ImGui.GetItemRectSize().Y;
-                ImGui.PopFont();
+                var titleSize = Vector2.Zero;
+                if (settings.ShowTitle)
+                {
+                    ImGui.PushFont(ImGui.GetFont(), AindImGuiStyle.FontSize * 1.6f);
+                    ImGui.TextUnformatted(name);
+                    titleSize = ImGui.GetItemRectSize();
+                    ImGui.PopFont();
+                }
+                var titleHeight = titleSize.Y;
 
                 // Fixed-width chips, right-aligned, vertically centred on the title.
                 var dot = ImGuiDpi.Px(22f);
@@ -223,8 +253,12 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 var lockWidth = ImGuiWidgets.FitWidest("Unlocked", "Locked") + dot;
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
                 var total = homedWidth + motionWidth + lockWidth + 2 * spacing;
-                ImGui.SameLine(Math.Max(0, ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - total));
-                ImGui.SetCursorPosY(titleY + (titleHeight - ImGui.GetFrameHeight()) / 2);
+                if (settings.ShowTitle && titleSize.X + spacing + total <= rowWidth)
+                {
+                    ImGui.SameLine(Math.Max(0, ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - total));
+                    ImGui.SetCursorPosY(titleY + (titleHeight - ImGui.GetFrameHeight()) / 2);
+                }
+                // Too narrow for both: the chips go under the title instead of over it.
 
                 if (state == null)
                 {
@@ -468,6 +502,41 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 ImGuiWidgets.EndCard();
             }
 
+            void DrawActionGrid(ManipulatorState state, bool canMove, float width)
+            {
+                var height = Math.Max(ImGui.GetFrameHeight() * 1.6f, ImGuiDpi.Px(36f));
+                var spacing = ImGui.GetStyle().ItemSpacing.X;
+                var size = new Vector2((float)Math.Floor((width - spacing) * 0.5f), height);
+
+                ImGui.BeginDisabled(state.IsHoming);
+                if (ImGui.Button("Home", size)) commands.Add(ManipulatorCommand.Home());
+                ImGui.EndDisabled();
+                ImGuiWidgets.Tooltip("Home all axes. Homing unlocks the controls.");
+                ImGui.SameLine();
+                var initial = state.Calibration?.InitialPosition;
+                var initialProblem = InitialPositionProblem(state, initial);
+                ImGui.BeginDisabled(!canMove || initialProblem != null);
+                if (ImGui.Button("Go to init", size)) commands.Add(ManipulatorCommand.GoToInitialPosition());
+                ImGui.EndDisabled();
+                ImGuiWidgets.Tooltip(initialProblem ?? "Move to the initial position of the calibration: " + FormatPosition(state, initial));
+
+                ImGui.BeginDisabled(!canMove);
+                if (ImGui.Button("Move to…", size))
+                {
+                    moveTarget = ManipulatorCommand.MoveTo(state.Position).Position;
+                    ImGui.OpenPopup(MoveToPopup);
+                }
+                ImGui.EndDisabled();
+                DrawMoveToPopup(state);
+                // Stop always works, even while locked or homing.
+                ImGui.SameLine();
+                if (ImGuiWidgets.ColoredButton("STOP", ImGuiWidgets.Danger, size))
+                {
+                    commands.Add(control.Release() ?? ManipulatorCommand.Stop());
+                    ResetControls();
+                }
+            }
+
             void DrawActions(ManipulatorState state, bool canMove)
             {
                 var height = Math.Max(ImGui.GetFrameHeight() * 1.6f, ImGuiDpi.Px(36f));
@@ -666,5 +735,18 @@ namespace AllenNeuralDynamics.AindManipulator.Design
 
             static string FormatNumber(double value) => value.ToString(CultureInfo.InvariantCulture);
         }
+    }
+
+    /// <summary>Specifies how the manipulator's position and jog cards are arranged.</summary>
+    public enum ManipulatorLayout
+    {
+        /// <summary>Side by side when there is room, stacked otherwise.</summary>
+        Auto,
+
+        /// <summary>Always side by side.</summary>
+        Horizontal,
+
+        /// <summary>Always stacked.</summary>
+        Vertical
     }
 }

@@ -44,6 +44,10 @@ namespace AllenNeuralDynamics.Core.Design
         [Browsable(false)]
         public object Item { get; set; }
 
+        /// <summary>Gets or sets whether the values are drawn as one wrapping row of chips instead of a table.</summary>
+        [Description("Whether the values are drawn as one wrapping row of chips (name, then value) instead of a table. Fits a short summary in one line.")]
+        public bool Inline { get; set; }
+
         /// <summary>Draws <see cref="Item"/> on every notification of <paramref name="source"/>.</summary>
         /// <returns>The notifications of <paramref name="source"/>, after drawing.</returns>
         public IObservable<TSource> Process<TSource>(IObservable<TSource> source)
@@ -59,7 +63,8 @@ namespace AllenNeuralDynamics.Core.Design
                     ImGui.PushID(scopeId);
                     // Font sizes are scaled by the DPI factor (style.FontScaleDpi) by ImGui itself.
                     ImGui.PushFont(ImGui.GetFont(), FontSize);
-                    Draw(Item, HideHeader, IncludeInherited);
+                    if (Inline) DrawInline(Item, IncludeInherited);
+                    else Draw(Item, HideHeader, IncludeInherited);
                     ImGui.PopFont();
                     ImGui.PopID();
                 });
@@ -87,6 +92,42 @@ namespace AllenNeuralDynamics.Core.Design
             catch (Exception)
             {
                 return "<error>";
+            }
+        }
+
+        internal static void DrawInline(object item, bool includeInherited)
+        {
+            if (item == null)
+            {
+                ImGui.TextDisabled("No value");
+                return;
+            }
+
+            var style = ImGui.GetStyle();
+            var padding = new Vector2(ImGuiDpi.Px(10f), ImGuiDpi.Px(3f));
+            var gap = ImGuiDpi.Px(6f);
+            var right = ImGui.GetCursorScreenPos().X + ImGui.GetContentRegionAvail().X;
+            var first = true;
+            foreach (var member in GetMembers(item.GetType(), includeInherited))
+            {
+                var value = GetValue(member, item);
+                var name = member.Name;
+                var text = value != null ? value.ToString() : "null";
+                var nameSize = ImGui.CalcTextSize(name);
+                var size = new Vector2(nameSize.X + ImGuiDpi.Px(6f) + ImGui.CalcTextSize(text).X, nameSize.Y) + padding * 2f;
+                // Wrap to the next line when the chip does not fit after the previous one.
+                if (!first)
+                {
+                    ImGui.SameLine(0, gap);
+                    if (ImGui.GetCursorScreenPos().X + size.X > right) ImGui.NewLine();
+                }
+                first = false;
+                var min = ImGui.GetCursorScreenPos();
+                var draw = ImGui.GetWindowDrawList();
+                draw.AddRectFilled(min, min + size, ImGuiWidgets.WithAlpha(ImGuiWidgets.TileColor, 1f), size.Y * 0.5f);
+                draw.AddText(min + padding, ImGui.GetColorU32(ImGuiWidgets.Muted), name);
+                draw.AddText(min + padding + new Vector2(nameSize.X + ImGuiDpi.Px(6f), 0), ImGui.GetColorU32(ImGuiCol.Text), text);
+                ImGui.Dummy(size);
             }
         }
 

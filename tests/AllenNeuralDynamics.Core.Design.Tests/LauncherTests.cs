@@ -51,5 +51,58 @@ namespace AllenNeuralDynamics.Core.Design.Tests
                 Assert.Empty(gui.Errors);
             }
         }
+
+        [Fact]
+        public void SoftStopThenEnd()
+        {
+            var state = new LauncherVisualizer.LauncherState();
+            state.SoftStop();
+            state.Stop();
+            Assert.Equal(new[] { LauncherCommandKind.StopExperiment, LauncherCommandKind.EndExperiment }, state.TakeCommands().Select(c => c.Kind));
+            Assert.True(state.Paused);
+        }
+
+        [Fact]
+        public void DrawsStopAndEndWithoutErrors()
+        {
+            var settings = new LauncherVisualizer { ShowStop = true, ShowSession = false, Status = "Running", StartConfirmation = "Start subject 1?" };
+            var state = new LauncherVisualizer.LauncherState();
+            using (var gui = new HeadlessImGui())
+            {
+                gui.Frames(2, () => state.Draw(settings));
+                settings.Running = true;
+                state.SendNote("note");
+                gui.Frames(2, () => state.Draw(settings));
+                Assert.Empty(gui.Errors);
+            }
+        }
+
+        [Fact]
+        public void DrawsButtonsAndNotesApart()
+        {
+            var buttons = new LauncherVisualizer { ShowNotes = false, ShowSession = false, ShowStop = true };
+            var notes = new LauncherVisualizer { ShowButtons = false, ShowSession = false };
+            var a = new LauncherVisualizer.LauncherState();
+            var b = new LauncherVisualizer.LauncherState();
+            using (var gui = new HeadlessImGui())
+            {
+                gui.Frames(2, () => { a.Draw(buttons); b.Draw(notes); });
+                Assert.Empty(gui.Errors);
+            }
+        }
+
+        [Fact]
+        public void DrawsTheStatusBesideTheButtons()
+        {
+            var settings = new LauncherVisualizer { ShowNotes = false, ShowSession = false, ShowStop = true, StatusWidth = 160f, Status = "WaitingToStart" };
+            var state = new LauncherVisualizer.LauncherState();
+            using (var gui = new HeadlessImGui())
+            {
+                gui.Frames(2, () => state.Draw(settings));
+                settings.Running = true;
+                gui.Frames(2, () => state.Draw(settings));
+                Assert.Empty(gui.Errors);
+            }
+        }
     }
 }

@@ -88,7 +88,7 @@ All take the frame tick as their first input.
 |---|---|---|---|
 | `TableVisualizer` | tick | the tick | The public properties and fields of `Item` (map it with PropertyMapping) as a two-column table. Same properties as the VR Foraging version. |
 | `PropertyEditorVisualizer` | tick, objects | edited copies | Editors for the properties of the latest object (numbers, bool, enums, strings, nullables, nested objects). With `Mode = Apply` (default), edits are emitted on **Apply**; a new input does not overwrite unapplied edits (**Revert** loads it). With `Mode = Immediate`, every change is emitted. It edits a copy, so other operators only see whole objects. Honors `Browsable`, `ReadOnly`, `Description`, `Category`, `DisplayName` and `Range`. |
-| `LauncherVisualizer` | tick | `LauncherCommand` | Start/Stop, the session details (`Subject`, `SessionName`, `Experimenter`, `RigName`, `DataPath`) and a note box. If `StartWarning` is set, Start asks first, and starting anyway emits a `HardwareQA` command with the warning. Split the commands with `LauncherCommandOfKind`. |
+| `LauncherVisualizer` | tick | `LauncherCommand` | Start/Stop, the session details (`Subject`, `SessionName`, `Experimenter`, `RigName`, `DataPath`; hide them with `ShowSession`) and a note box with the sent notes beside it. `StartEnabled`, `StartText` (for example a countdown) and `Status` follow the task. If `StartWarning` or `StartConfirmation` is set, Start asks first; starting despite a warning emits a `HardwareQA` command. `ShowStop` shows Stop (`StopExperiment`) and End (`EndExperiment`) side by side. Split the commands with `LauncherCommandOfKind`. |
 
 ## Testing
 

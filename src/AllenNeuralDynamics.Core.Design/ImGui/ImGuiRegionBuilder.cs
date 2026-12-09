@@ -41,10 +41,24 @@ namespace AllenNeuralDynamics.Core.Design
 
         /// <summary>Gets or sets the minimum height, in pixels at 96 DPI.</summary>
         [Category("Layout")]
+        [Range(0, 1)]
+        [Editor(DesignTypes.SliderEditor, DesignTypes.UITypeEditor)]
+        [Description("The width as a fraction of the window (between 0 and 1). 0 fills the rest of the row.")]
+        public float Width { get; set; }
+
+        [Category("Layout")]
+        [Description("Where the region starts horizontally, as a fraction of the window (between 0 and 1). A negative value keeps the current position. Use with Top to place regions side by side.")]
+        public float Left { get; set; } = -1f;
+
+        [Category("Layout")]
         [Description("The minimum height, in pixels at 96 DPI.")]
         public float MinHeight { get; set; } = 40f;
 
         /// <summary>Gets or sets an optional title drawn at the top of the region.</summary>
+        [Category("Appearance")]
+        [Description("Scales the content of the region (sizes, spacing and fonts), on top of the DPI scale. 0.9 draws it 10% smaller.")]
+        public float Scale { get; set; } = 1f;
+
         [Category("Appearance")]
         [Description("An optional title drawn at the top of the region.")]
         public string Title { get; set; }
@@ -65,7 +79,13 @@ namespace AllenNeuralDynamics.Core.Design
                 {
                     if (!Visible) return;
                     ImGuiDpi.Apply();
-                    if (Begin(id, Top, Height, MinHeight, Title, Card)) observer.OnNext(value);
+                    if (Begin(id, Left, Top, Width, Height, MinHeight, Title, Card))
+                    {
+                        var scaled = Math.Abs(Scale - 1f) > 0.001f && Scale > 0f;
+                        if (scaled) ImGuiDpi.PushScale(Scale);
+                        try { observer.OnNext(value); }
+                        finally { if (scaled) ImGuiDpi.PopScale(); }
+                    }
                     End(Card);
                 }, observer.OnError, observer.OnCompleted));
             });
@@ -83,15 +103,27 @@ namespace AllenNeuralDynamics.Core.Design
             return Math.Max(minHeight, Math.Min(height, available));
         }
 
-        internal static unsafe bool Begin(string id, float top, float fraction, float minHeight, string title, bool card)
+        internal static bool Begin(string id, float top, float fraction, float minHeight, string title, bool card)
+        {
+            return Begin(id, -1f, top, 0f, fraction, minHeight, title, card);
+        }
+
+        internal static unsafe bool Begin(string id, float left, float top, float widthFraction, float fraction, float minHeight, string title, bool card)
         {
             var style = ImGui.GetStyle().Handle;
             var windowHeight = ImGui.GetWindowHeight() - 2f * style->WindowPadding.Y;
+            var windowWidth = ImGui.GetWindowWidth() - 2f * style->WindowPadding.X;
             if (top >= 0f)
             {
                 // Place the region itself, so the layout does not depend on the drawing order.
                 ImGui.SetCursorPosY(ImGui.GetCursorStartPos().Y + Math.Min(1f, top) * windowHeight);
             }
+            if (left >= 0f)
+            {
+                ImGui.SetCursorPosX(ImGui.GetCursorStartPos().X + Math.Min(1f, left) * windowWidth);
+            }
+            var width = ComputeHeight(widthFraction, windowWidth, ImGui.GetContentRegionAvail().X,
+                style->ItemSpacing.X, 0f);
             var height = ComputeHeight(fraction, windowHeight, ImGui.GetContentRegionAvail().Y,
                 style->ItemSpacing.Y, ImGuiDpi.Px(minHeight));
 
@@ -104,8 +136,8 @@ namespace AllenNeuralDynamics.Core.Design
                 childFlags |= ImGuiChildFlags.AlwaysUseWindowPadding;
             }
 
-            var visible = ImGui.BeginChild(id, new Vector2(0, height), childFlags,
-                ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse);
+            // Content taller than the region scrolls instead of being cut off.
+            var visible = ImGui.BeginChild(id, new Vector2(width, height), childFlags, ImGuiWindowFlags.None);
             if (visible && !string.IsNullOrEmpty(title))
             {
                 ImGuiWidgets.SectionHeader(title);
