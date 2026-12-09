@@ -55,9 +55,17 @@ namespace AllenNeuralDynamics.Video.Design
         [Description("Whether the image is drawn.")]
         public bool Visible { get; set; } = true;
 
-        /// <summary>Gets or sets whether the toolbar and the status bar are shown.</summary>
-        [Description("Whether the toolbar (flips, rotation, saturation) and the status bar are shown.")]
+        /// <summary>Gets or sets whether the controls (camera picker, settings and status bar) are shown at all.</summary>
+        [Description("Whether the controls (camera picker, settings and status bar) are shown at all.")]
         public bool ShowControls { get; set; } = true;
+
+        /// <summary>
+        /// Gets or sets whether the settings (flips, rotation, saturation, histogram) and the status bar are
+        /// expanded under the camera row. The view's arrow button toggles it.
+        /// </summary>
+        [Category("View")]
+        [Description("Whether the settings (flips, rotation, saturation, histogram) and the status bar are expanded under the camera row.")]
+        public bool ExpandSettings { get; set; }
 
         /// <summary>Gets or sets whether the image is mirrored left to right.</summary>
         [Category("View")]
@@ -294,7 +302,8 @@ namespace AllenNeuralDynamics.Video.Design
 
                 if (settings.ShowControls) DrawToolbar(image);
 
-                var statusHeight = settings.ShowControls ? ImGui.GetFrameHeightWithSpacing() : 0f;
+                var showStatus = settings.ShowControls && settings.ExpandSettings;
+                var statusHeight = showStatus ? ImGui.GetFrameHeightWithSpacing() : 0f;
                 var regionMin = ImGui.GetCursorScreenPos();
                 var regionSize = ImGui.GetContentRegionAvail() - new Vector2(0, statusHeight);
                 regionSize = Vector2.Max(regionSize, new Vector2(ImGuiDpi.Px(64f), ImGuiDpi.Px(48f)));
@@ -311,7 +320,7 @@ namespace AllenNeuralDynamics.Video.Design
 
                 var hoveredPixel = DrawImage(image, regionMin, regionSize, out var px, out var py);
                 ImGui.SetCursorScreenPos(new Vector2(regionMin.X, regionMin.Y + regionSize.Y));
-                if (settings.ShowControls) DrawStatus(image, hoveredPixel, px, py);
+                if (showStatus) DrawStatus(image, hoveredPixel, px, py);
             }
 
             void UpdateRate(long count)
@@ -339,26 +348,26 @@ namespace AllenNeuralDynamics.Video.Design
                 // The view can be narrow (for example a table cell): measure from where the line starts.
                 var lineStart = ImGui.GetCursorPosX();
                 var lineWidth = ImGui.GetContentRegionAvail().X;
-                if (Picker != null) DrawPicker(lineWidth);
+                // Always shown: the settings toggle, then the camera picker (or name) across the rest of the row.
+                var expanded = settings.ExpandSettings;
+                if (ImGui.ArrowButton("##settings", expanded ? ImGuiDir.Down : ImGuiDir.Right)) settings.ExpandSettings = expanded = !expanded;
+                ImGuiWidgets.Tooltip(expanded ? "Hide the settings." : "Show the settings (flips, rotation, saturation, histogram).");
+                ImGui.SameLine();
+                var rowRest = lineStart + lineWidth - ImGui.GetCursorPosX();
+                if (Picker != null) DrawPicker(rowRest);
                 else
                 {
                     var name = string.IsNullOrEmpty(settings.Name) ? "Camera" : settings.Name;
                     ImGui.AlignTextToFramePadding();
                     ImGui.TextUnformatted(name);
                 }
+                if (!expanded) return;
 
-                // Right-aligned controls with fixed widths, so nothing moves when a value changes.
+                // Fixed widths, so nothing moves when a value changes.
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
                 var toggle = ImGuiWidgets.FitWidest("Flip H", "Flip V", "Saturation", "Histogram", "Fit");
                 var segment = ImGuiWidgets.FitWidest(RotationLabels);
-                var rotationWidth = 4 * segment + 3 * ImGuiDpi.Px(2f);
-                var orientationWidth = 2 * toggle + rotationWidth + 2 * spacing;  // Flip H, Flip V, rotation
                 var overlayWidth = 2 * toggle + ImGuiWidgets.FitWidest("Fit") + 2 * spacing;  // Saturation, Histogram, Fit
-                var total = orientationWidth + spacing + overlayWidth;
-                // Right-aligned next to the name when it fits, otherwise on its own line.
-                var nameEnd = ImGui.GetItemRectMax().X - ImGui.GetWindowPos().X + ImGui.GetScrollX();
-                var right = lineStart + lineWidth - total;
-                if (right >= nameEnd + spacing) ImGui.SameLine(right);
 
                 var flipH = settings.FlipHorizontal;
                 if (Toggle("Flip H", ref flipH, toggle)) settings.FlipHorizontal = flipH;
@@ -399,7 +408,8 @@ namespace AllenNeuralDynamics.Video.Design
                 var names = Picker.Names;
                 var selected = Picker.Selected;
                 // At least a fixed width, so the toolbar does not shift as cameras arrive.
-                var width = Math.Min(available, Math.Max(ImGuiDpi.Px(200f), ImGuiWidgets.FitWidest(names) + ImGui.GetFrameHeight() + ImGuiDpi.Px(8f)));
+                // The whole rest of the row: the picker is the one control that is always there.
+                var width = Math.Max(ImGuiDpi.Px(64f), available);
                 ImGui.SetNextItemWidth(width);
                 if (ImGui.BeginCombo("##picker", selected ?? "Waiting for cameras…"))
                 {

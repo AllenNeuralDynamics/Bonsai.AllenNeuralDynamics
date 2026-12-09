@@ -78,7 +78,7 @@ namespace AllenNeuralDynamics.Video.Design.Tests
         [Fact]
         public void OperatorPassesImagesThroughAndDrawsHeadless()
         {
-            var settings = new CameraVisualizer { ShowSaturation = true, FlipHorizontal = true, Rotation = ImageRotation.Clockwise90 };
+            var settings = new CameraVisualizer { ShowSaturation = true, FlipHorizontal = true, Rotation = ImageRotation.Clockwise90, ExpandSettings = true };
             var frames = new Subject<int>();
             var images = new Subject<IplImage>();
             var output = new List<IplImage>();

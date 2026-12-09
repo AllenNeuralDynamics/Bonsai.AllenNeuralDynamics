@@ -29,7 +29,7 @@ namespace AllenNeuralDynamics.Video.Design.Tests
         {
             var ticks = new Subject<int>();
             using (var gui = new HeadlessImGui())
-            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true, ShowHistogram = true }))
+            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true, ShowHistogram = true, ExpandSettings = true }))
             {
                 Assert.Empty(gui.FindIdConflicts(() => ticks.OnNext(0)));
             }
@@ -41,7 +41,7 @@ namespace AllenNeuralDynamics.Video.Design.Tests
             var ticks = new Subject<int>();
             using (var gui = new HeadlessImGui())
             using (Picker(ticks, new CameraVisualizer()))
-            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true, ShowHistogram = true }))
+            using (Picker(ticks, new CameraVisualizer { ShowSaturation = true, ShowHistogram = true, ExpandSettings = true }))
             {
                 Assert.Empty(gui.FindIdConflicts(() => ticks.OnNext(0)));
             }
@@ -53,8 +53,8 @@ namespace AllenNeuralDynamics.Video.Design.Tests
             // As Bonsai.ImGui TableBuilder + TableNextColumnBuilder lay them out: one view per column.
             var columns = new[] { new Subject<int>(), new Subject<int>(), new Subject<int>() };
             using (var gui = new HeadlessImGui())
-            using (Picker(columns[0], new CameraVisualizer { ShowSaturation = true }))
-            using (Picker(columns[1], new CameraVisualizer { ShowSaturation = true, ShowHistogram = true }))
+            using (Picker(columns[0], new CameraVisualizer { ShowSaturation = true, ExpandSettings = true }))
+            using (Picker(columns[1], new CameraVisualizer { ShowSaturation = true, ShowHistogram = true, ExpandSettings = true }))
             using (Picker(columns[2], new CameraVisualizer()))
             {
                 Assert.Empty(gui.FindIdConflicts(() =>
@@ -66,6 +66,18 @@ namespace AllenNeuralDynamics.Video.Design.Tests
                         Hexa.NET.ImGui.ImGui.EndTable();
                     }
                 }));
+            }
+        }
+
+        [Fact]
+        public void CollapsedCameraViewsHaveNoIdConflicts()
+        {
+            var ticks = new Subject<int>();
+            using (var gui = new HeadlessImGui())
+            using (Picker(ticks, new CameraVisualizer()))
+            using (Picker(ticks, new CameraVisualizer { ShowHistogram = true }))
+            {
+                Assert.Empty(gui.FindIdConflicts(() => ticks.OnNext(0)));
             }
         }
     }
