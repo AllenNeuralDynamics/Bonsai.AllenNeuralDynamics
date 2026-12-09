@@ -19,6 +19,21 @@ Bonsai.ImGui builders. It adds:
 ImPlot is always available inside a panel. The frame rate is set by the Bonsai.ImGui host. Vertical sync applies to the top-level
 panel of a visualizer window.
 
+## Layout: tables, tabs and regions
+
+Lay out a panel with ImGui, not WinForms panels: one `ImGuiPanel` per window, and the
+Bonsai.ImGui layout builders downstream of it.
+
+- Columns: `TableBuilder` (for example `Flags = Resizable BordersInnerV SizingStretchSame`), then one
+  `TableNextColumnBuilder` per cell.
+- Tabs: `TabBarBuilder`, then one `TabItemBuilder` per tab (the label is `Text`).
+- Rows: `ImGuiRegion` (`ImGuiRegionBuilder`). A table cell is not a window, so a plot in a cell
+  fills down to the bottom of the window; put each row in a region instead. `Height` is a fraction
+  of the window (0 fills the rest, so the last row is usually 0), `MinHeight` is in 96-DPI pixels,
+  `Card` draws a rounded background, and `Title` an optional header.
+
+Branches downstream of one builder draw in the order of their edges.
+
 ## Convention: every UI draws on the tick
 
 Every ImGui UI in these packages is a combinator whose first input is the frame tick of a
