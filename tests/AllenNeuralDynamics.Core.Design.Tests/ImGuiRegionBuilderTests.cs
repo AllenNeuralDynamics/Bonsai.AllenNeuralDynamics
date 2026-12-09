@@ -27,9 +27,9 @@ namespace AllenNeuralDynamics.Core.Design.Tests
                 gui.Frames(3, () =>
                 {
                     AindImGuiStyle.Apply();
-                    if (ImGuiRegionBuilder.Begin("##a", 0.4f, 40f, "Top", card)) ImGui.Text("a");
+                    if (ImGuiRegionBuilder.Begin("##a", -1f, 0.4f, 40f, "Top", card)) ImGui.Text("a");
                     ImGuiRegionBuilder.End(card);
-                    if (ImGuiRegionBuilder.Begin("##b", 0f, 40f, null, card))
+                    if (ImGuiRegionBuilder.Begin("##b", -1f, 0f, 40f, null, card))
                     {
                         if (ImGui.BeginTable("##t", 2))
                         {
@@ -44,6 +44,30 @@ namespace AllenNeuralDynamics.Core.Design.Tests
                 Assert.Empty(gui.Errors);
                 var padding = ImGui.GetStyle().WindowPadding.Y;
                 Assert.InRange(bottom, 600f - padding - 2f, 600f - padding + 2f);
+            }
+        }
+    
+        [Fact]
+        public void RowsWithTopKeepTheirPlaceWhateverTheDrawingOrder()
+        {
+            using (var gui = new HeadlessImGui(800, 600))
+            {
+                float bottomTop = 0, topTop = 0, topBottom = 0;
+                gui.Frames(3, () =>
+                {
+                    AindImGuiStyle.Apply();
+                    // The bottom row is drawn first.
+                    ImGuiRegionBuilder.Begin("##bottom", 0.5f, 0f, 40f, null, true);
+                    ImGuiRegionBuilder.End(true);
+                    bottomTop = ImGui.GetItemRectMin().Y;
+                    ImGuiRegionBuilder.Begin("##top", 0f, 0.5f, 40f, null, true);
+                    ImGuiRegionBuilder.End(true);
+                    topTop = ImGui.GetItemRectMin().Y;
+                    topBottom = ImGui.GetItemRectMax().Y;
+                });
+                Assert.Empty(gui.Errors);
+                Assert.True(topTop < bottomTop, $"top row at {topTop}, bottom row at {bottomTop}");
+                Assert.True(topBottom <= bottomTop, $"top row ends at {topBottom}, bottom row starts at {bottomTop}");
             }
         }
     }

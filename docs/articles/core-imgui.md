@@ -28,11 +28,16 @@ Bonsai.ImGui layout builders downstream of it.
   `TableNextColumnBuilder` per cell.
 - Tabs: `TabBarBuilder`, then one `TabItemBuilder` per tab (the label is `Text`).
 - Rows: `ImGuiRegion` (`ImGuiRegionBuilder`). A table cell is not a window, so a plot in a cell
-  fills down to the bottom of the window; put each row in a region instead. `Height` is a fraction
-  of the window (0 fills the rest, so the last row is usually 0), `MinHeight` is in 96-DPI pixels,
+  fills down to the bottom of the window; put each row in a region instead. `Top` and `Height` are
+  fractions of the window (`Height` 0 fills the rest below `Top`), `MinHeight` is in 96-DPI pixels,
   `Card` draws a rounded background, and `Title` an optional header.
 
-Branches downstream of one builder draw in the order of their edges.
+Branches of a workflow are not guaranteed to draw in the order of their edges, so give every row
+a `Top`: rows without one follow whatever was drawn before them and can swap.
+
+Inside a nested workflow (for example `Defer`), send the panel through a `PublishSubject` to the
+output and draw from a `SubscribeSubject` of it. Drawing from a branch of the panel itself
+inside a nested workflow leaves the panel empty. In a tab control, the tab title is the panel `Name`.
 
 ## Convention: every UI draws on the tick
 

@@ -14,8 +14,9 @@ namespace AllenNeuralDynamics.Core.Design
     /// is a fraction of the window, for laying out panels in rows. Use <c>TableBuilder</c> for columns.
     /// </summary>
     /// <remarks>
-    /// Regions follow each other vertically. A region with <see cref="Height"/> 0 fills the rest
-    /// of the window, so the last region of a column of rows is usually 0.
+    /// Set <see cref="Top"/> on every row: branches of a workflow are not guaranteed to draw in the
+    /// order of their edges, so rows that only follow each other can swap. A region with
+    /// <see cref="Height"/> 0 fills the rest of the window below its top.
     /// </remarks>
     [WorkflowElementIcon("Bonsai:ElementIcon.Visualizer")]
     [Description("Draws downstream content inside a child region whose height is a fraction of the window. A height of 0 fills the rest.")]
@@ -29,6 +30,14 @@ namespace AllenNeuralDynamics.Core.Design
         [Editor(DesignTypes.SliderEditor, DesignTypes.UITypeEditor)]
         [Description("The height as a fraction of the window (between 0 and 1). 0 fills the rest of the window.")]
         public float Height { get; set; }
+
+        /// <summary>
+        /// Gets or sets where the region starts, as a fraction of the window (between 0 and 1).
+        /// A negative value places the region after the previous item.
+        /// </summary>
+        [Category("Layout")]
+        [Description("Where the region starts, as a fraction of the window (between 0 and 1). A negative value places it after the previous item.")]
+        public float Top { get; set; } = -1f;
 
         /// <summary>Gets or sets the minimum height, in pixels at 96 DPI.</summary>
         [Category("Layout")]
@@ -56,7 +65,7 @@ namespace AllenNeuralDynamics.Core.Design
                 {
                     if (!Visible) return;
                     ImGuiDpi.Apply();
-                    if (Begin(id, Height, MinHeight, Title, Card)) observer.OnNext(value);
+                    if (Begin(id, Top, Height, MinHeight, Title, Card)) observer.OnNext(value);
                     End(Card);
                 }, observer.OnError, observer.OnCompleted));
             });
@@ -74,10 +83,15 @@ namespace AllenNeuralDynamics.Core.Design
             return Math.Max(minHeight, Math.Min(height, available));
         }
 
-        internal static unsafe bool Begin(string id, float fraction, float minHeight, string title, bool card)
+        internal static unsafe bool Begin(string id, float top, float fraction, float minHeight, string title, bool card)
         {
             var style = ImGui.GetStyle().Handle;
             var windowHeight = ImGui.GetWindowHeight() - 2f * style->WindowPadding.Y;
+            if (top >= 0f)
+            {
+                // Place the region itself, so the layout does not depend on the drawing order.
+                ImGui.SetCursorPosY(ImGui.GetCursorStartPos().Y + Math.Min(1f, top) * windowHeight);
+            }
             var height = ComputeHeight(fraction, windowHeight, ImGui.GetContentRegionAvail().Y,
                 style->ItemSpacing.Y, ImGuiDpi.Px(minHeight));
 
