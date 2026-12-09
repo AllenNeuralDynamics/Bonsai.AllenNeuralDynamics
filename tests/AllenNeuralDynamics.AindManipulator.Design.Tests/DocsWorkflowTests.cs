@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Runtime.CompilerServices;
 using System.Xml;
@@ -9,9 +10,16 @@ namespace AllenNeuralDynamics.AindManipulator.Design.Tests
 {
     public class DocsWorkflowTests
     {
-        static string DocsWorkflow(string name, [CallerFilePath] string thisFile = "")
+        // Walk up from the test binaries to the repository. CallerFilePath can't be used: CI builds
+        // are deterministic and map source paths to "/_/".
+        static string DocsWorkflow(string name)
         {
-            return Path.Combine(Path.GetDirectoryName(thisFile), "..", "..", "docs", "workflows", name);
+            for (var dir = new DirectoryInfo(AppDomain.CurrentDomain.BaseDirectory); dir != null; dir = dir.Parent)
+            {
+                var path = Path.Combine(dir.FullName, "docs", "workflows", name);
+                if (File.Exists(path)) return path;
+            }
+            throw new FileNotFoundException("Docs workflow not found above the test directory.", name);
         }
 
         [Fact]

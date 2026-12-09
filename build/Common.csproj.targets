@@ -31,12 +31,13 @@
 
     <_CiBuildVersionVariable>CiBuildVersion_$(PackageGroup.Replace('-', '_'))</_CiBuildVersionVariable>
     <CiBuildVersion Condition="'$(ContinuousIntegrationBuild)' == 'true' and '$(PackageGroup)' != ''">$([System.Environment]::GetEnvironmentVariable('$(_CiBuildVersionVariable)'))</CiBuildVersion>
-    <Version Condition="'$(ContinuousIntegrationBuild)' == 'true'">$(CiBuildVersion)</Version>
+    <!-- Projects without a group (tests) are never packed and keep the local version. -->
+    <Version Condition="'$(ContinuousIntegrationBuild)' == 'true' and '$(PackageGroup)' != ''">$(CiBuildVersion)</Version>
   </PropertyGroup>
 
-  <Target Name="VersionSanityChecks" BeforeTargets="Build">
+  <Target Name="VersionSanityChecks" BeforeTargets="PrepareForBuild">
     <Error Condition="'$(IsPackable)' != 'false' and '$(PackageGroup)' == ''" Text="Packable project $(MSBuildProjectName) must declare a PackageGroup." />
-    <Error Condition="'$(ContinuousIntegrationBuild)' == 'true' and '$(CiBuildVersion)' == ''" Text="CI version info not configured ($(_CiBuildVersionVariable) is not set)." />
+    <Error Condition="'$(ContinuousIntegrationBuild)' == 'true' and '$(PackageGroup)' != '' and '$(CiBuildVersion)' == ''" Text="CI version info not configured ($(_CiBuildVersionVariable) is not set)." />
     <Error Condition="'$(PackageVersion)' != '' and '$(PackageVersion)' != '$(Version)'" Text="Do not manually specify PackageVersion." />
   </Target>
 
