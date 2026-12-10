@@ -7,7 +7,7 @@
     <TargetFrameworks>net472;net8.0</TargetFrameworks>
     <PackageGroup>message-protocol</PackageGroup>
     <!-- Aind.Behavior.Services release the generated classes are built from. -->
-    <SchemaVersion>0.13.7</SchemaVersion>
+    <SchemaVersion>0.13.9</SchemaVersion>
   </PropertyGroup>
 
   <ItemGroup>

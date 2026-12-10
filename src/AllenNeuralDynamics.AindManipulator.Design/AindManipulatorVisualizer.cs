@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -39,6 +39,13 @@ namespace AllenNeuralDynamics.AindManipulator.Design
         /// </summary>
         [Description("How the position and jog cards are arranged. Auto puts them side by side when there is room and stacks them otherwise.")]
         public ManipulatorLayout Layout { get; set; }
+
+        /// <summary>
+        /// Gets or sets where the jog controls are drawn. Inline draws them in the panel; Floating hides
+        /// them behind a Jog button in the header that opens them in a floating window.
+        /// </summary>
+        [Description("Where the jog controls are drawn. Inline: in the panel. Floating: behind a Jog button in the header, in a floating window, so the panel stays compact.")]
+        public JogPanelMode JogPanel { get; set; }
 
         /// <summary>Gets or sets whether the header shows the name, as a large title.</summary>
         [Description("Whether the header shows the name as a large title. Turn off when a tab or card already names it.")]
@@ -127,6 +134,9 @@ namespace AllenNeuralDynamics.AindManipulator.Design
             float throttle1;
             float throttle2;
             bool yoked = true;
+            bool jogOpen;
+            bool jogWindowPlaced;
+            Vector2 jogAnchor;
             double lastFrame;
 
             readonly int id = ImGuiWidgets.NewScopeId();
@@ -142,6 +152,12 @@ namespace AllenNeuralDynamics.AindManipulator.Design
             {
                 get => yoked;
                 set => yoked = value;
+            }
+
+            internal bool JogOpen
+            {
+                get => jogOpen;
+                set => jogOpen = value;
             }
 
             public ManipulatorCommand Release() => control.Release();
@@ -167,6 +183,8 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                     finally { ImGui.PopID(); }
                 }
                 if (!visible || !control.CanMove(state)) ResetControls();
+                // A closed jog window draws no controls, so nothing may keep a deflection.
+                if (settings.JogPanel == JogPanelMode.Floating && !jogOpen) ResetControls();
 
                 var deflection = new ManipulatorPosition
                 {
@@ -208,6 +226,17 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 var canMove = control.CanMove(state);
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
                 var available = ImGui.GetContentRegionAvail().X;
+
+                if (settings.JogPanel == JogPanelMode.Floating)
+                {
+                    // Compact: position and actions only; the jog controls live in their own window.
+                    DrawPositionCard(state, canMove, 0f);
+                    ImGui.Spacing();
+                    DrawActionGrid(state, canMove, available);
+                    DrawJogWindow(state, canMove);
+                    return;
+                }
+
                 var sideBySide = settings.Layout == ManipulatorLayout.Horizontal
                     || (settings.Layout == ManipulatorLayout.Auto && available >= ImGuiDpi.Px(620f));
                 var positionWidth = sideBySide ? (float)Math.Floor((available - spacing) * 0.5f) : 0f;
@@ -252,7 +281,19 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 var motionWidth = ImGuiWidgets.FitWidest("Homing", "Moving", "Idle") + dot;
                 var lockWidth = ImGuiWidgets.FitWidest("Unlocked", "Locked") + dot;
                 var spacing = ImGui.GetStyle().ItemSpacing.X;
-                var total = homedWidth + motionWidth + lockWidth + 2 * spacing;
+                var floating = settings.JogPanel == JogPanelMode.Floating;
+                var jogWidth = floating ? ImGuiWidgets.FitWidest("Jog ●") + dot : 0f;
+                var total = homedWidth + motionWidth + lockWidth + 2 * spacing + (floating ? jogWidth + spacing : 0f);
+                if (total > rowWidth)
+                {
+                    // Narrow panel: the chips shrink so the whole row, Jog included, stays visible.
+                    var chips = homedWidth + motionWidth + lockWidth;
+                    var factor = Math.Max(0.5f, (chips - (total - rowWidth)) / chips);
+                    homedWidth *= factor;
+                    motionWidth *= factor;
+                    lockWidth *= factor;
+                    total = homedWidth + motionWidth + lockWidth + 2 * spacing + (floating ? jogWidth + spacing : 0f);
+                }
                 if (settings.ShowTitle && titleSize.X + spacing + total <= rowWidth)
                 {
                     ImGui.SameLine(Math.Max(0, ImGui.GetCursorPosX() + ImGui.GetContentRegionAvail().X - total));
@@ -279,6 +320,7 @@ namespace AllenNeuralDynamics.AindManipulator.Design
                 }
                 ImGuiWidgets.Tooltip(locked ? "Click to unlock the motion controls." : "Click to lock the motion controls.");
                 DrawUnlockPopup(state);
+                if (floating) DrawJogToggle(state, jogWidth);
             }
 
             void DrawUnlockPopup(ManipulatorState state)
@@ -437,6 +479,73 @@ namespace AllenNeuralDynamics.AindManipulator.Design
             }
 
             static string FormatMm(double value) => value.ToString("0.###", CultureInfo.InvariantCulture);
+
+            void DrawJogToggle(ManipulatorState state, float width)
+            {
+                ImGui.SameLine();
+                // The dot shows motion while the window is closed, so a running move is never hidden.
+                var label = !jogOpen && (state.IsMoving || state.IsHoming) ? "Jog ●##jogtoggle" : "Jog##jogtoggle";
+                var clicked = jogOpen
+                    ? ImGuiWidgets.ColoredButton(label, ImGuiWidgets.Primary, new Vector2(width, ImGui.GetFrameHeight()))
+                    : ImGui.Button(label, new Vector2(width, ImGui.GetFrameHeight()));
+                if (clicked)
+                {
+                    if (jogOpen) CloseJogWindow();
+                    else
+                    {
+                        jogOpen = true;
+                        jogAnchor = new Vector2(ImGui.GetItemRectMin().X, ImGui.GetItemRectMax().Y + ImGuiDpi.Px(4f));
+                    }
+                }
+                ImGuiWidgets.Tooltip(jogOpen ? "Close the jog controls (stops any jog)." : "Open the jog controls in a floating window.");
+            }
+
+            void CloseJogWindow()
+            {
+                jogOpen = false;
+                ResetControls();
+                var stop = control.Release();
+                if (stop != null) commands.Add(stop);
+            }
+
+            void DrawJogWindow(ManipulatorState state, bool canMove)
+            {
+                if (!jogOpen) return;
+                if (!jogWindowPlaced)
+                {
+                    // Opens under the Jog button; afterwards it stays where the user moves it.
+                    var viewport = ImGui.GetMainViewport();
+                    var maxX = viewport.WorkPos.X + viewport.WorkSize.X - ImGuiDpi.Px(380f);
+                    ImGui.SetNextWindowPos(new Vector2(Math.Max(viewport.WorkPos.X, Math.Min(jogAnchor.X, maxX)), jogAnchor.Y), ImGuiCond.Always);
+                    jogWindowPlaced = true;
+                }
+                var open = true;
+                var flags = ImGuiWindowFlags.AlwaysAutoResize | ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoDocking;
+                // Window names are global, so the panel scope id keeps several manipulators apart.
+                if (ImGui.Begin("Jog##ManipulatorJog" + id, ref open, flags))
+                {
+                    // A fixed width: an auto-resizing window cannot size a card that fills the window.
+                    DrawJogCard(state, canMove, JogCardWidth());
+                    ImGui.Spacing();
+                    // Stop always works here too.
+                    if (ImGuiWidgets.ColoredButton("STOP##jogstop", ImGuiWidgets.Danger, new Vector2(-1, Math.Max(ImGui.GetFrameHeight() * 1.6f, ImGuiDpi.Px(36f)))))
+                    {
+                        commands.Add(control.Release() ?? ManipulatorCommand.Stop());
+                        ResetControls();
+                    }
+                }
+                ImGui.End();
+                if (!open) CloseJogWindow();
+            }
+
+            static float JogCardWidth()
+            {
+                // Joystick and two throttles, or the speed row, whichever is wider, plus the card padding.
+                var padding = 2 * ImGui.GetStyle().WindowPadding.X;
+                var controls = ImGuiDpi.Px(156f) + ImGuiDpi.Px(14f) + 2 * ImGuiDpi.Px(34f) + ImGui.GetStyle().ItemSpacing.X;
+                var speedRow = ImGuiWidgets.FitWidest("Speed (mm/s)") + ImGuiWidgets.FitWidest(LinkLabels) * 2 + ImGuiDpi.Px(24f);
+                return Math.Max(controls, speedRow) + 2 * padding;
+            }
 
             void DrawJogCard(ManipulatorState state, bool canMove, float width)
             {
@@ -737,7 +846,17 @@ namespace AllenNeuralDynamics.AindManipulator.Design
         }
     }
 
-    /// <summary>Specifies how the manipulator's position and jog cards are arranged.</summary>
+    /// <summary>Specifies where <see cref="AindManipulatorVisualizer"/> draws its jog controls.</summary>
+    public enum JogPanelMode
+    {
+        /// <summary>The jog controls are drawn in the panel.</summary>
+        Inline,
+
+        /// <summary>The jog controls open from a Jog button in the header, in a floating window.</summary>
+        Floating
+    }
+
+    /// <summary>Specifies how the position and jog cards of <see cref="AindManipulatorVisualizer"/> are arranged.</summary>
     public enum ManipulatorLayout
     {
         /// <summary>Side by side when there is room, stacked otherwise.</summary>

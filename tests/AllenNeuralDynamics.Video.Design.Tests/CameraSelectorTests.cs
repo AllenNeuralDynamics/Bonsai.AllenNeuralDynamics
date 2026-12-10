@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -110,6 +110,35 @@ namespace AllenNeuralDynamics.Video.Design.Tests
                 left.OnNext(image);
                 Assert.Single(output);
                 gui.Frames(2, () => ticks.OnNext(0));
+                Assert.Empty(gui.Errors);
+            }
+        }
+
+        [Fact]
+        public void CameraChangedWhileRunningSwitchesWhenPresent()
+        {
+            // As a PropertyMapping from a schema that arrives after the visualizer started.
+            var settings = new CameraVisualizer();
+            var ticks = new Subject<int>();
+            var cameras = new ReplaySubject<IGroupedObservable<string, IplImage>>();
+            var left = new Subject<IplImage>();
+            var right = new Subject<IplImage>();
+            var output = new List<IplImage>();
+            var image = new IplImage(new Size(8, 8), IplDepth.U8, 1);
+            using (var gui = new HeadlessImGui())
+            using (settings.Process(ticks, cameras).Subscribe(output.Add))
+            {
+                cameras.OnNext(new Grouped<IplImage>("Left", left));
+                settings.Camera = "Right";                  // not there yet: Left stays
+                gui.Frames(1, () => ticks.OnNext(0));
+                left.OnNext(image);
+                Assert.Single(output);
+
+                cameras.OnNext(new Grouped<IplImage>("Right", right));  // shows up: switch to it
+                left.OnNext(image);
+                Assert.Single(output);
+                right.OnNext(image);
+                Assert.Equal(2, output.Count);
                 Assert.Empty(gui.Errors);
             }
         }

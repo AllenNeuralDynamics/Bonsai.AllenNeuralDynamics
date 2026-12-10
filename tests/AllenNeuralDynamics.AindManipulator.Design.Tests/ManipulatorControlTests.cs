@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using AllenNeuralDynamics.Core.Design.Tests;
 using Xunit;
@@ -205,6 +205,24 @@ namespace AllenNeuralDynamics.AindManipulator.Design.Tests
             {
                 gui.Frames(2, () => panel.Draw(channel, true));
                 Assert.Empty(gui.Errors);
+            }
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void DrawsTheFloatingJogWithoutErrors(bool open)
+        {
+            var settings = new AindManipulatorVisualizer { JogPanel = JogPanelMode.Floating, Layout = ManipulatorLayout.Vertical };
+            var panel = new AindManipulatorVisualizer.ManipulatorPanel(settings);
+            panel.JogOpen = open;
+            var channel = new ManipulatorChannel("ignored");
+            channel.Publish(State(homed: true));
+            using (var gui = new HeadlessImGui(400, 900))
+            {
+                gui.Frames(3, () => panel.Draw(channel, true));
+                Assert.Empty(gui.Errors);
+                Assert.Equal(open, panel.JogOpen);
             }
         }
     }

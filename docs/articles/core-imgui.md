@@ -69,7 +69,7 @@ workflow.
 - `ImGuiDpi.Px(value)`: converts a size written for 96 DPI to the current monitor. Write every
   fixed size through it. `ImGuiDpi.FitWidth(text, min)` sizes buttons and columns to their text.
 - `ImGuiWidgets`: shared colors (`Muted`, `Good`, `Bad`, `Warning`, `Primary`, `Danger`) and
-  widgets: `SectionHeader`, `ColoredButton`, `Pill`, `Tile`, `Tooltip`, `HelpMarker` and
+  widgets: `SectionHeader`, `ColoredButton`, `PopOutButton` (the "open in a new window" icon), `Pill`, `Tile`, `Tooltip`, `HelpMarker` and
   `ConfirmButton` (asks in a modal popup before acting).
 
 ## Software events

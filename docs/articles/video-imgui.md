@@ -8,6 +8,7 @@ frame tick is its first input and the images (`IplImage`) its second; the images
   shown. The arrow expands the settings below it (flips, rotation, saturation, histogram) and the status bar;
   `ExpandSettings` keeps the state, collapsed by default. `ShowControls = false` hides the camera row too.
 - **Zoom and pan:** scroll to zoom about the cursor, drag to pan, double-click (or **Fit**) to show the whole image.
+- **Separate window:** the button at the end of the toolbar (a box with an arrow) opens the camera in a floating window you can move and resize, with its own zoom and pan. Click it again, or close the window, to close it.
 - **Flip H / Flip V and rotation** (0, 90, 180, 270 degrees clockwise, applied after the flips).
 - **Saturation overlay:** pixels at or above `HighThreshold` are painted red, at or below `LowThreshold`
   blue, with `OverlayOpacity`. Thresholds are raw pixel values (255 for 8-bit, 65535 for 16-bit images);

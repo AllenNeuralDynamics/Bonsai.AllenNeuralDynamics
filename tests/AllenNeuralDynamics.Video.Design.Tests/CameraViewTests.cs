@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Numerics;
@@ -91,6 +91,20 @@ namespace AllenNeuralDynamics.Video.Design.Tests
                 gui.Frames(3, () => frames.OnNext(0));
                 Assert.Same(image, Assert.Single(output));
                 Assert.True(settings.FlipHorizontal);
+                Assert.Empty(gui.Errors);
+            }
+        }
+
+        [Fact]
+        public void DrawsThePopOutWindowWithoutErrors()
+        {
+            using (var gui = new HeadlessImGui())
+            using (var view = new CameraVisualizer.CameraView(new CameraVisualizer { Name = "Face", ExpandSettings = true, ShowSaturation = true, ShowHistogram = true }))
+            {
+                view.Receive(Image());
+                view.PoppedOut = true;
+                gui.Frames(3, () => view.Draw(true));
+                Assert.True(view.PoppedOut);
                 Assert.Empty(gui.Errors);
             }
         }

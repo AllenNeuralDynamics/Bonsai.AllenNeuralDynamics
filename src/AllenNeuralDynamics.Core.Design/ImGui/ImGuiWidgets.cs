@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Numerics;
 using Hexa.NET.ImGui;
 using ImGui = Hexa.NET.ImGui.ImGui;
@@ -58,6 +58,39 @@ namespace AllenNeuralDynamics.Core.Design
         public static void PopButtonColor()
         {
             ImGui.PopStyleColor(4);
+        }
+
+        /// <summary>
+        /// Draws a square button with the "open in a new window" icon (a box with an arrow leaving its
+        /// top-right corner), highlighted while <paramref name="open"/>. Returns true when clicked.
+        /// </summary>
+        public static bool PopOutButton(string id, bool open)
+        {
+            // A square with an arrow leaving its top-right corner: the usual "open in a new window" icon.
+            var side = ImGui.GetFrameHeight();
+            var clicked = open
+                ? ColoredButton(id, Primary, new Vector2(side, side))
+                : ImGui.Button(id, new Vector2(side, side));
+            var min = ImGui.GetItemRectMin();
+            var draw = ImGui.GetWindowDrawList();
+            var color = ImGui.GetColorU32(ImGuiCol.Text);
+            var thickness = Math.Max(1f, ImGuiDpi.Px(1.5f));
+            var pad = side * 0.25f;
+            var a = min + new Vector2(pad, pad);
+            var b = min + new Vector2(side - pad, side - pad);
+            var mid = (a + b) / 2;
+            // The box, open at the top right where the arrow leaves it.
+            draw.AddLine(new Vector2(mid.X, a.Y), a, color, thickness);
+            draw.AddLine(a, new Vector2(a.X, b.Y), color, thickness);
+            draw.AddLine(new Vector2(a.X, b.Y), b, color, thickness);
+            draw.AddLine(b, new Vector2(b.X, mid.Y), color, thickness);
+            // The arrow.
+            var tip = new Vector2(b.X + pad * 0.35f, a.Y - pad * 0.35f);
+            var head = (b.X - a.X) * 0.4f;
+            draw.AddLine(mid, tip, color, thickness);
+            draw.AddLine(tip, tip - new Vector2(head, 0), color, thickness);
+            draw.AddLine(tip, tip + new Vector2(0, head), color, thickness);
+            return clicked;
         }
 
         /// <summary>Draws a filled button. Returns true when clicked.</summary>

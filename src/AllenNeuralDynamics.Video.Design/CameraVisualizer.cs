@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Globalization;
@@ -183,10 +183,20 @@ namespace AllenNeuralDynamics.Video.Design
                     },
                     observer.OnError,
                     view.Clear);
+                var applied = Camera;
                 view.Picker = new CameraPicker(() => selector.Names, () => selector.Selected, name =>
                 {
                     if (!selector.Select(name)) return;
-                    Camera = name;
+                    Camera = applied = name;
+                });
+                // Camera can change while running (the picker, or a PropertyMapping from a schema that
+                // arrives later): switch to it now if it is there, or as soon as it shows up.
+                frames = frames.Do(_ =>
+                {
+                    var wanted = Camera;
+                    if (wanted == applied) return;
+                    applied = wanted;
+                    selector.Prefer(wanted);
                 });
                 // The cameras stream usually never completes (a ReplaySubject); the output ends with the selected camera.
                 var camerasSubscription = cameras.Subscribe(group => selector.Add(group.Key, group), observer.OnError);
@@ -231,6 +241,9 @@ namespace AllenNeuralDynamics.Video.Design
 
             readonly CameraVisualizer settings;
             readonly ImageViewTransform transform = new ImageViewTransform();
+            readonly ImageViewTransform popTransform = new ImageViewTransform();
+            ImageViewTransform current;
+            bool popOpen;
             readonly ImageTexture texture = new ImageTexture();
             readonly ImageTexture overlayTexture = new ImageTexture();
             readonly SaturationOverlay overlay = new SaturationOverlay();
@@ -256,9 +269,17 @@ namespace AllenNeuralDynamics.Video.Design
             public CameraView(CameraVisualizer settings)
             {
                 this.settings = settings;
+                current = transform;
             }
 
             internal ImageViewTransform Transform => transform;
+
+            /// <summary>Gets or sets whether the view is also shown in its own floating window.</summary>
+            internal bool PoppedOut
+            {
+                get => popOpen;
+                set => popOpen = value;
+            }
 
             /// <summary>Gets or sets the camera picker shown in the toolbar, or null for a single image stream.</summary>
             internal CameraPicker Picker { get; set; }
@@ -292,23 +313,18 @@ namespace AllenNeuralDynamics.Video.Design
 
             void DrawView()
             {
-                transform.FlipHorizontal = settings.FlipHorizontal;
-                transform.FlipVertical = settings.FlipVertical;
-                transform.Rotation = settings.Rotation;
+                foreach (var t in new[] { transform, popTransform })
+                {
+                    t.FlipHorizontal = settings.FlipHorizontal;
+                    t.FlipVertical = settings.FlipVertical;
+                    t.Rotation = settings.Rotation;
+                }
 
                 var image = Volatile.Read(ref latest);
                 var count = Received;
                 UpdateRate(count);
 
-                if (settings.ShowControls) DrawToolbar(image);
-
-                var showStatus = settings.ShowControls && settings.ExpandSettings;
-                var statusHeight = showStatus ? ImGui.GetFrameHeightWithSpacing() : 0f;
-                var regionMin = ImGui.GetCursorScreenPos();
-                var regionSize = ImGui.GetContentRegionAvail() - new Vector2(0, statusHeight);
-                regionSize = Vector2.Max(regionSize, new Vector2(ImGuiDpi.Px(64f), ImGuiDpi.Px(48f)));
-
-                // Upload at most once per UI frame, and only a new image.
+                // Upload at most once per UI frame, and only a new image; both views share the texture.
                 if (image != null && count != uploaded)
                 {
                     texture.Upload(image);
@@ -318,9 +334,50 @@ namespace AllenNeuralDynamics.Video.Design
                 // overlay is only a fallback if the shader cannot be built.
                 if (image != null && settings.ShowSaturation && !SaturationShader.IsAvailable) UpdateOverlay(image, count);
 
-                var hoveredPixel = DrawImage(image, regionMin, regionSize, out var px, out var py);
+                DrawContent(image, transform, popOut: false);
+                DrawPopOutWindow(image);
+            }
+
+            /// <summary>
+            /// Draws the toolbar, image and status bar into the current window, with the given view
+            /// (each window has its own zoom and pan; the settings are shared).
+            /// </summary>
+            void DrawContent(IplImage image, ImageViewTransform view, bool popOut)
+            {
+                current = view;
+                if (settings.ShowControls) DrawToolbar(image, popOut);
+
+                var showStatus = settings.ShowControls && settings.ExpandSettings;
+                var statusHeight = showStatus ? ImGui.GetFrameHeightWithSpacing() : 0f;
+                var regionMin = ImGui.GetCursorScreenPos();
+                var regionSize = ImGui.GetContentRegionAvail() - new Vector2(0, statusHeight);
+                regionSize = Vector2.Max(regionSize, new Vector2(ImGuiDpi.Px(64f), ImGuiDpi.Px(48f)));
+
+                var hoveredPixel = DrawImage(image, regionMin, regionSize, view, true, out var px, out var py);
                 ImGui.SetCursorScreenPos(new Vector2(regionMin.X, regionMin.Y + regionSize.Y));
                 if (showStatus) DrawStatus(image, hoveredPixel, px, py);
+            }
+
+            string Title()
+            {
+                var name = Picker != null ? Picker.Selected : settings.Name;
+                return string.IsNullOrEmpty(name) ? "Camera" : name;
+            }
+
+            void DrawPopOutWindow(IplImage image)
+            {
+                if (!popOpen) return;
+                // A normal window: resizable, movable, with the same controls and its own zoom and pan.
+                ImGui.SetNextWindowSize(new Vector2(ImGuiDpi.Px(640f), ImGuiDpi.Px(560f)), ImGuiCond.Appearing);
+                var open = true;
+                // Window names are global; the scope id keeps several views apart and the title can change with the camera.
+                if (ImGui.Begin(Title() + "###CameraPopOut" + id, ref open, ImGuiWindowFlags.NoCollapse | ImGuiWindowFlags.NoSavedSettings | ImGuiWindowFlags.NoDocking | ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse))
+                {
+                    DrawContent(image, popTransform, popOut: true);
+                }
+                ImGui.End();
+                current = transform;
+                if (!open) popOpen = false;
             }
 
             void UpdateRate(long count)
@@ -343,7 +400,7 @@ namespace AllenNeuralDynamics.Video.Design
                 overlayKey = key;
             }
 
-            void DrawToolbar(IplImage image)
+            void DrawToolbar(IplImage image, bool popOut)
             {
                 // The view can be narrow (for example a table cell): measure from where the line starts.
                 var lineStart = ImGui.GetCursorPosX();
@@ -353,13 +410,28 @@ namespace AllenNeuralDynamics.Video.Design
                 if (ImGui.ArrowButton("##settings", expanded ? ImGuiDir.Down : ImGuiDir.Right)) settings.ExpandSettings = expanded = !expanded;
                 ImGuiWidgets.Tooltip(expanded ? "Hide the settings." : "Show the settings (flips, rotation, saturation, histogram).");
                 ImGui.SameLine();
-                var rowRest = lineStart + lineWidth - ImGui.GetCursorPosX();
+                // The pop-out button takes the end of the row.
+                var popWidth = popOut ? 0f : ImGui.GetFrameHeight() + ImGui.GetStyle().ItemSpacing.X;
+                var rowRest = lineStart + lineWidth - ImGui.GetCursorPosX() - popWidth;
                 if (Picker != null) DrawPicker(rowRest);
                 else
                 {
                     var name = string.IsNullOrEmpty(settings.Name) ? "Camera" : settings.Name;
                     ImGui.AlignTextToFramePadding();
                     ImGui.TextUnformatted(name);
+                }
+                // SameLine(x) counts from the table column start; SetCursorPosX counts from the window, like lineStart.
+                // The separate window closes with its own ×, so it has no pop-out button.
+                if (!popOut)
+                {
+                    ImGui.SameLine();
+                    ImGui.SetCursorPosX(lineStart + lineWidth - ImGui.GetFrameHeight());
+                    if (ImGuiWidgets.PopOutButton("##popout", popOpen))
+                    {
+                        popOpen = !popOpen;
+                        if (popOpen) popTransform.Reset();
+                    }
+                    ImGuiWidgets.Tooltip(popOpen ? "Close the separate window." : "Open in a separate window with the same controls, which you can resize, zoom and pan.");
                 }
                 if (!expanded) return;
 
@@ -382,6 +454,7 @@ namespace AllenNeuralDynamics.Video.Design
                 {
                     settings.Rotation = (ImageRotation)rotation;
                     transform.Reset();
+                    popTransform.Reset();
                 }
                 ImGuiWidgets.Tooltip("Rotate clockwise (after the flips).");
                 // The overlay group follows on the same line when it fits, otherwise on the next one.
@@ -395,8 +468,8 @@ namespace AllenNeuralDynamics.Video.Design
                 if (Toggle("Histogram", ref showHistogram, toggle)) settings.ShowHistogram = showHistogram;
                 ImGuiWidgets.Tooltip("Show a floating histogram over the image, with the mean and the share of saturated pixels.");
                 ImGui.SameLine();
-                ImGui.BeginDisabled(transform.Zoom == 1f && transform.Pan == Vector2.Zero);
-                if (ImGui.Button("Fit", new Vector2(ImGuiWidgets.FitWidest("Fit"), 0))) transform.Reset();
+                ImGui.BeginDisabled(current.Zoom == 1f && current.Pan == Vector2.Zero);
+                if (ImGui.Button("Fit", new Vector2(ImGuiWidgets.FitWidest("Fit"), 0))) current.Reset();
                 ImGui.EndDisabled();
                 ImGuiWidgets.Tooltip("Show the whole image (or double-click it).");
 
@@ -465,7 +538,7 @@ namespace AllenNeuralDynamics.Video.Design
                 if (ImGui.SliderFloat("##opacity", ref opacity, 0f, 1f, "%.2f")) settings.OverlayOpacity = opacity;
             }
 
-            bool DrawImage(IplImage image, Vector2 regionMin, Vector2 regionSize, out int px, out int py)
+            bool DrawImage(IplImage image, Vector2 regionMin, Vector2 regionSize, ImageViewTransform transform, bool withHistogram, out int px, out int py)
             {
                 px = py = -1;
                 ImGui.SetCursorScreenPos(regionMin);
@@ -473,7 +546,7 @@ namespace AllenNeuralDynamics.Video.Design
                 ImGui.SetNextItemAllowOverlap();
                 ImGui.InvisibleButton("##image", regionSize, ImGuiButtonFlags.MouseButtonLeft);
                 var io = ImGui.GetIO();
-                var panelShown = settings.ShowHistogram && image != null && texture.IsValid;
+                var panelShown = withHistogram && settings.ShowHistogram && image != null && texture.IsValid;
                 var overPanel = panelShown && io.MousePos.X >= panelMin.X && io.MousePos.Y >= panelMin.Y && io.MousePos.X < panelMax.X && io.MousePos.Y < panelMax.Y;
                 var active = ImGui.IsItemActive();
                 var hovered = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenOverlappedByItem) && !overPanel;
@@ -675,7 +748,7 @@ namespace AllenNeuralDynamics.Video.Design
                     return;
                 }
                 var info = string.Format(CultureInfo.InvariantCulture, "{0} × {1}   {2}   {3,5:F1} fps   {4,4:F0}%",
-                    image.Width, image.Height, FormatKind(image), rate, transform.Zoom * 100);
+                    image.Width, image.Height, FormatKind(image), rate, current.Zoom * 100);
                 var hovering = hoveredPixel && px < image.Width && py < image.Height;
                 var readout = hovering
                     ? string.Format(CultureInfo.InvariantCulture, "x {0}  y {1}   {2}", px, py, FormatPixel(image, px, py))
