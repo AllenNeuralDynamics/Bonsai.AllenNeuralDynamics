@@ -21,6 +21,8 @@
 
   <!-- Runs once in the outer (multi-target) build, so the per-framework builds do not regenerate the file in parallel. -->
   <Target Name="GenerateDataSchemaClasses" BeforeTargets="DispatchToInnerBuilds">
-      <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/refs/tags/v$(SchemaVersion)/schema/message_protocol.json -o $(ProjectDir)DataSchemas/aind_behavior_message_protocol.json&#xD;&#xA;          dotnet tool restore&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_behavior_message_protocol.json --namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol -n MessageProtocol.Generated.cs --serializer json" />  </Target>
+      <!-- CI restores the tools once before building; restoring here too races between projects built in parallel. -->
+      <Exec Command="dotnet tool restore" Condition="'$(ContinuousIntegrationBuild)' != 'true'" />
+      <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/refs/tags/v$(SchemaVersion)/schema/message_protocol.json -o $(ProjectDir)DataSchemas/aind_behavior_message_protocol.json&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_behavior_message_protocol.json --namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol -n MessageProtocol.Generated.cs --serializer json" />  </Target>
 
 </Project>
