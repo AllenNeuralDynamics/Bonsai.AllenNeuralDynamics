@@ -72,6 +72,8 @@ The user interface talks to the manipulator through one object, a `ManipulatorCh
 3. `AindManipulatorVisualizer` (in `AllenNeuralDynamics.AindManipulator.Design`) draws the controls
    under an `ImGuiPanel` (or any Bonsai.ImGui visualizer builder): the frame tick is its first input
    and the channel its second. Its `Name` is shown in the title bar.
+   `Layout` is `Auto` (side by side when there is room), `Horizontal` (position card with the action
+   buttons in a 2x2 grid under it, jog controls beside) or `Vertical` (stacked); `ShowTitle` hides the header.
 
 :::workflow
 ![AindManipulatorImGui](~/workflows/AindManipulatorImGui.bonsai)

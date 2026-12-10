@@ -31,6 +31,10 @@ Bonsai.ImGui layout builders downstream of it.
   fills down to the bottom of the window; put each row in a region instead. `Top` and `Height` are
   fractions of the window (`Height` 0 fills the rest below `Top`), `MinHeight` is in 96-DPI pixels,
   `Card` draws a rounded background, and `Title` an optional header.
+  `Left` and `Width` (fractions; `Left` -1 = current position, `Width` 0 = rest of the row) place
+  regions side by side, whatever order they are drawn in. `Scale` shrinks or grows the content
+  (sizes and font) and restores the style afterwards. Content that does not fit scrolls.
+  `ImGuiDpi.PushScale(factor)`/`PopScale()` do the same for a block of your own.
 
 Branches of a workflow are not guaranteed to draw in the order of their edges, so give every row
 a `Top`: rows without one follow whatever was drawn before them and can swap.
@@ -86,9 +90,9 @@ All take the frame tick as their first input.
 
 | Operator | Inputs | Output | What it draws |
 |---|---|---|---|
-| `TableVisualizer` | tick | the tick | The public properties and fields of `Item` (map it with PropertyMapping) as a two-column table. Same properties as the VR Foraging version. |
+| `TableVisualizer` | tick | the tick | The public properties and fields of `Item` (map it with PropertyMapping) as a two-column table, or with `Inline` as chips that wrap. Same properties as the VR Foraging version. |
 | `PropertyEditorVisualizer` | tick, objects | edited copies | Editors for the properties of the latest object (numbers, bool, enums, strings, nullables, nested objects). With `Mode = Apply` (default), edits are emitted on **Apply**; a new input does not overwrite unapplied edits (**Revert** loads it). With `Mode = Immediate`, every change is emitted. It edits a copy, so other operators only see whole objects. Honors `Browsable`, `ReadOnly`, `Description`, `Category`, `DisplayName` and `Range`. |
-| `LauncherVisualizer` | tick | `LauncherCommand` | Start/Stop, the session details (`Subject`, `SessionName`, `Experimenter`, `RigName`, `DataPath`; hide them with `ShowSession`) and a note box with the sent notes beside it. `StartEnabled`, `StartText` (for example a countdown) and `Status` follow the task. If `StartWarning` or `StartConfirmation` is set, Start asks first; starting despite a warning emits a `HardwareQA` command. `ShowStop` shows Stop (`StopExperiment`) and End (`EndExperiment`) side by side. Split the commands with `LauncherCommandOfKind`. |
+| `LauncherVisualizer` | tick | `LauncherCommand` | Start/Stop, the session details (`Subject`, `SessionName`, `Experimenter`, `RigName`, `DataPath`; hide them with `ShowSession`) and a note box with the sent notes beside it. `StartEnabled`, `StartText` (for example a countdown) and `Status` follow the task. If `StartWarning` or `StartConfirmation` is set, Start asks first; starting despite a warning emits a `HardwareQA` command. `ShowStop` shows Stop (`StopExperiment`) and End (`EndExperiment`) side by side. `StatusWidth` (> 0) shows the status in a fixed column beside the buttons. `ShowButtons` and `ShowNotes` draw the buttons and the notes in separate places (for example, two launchers on the same channel). Split the commands with `LauncherCommandOfKind`. |
 
 ## Testing
 
