@@ -21,7 +21,7 @@
 
   <!-- Runs once in the outer (multi-target) build, so the per-framework builds do not regenerate the file in parallel. -->
   <Target Name="GenerateDataSchemaClasses" BeforeTargets="DispatchToInnerBuilds">
-      <!-- CI restores the tools once before building; restoring here too races between projects built in parallel. -->
+      <!-- CI restores these tools before building (one manifest at a time); restoring here too races between projects built in parallel. -->
       <Exec Command="dotnet tool restore" Condition="'$(ContinuousIntegrationBuild)' != 'true'" />
       <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/refs/tags/v$(SchemaVersion)/schema/data_types.json -o $(ProjectDir)DataSchemas/aind_behavior_data_types.json&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_behavior_data_types.json --namespace AllenNeuralDynamics.AindBehaviorServices.DataTypes -n DataTypes.Generated.cs --serializer json" />  </Target>
 

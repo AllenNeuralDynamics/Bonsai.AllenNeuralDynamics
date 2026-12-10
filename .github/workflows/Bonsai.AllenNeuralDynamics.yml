@@ -53,8 +53,20 @@ jobs:
         with:
           dotnet-version: 8.x
 
+      # Projects that generate code from schemas pin their own tools; restore them here one at a time,
+      # since restoring during the build races between projects built in parallel.
       - name: Set up .NET tools
-        run: dotnet tool restore
+        shell: pwsh
+        run: |
+          dotnet tool restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($manifest in Get-ChildItem src -Recurse -Filter dotnet-tools.json) {
+            Push-Location $manifest.DirectoryName
+            dotnet tool restore
+            $code = $LASTEXITCODE
+            Pop-Location
+            if ($code -ne 0) { exit $code }
+          }
 
       # ----------------------------------------------------------------------- Configure build
       - name: Configure build
