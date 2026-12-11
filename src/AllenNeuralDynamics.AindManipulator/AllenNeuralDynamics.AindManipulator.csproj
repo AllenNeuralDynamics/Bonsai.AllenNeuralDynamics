@@ -6,6 +6,7 @@
     <PackageTags>Bonsai Rx Manipulator AllenNeuralDynamics</PackageTags>
     <TargetFrameworks>net472;net8.0</TargetFrameworks>
     <PackageGroup>manipulator</PackageGroup>
+    <SchemaVersion>0.13.9</SchemaVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -27,7 +28,7 @@
   <Target Name="GenerateDataSchemaClasses" BeforeTargets="DispatchToInnerBuilds">
     <!-- CI restores these tools before building (one manifest at a time); restoring here too races between projects built in parallel. -->
     <Exec Command="dotnet tool restore" Condition="'$(ContinuousIntegrationBuild)' != 'true'" />
-    <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/v0.13.4/schema/aind_manipulator.json -o $(ProjectDir)DataSchemas/aind_manipulator.json&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_manipulator.json --namespace AllenNeuralDynamics.AindManipulator --serializer json --name AllenNeuralDynamics.AindManipulator.Generated.cs" />
+    <Exec Command="&#xD;&#xA;          curl --url https://raw.githubusercontent.com/AllenNeuralDynamics/Aind.Behavior.Services/refs/tags/v$(SchemaVersion)/schema/aind_manipulator.json -o $(ProjectDir)DataSchemas/aind_manipulator.json&#xD;&#xA;          dotnet tool run bonsai.sgen $(ProjectDir)DataSchemas/aind_manipulator.json --namespace AllenNeuralDynamics.AindManipulator --serializer json --name AllenNeuralDynamics.AindManipulator.Generated.cs" />
   </Target>
 
 </Project>
