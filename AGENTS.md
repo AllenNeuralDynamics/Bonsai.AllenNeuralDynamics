@@ -18,3 +18,7 @@ So:
 - Prereleases keep the Python version and add a suffix (`v0.13.4-rc.1` for schema 0.13.4), unless the Python
   package itself is a prerelease, in which case use its version exactly.
 - Check `<SchemaVersion>` in the `.csproj` before choosing a release tag for these groups.
+
+The `manipulator` group is the exception: it downloads `aind_manipulator.json` from its own
+`<SchemaVersion>` tag, but keeps its own version numbering (`manipulator/v0.5.0`). Updating its
+`<SchemaVersion>` does not change its package version.
