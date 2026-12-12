@@ -1,0 +1,134 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.5.11716.220 stable
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AllenNeuralDynamics.VersionControl", "src\AllenNeuralDynamics.VersionControl\AllenNeuralDynamics.VersionControl.csproj", "{89298909-7FF5-484D-B997-4DA89E37C156}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{9B69BF70-38C6-44E7-9ED1-AB4E853390C2}"
+	ProjectSection(SolutionItems) = preProject
+		Directory.Build.props = Directory.Build.props
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AllenNeuralDynamics.Core", "src\AllenNeuralDynamics.Core\AllenNeuralDynamics.Core.csproj", "{10BCE5F3-C5E0-4D55-B212-6938EB75480B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AllenNeuralDynamics.Core.Design", "src\AllenNeuralDynamics.Core.Design\AllenNeuralDynamics.Core.Design.csproj", "{E892A34A-9547-41E6-B687-F8C70C0A4B76}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AllenNeuralDynamics.HarpUtils", "src\AllenNeuralDynamics.HarpUtils\AllenNeuralDynamics.HarpUtils.csproj", "{C57A22CE-C639-4022-A262-8FD5E4882221}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AllenNeuralDynamics.AlicatFlowmeter", "src\AllenNeuralDynamics.AlicatFlowmeter\AllenNeuralDynamics.AlicatFlowmeter.csproj", "{712EE544-7615-4ED2-8EAE-E30B174EAFA7}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AllenNeuralDynamics.AindManipulator", "src\AllenNeuralDynamics.AindManipulator\AllenNeuralDynamics.AindManipulator.csproj", "{3E75B5E2-5D87-4711-A18D-FC6720433C97}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AllenNeuralDynamics.AindBehaviorServices", "src\AllenNeuralDynamics.AindBehaviorServices\AllenNeuralDynamics.AindBehaviorServices.csproj", "{500565A9-C221-46BD-8DCC-7FF7E37804E2}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.AindBehaviorServices.MessageProtocol", "src\AllenNeuralDynamics.AindBehaviorServices.MessageProtocol\AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.csproj", "{9C89EDF1-DEE6-9067-F027-E72732855FE6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{6113BD0C-FB50-413F-93C2-CBE0BC75CA91}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.Video", "src\AllenNeuralDynamics.Video\AllenNeuralDynamics.Video.csproj", "{088A525E-1234-4ECB-8B8F-A469E9E41B7A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.Video.Design", "src\AllenNeuralDynamics.Video.Design\AllenNeuralDynamics.Video.Design.csproj", "{FCD1BD9F-14C9-442C-81D1-BE2BBAE7ABB3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.Rendering", "src\AllenNeuralDynamics.Rendering\AllenNeuralDynamics.Rendering.csproj", "{C310584C-9417-40BE-A1B9-24CB989A7B87}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.AindManipulator.Design", "src\AllenNeuralDynamics.AindManipulator.Design\AllenNeuralDynamics.AindManipulator.Design.csproj", "{B36F9E2B-3950-42E3-8399-04E5895F1C74}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{9FDEE4F6-7C3D-4876-8713-63C8DC128391}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.Core.Design.Tests", "tests\AllenNeuralDynamics.Core.Design.Tests\AllenNeuralDynamics.Core.Design.Tests.csproj", "{10DAF716-BD71-42ED-A555-DD1C8D3205EB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.AindManipulator.Tests", "tests\AllenNeuralDynamics.AindManipulator.Tests\AllenNeuralDynamics.AindManipulator.Tests.csproj", "{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.AindManipulator.Design.Tests", "tests\AllenNeuralDynamics.AindManipulator.Design.Tests\AllenNeuralDynamics.AindManipulator.Design.Tests.csproj", "{89D2B23F-AF15-42D3-AED3-442278B64BC7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AllenNeuralDynamics.Video.Design.Tests", "tests\AllenNeuralDynamics.Video.Design.Tests\AllenNeuralDynamics.Video.Design.Tests.csproj", "{9BA75A58-81D4-43A6-9574-C0C2ACEFBE79}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{89298909-7FF5-484D-B997-4DA89E37C156}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89298909-7FF5-484D-B997-4DA89E37C156}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89298909-7FF5-484D-B997-4DA89E37C156}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89298909-7FF5-484D-B997-4DA89E37C156}.Release|Any CPU.Build.0 = Release|Any CPU
+		{10BCE5F3-C5E0-4D55-B212-6938EB75480B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10BCE5F3-C5E0-4D55-B212-6938EB75480B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10BCE5F3-C5E0-4D55-B212-6938EB75480B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10BCE5F3-C5E0-4D55-B212-6938EB75480B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E892A34A-9547-41E6-B687-F8C70C0A4B76}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E892A34A-9547-41E6-B687-F8C70C0A4B76}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E892A34A-9547-41E6-B687-F8C70C0A4B76}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E892A34A-9547-41E6-B687-F8C70C0A4B76}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C57A22CE-C639-4022-A262-8FD5E4882221}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C57A22CE-C639-4022-A262-8FD5E4882221}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C57A22CE-C639-4022-A262-8FD5E4882221}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C57A22CE-C639-4022-A262-8FD5E4882221}.Release|Any CPU.Build.0 = Release|Any CPU
+		{712EE544-7615-4ED2-8EAE-E30B174EAFA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{712EE544-7615-4ED2-8EAE-E30B174EAFA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{712EE544-7615-4ED2-8EAE-E30B174EAFA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{712EE544-7615-4ED2-8EAE-E30B174EAFA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3E75B5E2-5D87-4711-A18D-FC6720433C97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3E75B5E2-5D87-4711-A18D-FC6720433C97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3E75B5E2-5D87-4711-A18D-FC6720433C97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3E75B5E2-5D87-4711-A18D-FC6720433C97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{500565A9-C221-46BD-8DCC-7FF7E37804E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{500565A9-C221-46BD-8DCC-7FF7E37804E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{500565A9-C221-46BD-8DCC-7FF7E37804E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{500565A9-C221-46BD-8DCC-7FF7E37804E2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9C89EDF1-DEE6-9067-F027-E72732855FE6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C89EDF1-DEE6-9067-F027-E72732855FE6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C89EDF1-DEE6-9067-F027-E72732855FE6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C89EDF1-DEE6-9067-F027-E72732855FE6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{088A525E-1234-4ECB-8B8F-A469E9E41B7A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{088A525E-1234-4ECB-8B8F-A469E9E41B7A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{088A525E-1234-4ECB-8B8F-A469E9E41B7A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{088A525E-1234-4ECB-8B8F-A469E9E41B7A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCD1BD9F-14C9-442C-81D1-BE2BBAE7ABB3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCD1BD9F-14C9-442C-81D1-BE2BBAE7ABB3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCD1BD9F-14C9-442C-81D1-BE2BBAE7ABB3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCD1BD9F-14C9-442C-81D1-BE2BBAE7ABB3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C310584C-9417-40BE-A1B9-24CB989A7B87}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C310584C-9417-40BE-A1B9-24CB989A7B87}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C310584C-9417-40BE-A1B9-24CB989A7B87}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C310584C-9417-40BE-A1B9-24CB989A7B87}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B36F9E2B-3950-42E3-8399-04E5895F1C74}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B36F9E2B-3950-42E3-8399-04E5895F1C74}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B36F9E2B-3950-42E3-8399-04E5895F1C74}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B36F9E2B-3950-42E3-8399-04E5895F1C74}.Release|Any CPU.Build.0 = Release|Any CPU
+		{10DAF716-BD71-42ED-A555-DD1C8D3205EB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{10DAF716-BD71-42ED-A555-DD1C8D3205EB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{10DAF716-BD71-42ED-A555-DD1C8D3205EB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{10DAF716-BD71-42ED-A555-DD1C8D3205EB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{89D2B23F-AF15-42D3-AED3-442278B64BC7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{89D2B23F-AF15-42D3-AED3-442278B64BC7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{89D2B23F-AF15-42D3-AED3-442278B64BC7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{89D2B23F-AF15-42D3-AED3-442278B64BC7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9BA75A58-81D4-43A6-9574-C0C2ACEFBE79}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9BA75A58-81D4-43A6-9574-C0C2ACEFBE79}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9BA75A58-81D4-43A6-9574-C0C2ACEFBE79}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9BA75A58-81D4-43A6-9574-C0C2ACEFBE79}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {51435C7F-17B6-4152-891A-14769AA4D043}
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{088A525E-1234-4ECB-8B8F-A469E9E41B7A} = {6113BD0C-FB50-413F-93C2-CBE0BC75CA91}
+		{FCD1BD9F-14C9-442C-81D1-BE2BBAE7ABB3} = {6113BD0C-FB50-413F-93C2-CBE0BC75CA91}
+		{C310584C-9417-40BE-A1B9-24CB989A7B87} = {6113BD0C-FB50-413F-93C2-CBE0BC75CA91}
+		{B36F9E2B-3950-42E3-8399-04E5895F1C74} = {6113BD0C-FB50-413F-93C2-CBE0BC75CA91}
+		{10DAF716-BD71-42ED-A555-DD1C8D3205EB} = {9FDEE4F6-7C3D-4876-8713-63C8DC128391}
+		{6E9A39B1-CE4B-41B6-ACFB-CC8FABDD74DA} = {9FDEE4F6-7C3D-4876-8713-63C8DC128391}
+		{89D2B23F-AF15-42D3-AED3-442278B64BC7} = {9FDEE4F6-7C3D-4876-8713-63C8DC128391}
+		{9BA75A58-81D4-43A6-9574-C0C2ACEFBE79} = {9FDEE4F6-7C3D-4876-8713-63C8DC128391}
+	EndGlobalSection
+EndGlobal

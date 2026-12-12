@@ -3,36 +3,21 @@
   <PropertyGroup>
     <Title>AllenNeuralDynamics.Core</Title>
     <Description>A bonsai package for core primitives used in AIND experiments.</Description>
-    <GeneratePackageOnBuild Condition="'$(Configuration)'=='Release'">true</GeneratePackageOnBuild>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryType>git</RepositoryType>
     <PackageTags>Bonsai Rx Core AllenNeuralDynamics</PackageTags>
-    <TargetFramework>net472</TargetFramework>
-    <Features>strict</Features>
-    <Version>0.5.1</Version>
+    <TargetFrameworks>net472;net8.0</TargetFrameworks>
+    <PackageGroup>core</PackageGroup>
   </PropertyGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="**\*.bonsai" />
-    <EmbeddedResource Include="Shaders\*.frag" />
-    <EmbeddedResource Include="Shaders\*.vert" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Bonsai.Core" Version="2.8.2" />
-    <PackageReference Include="Bonsai.Design" Version="2.8.1" />
+    <PackageReference Include="Bonsai.Core" Version="2.9.0" />
     <PackageReference Include="Bonsai.Harp" Version="3.6.0" />
-    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.8.0" />
-    <PackageReference Include="Bonsai.Spinnaker" Version="0.7.1" />
-    <PackageReference Include="Bonsai.Vision" Version="2.8.1" />
-    <PackageReference Include="BonVision" Version="0.11.0" />
-    <PackageReference Include="MathNet.Numerics" Version="4.15.0" />
-    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="AllenNeuralDynamics.AindBehaviorServices" Version="0.12.5" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="README.md" PackagePath="/" />
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
+    <PackageReference Include="Bonsai.System" Version="2.8.1" />
+    <ProjectReference Include="..\AllenNeuralDynamics.AindBehaviorServices\AllenNeuralDynamics.AindBehaviorServices.csproj" />
   </ItemGroup>
 
 </Project>

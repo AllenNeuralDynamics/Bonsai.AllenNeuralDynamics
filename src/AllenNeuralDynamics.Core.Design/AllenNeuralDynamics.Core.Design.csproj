@@ -1,35 +1,23 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
   <PropertyGroup>
     <UseWindowsForms>true</UseWindowsForms>
-    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <Title>AllenNeuralDynamics.Core.Design</Title>
     <Description>A bonsai design package for core primitives used in AIND experiments.</Description>
-    <GeneratePackageOnBuild Condition="'$(Configuration)'=='Release'">true</GeneratePackageOnBuild>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryType>git</RepositoryType>
-    <PackageTags>Bonsai Rx Core AllenNeuralDynamics</PackageTags>
+    <PackageTags>Bonsai Rx Core AllenNeuralDynamics ImGui</PackageTags>
     <TargetFramework>net472</TargetFramework>
-    <Features>strict</Features>
-    <Version>0.4.0</Version>
+    <PackageGroup>core</PackageGroup>
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="**\*.bonsai" />
+    <InternalsVisibleTo Include="AllenNeuralDynamics.Core.Design.Tests" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="AllenNeuralDynamics.Core" Version="0.2.3" />
-    <PackageReference Include="Bonsai.Vision" Version="2.8.1" />
-    <PackageReference Include="Bonsai.Vision.Design" Version="2.8.1" />
-    <PackageReference Include="Hexa.NET.ImGui" Version="2.2.8.5" />
-    <PackageReference Include="Hexa.NET.ImGui.Backends" Version="1.0.17.4" />
-    <PackageReference Include="Hexa.NET.ImPlot" Version="2.2.8.4" />
-    <PackageReference Include="OpenTK.GLControl" Version="3.1.0" />
+    <ProjectReference Include="..\AllenNeuralDynamics.Core\AllenNeuralDynamics.Core.csproj" />
+    <PackageReference Include="Bonsai.Design" Version="2.9.0" />
+    <PackageReference Include="Bonsai.ImGui.Design" Version="0.2.0" />
+    <PackageReference Include="Bonsai.ImPlot" Version="0.2.0" />
     <PackageReference Include="System.Collections.Immutable" Version="8.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="README.md" PackagePath="/" />
   </ItemGroup>
 
 </Project>

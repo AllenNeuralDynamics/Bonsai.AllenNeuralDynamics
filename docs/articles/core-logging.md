@@ -29,7 +29,7 @@ For example, to log data from a `LicketySplit` device:
 :::
 
 ## Spinnaker camera
-Similarly, for a `Spinnaker Camera`:
+Similarly, for a `Spinnaker Camera` (camera operators and logging workflows are in the `AllenNeuralDynamics.Video` package):
 
 :::workflow
 ![SaveSpinnakerCamera](~/workflows/SaveSpinnakerCamera.bonsai)

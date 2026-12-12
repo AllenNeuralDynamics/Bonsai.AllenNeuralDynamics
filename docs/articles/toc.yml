@@ -6,6 +6,10 @@
     href: version-control.md
   - name: Core Logging
     href: core-logging.md
+  - name: Core ImGui visualizers
+    href: core-imgui.md
+  - name: Video ImGui camera visualizer
+    href: video-imgui.md
   - name: Harp Utilities
     href: harp-utils.md
   - name: LicketySplitLickDetector
@@ -18,3 +22,9 @@
     href: aind-manipulator.md
   - name: EnvironmentSensor
     href: environment-sensor.md
+- name: Contributing
+  items:
+  - name: Building and releasing
+    href: releasing.md
+  - name: "Migration: package split"
+    href: migration-package-split.md

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>AllenNeuralDynamics.Rendering</Title>
+    <Description>A bonsai package with display calibration and rendering workflows (BonVision) used in AIND experiments.</Description>
+    <PackageTags>Bonsai Rx Rendering BonVision AllenNeuralDynamics</PackageTags>
+    <TargetFramework>net472</TargetFramework>
+    <PackageGroup>rendering</PackageGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="**\*.bonsai" />
+    <EmbeddedResource Include="Shaders\*.frag" />
+    <EmbeddedResource Include="Shaders\*.vert" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AllenNeuralDynamics.AindBehaviorServices\AllenNeuralDynamics.AindBehaviorServices.csproj" />
+    <PackageReference Include="BonVision" Version="0.11.0" />
+    <PackageReference Include="Bonsai.Scripting.Expressions" Version="2.10.0" />
+    <PackageReference Include="Bonsai.Vision" Version="2.8.1" />
+  </ItemGroup>
+
+</Project>

@@ -11,20 +11,15 @@ foreach ($file in $files)
 }
 
 # Find assemblies to build workflows
-$baseDir = (Get-Item -Path "..\src" -Verbose).FullName
-$folderPaths = Get-ChildItem -Path $baseDir -Directory
-$suffix = "bin\Release\net*"
 $packages = @()
 
-# find package assemblies
-foreach ($folderPath in $folderPaths) {
-    $slnPath = Join-Path -Path $folderPath.FullName -ChildPath ($folderPath.Name + ".sln")
-    if (Test-Path -Path $slnPath) {
-        $libPath = Join-Path -Path $folderPath.FullName -ChildPath $suffix
-        $matchingFolders = Get-ChildItem -Path $libPath -Directory | Where-Object { $_.Name -match "^net\d+" }
-        if ($matchingFolders) {
-            $packages += $matchingFolders.FullName
-        }
+# find package assemblies (single target: release; multiple targets: release_<tfm>, use .NET Framework)
+$artifactsBin = (Get-Item -Path "..\artifacts\bin").FullName
+foreach ($projectFolder in Get-ChildItem -Path $artifactsBin -Directory) {
+    $matchingFolders = Get-ChildItem -Path $projectFolder.FullName -Directory |
+        Where-Object { $_.Name -eq "release" -or $_.Name -match "^release_net4\d+$" }
+    if ($matchingFolders) {
+        $packages += $matchingFolders.FullName
     }
 }
 

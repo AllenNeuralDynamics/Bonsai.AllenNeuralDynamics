@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <Title>AllenNeuralDynamics.AindManipulator.Design</Title>
+    <Description>A bonsai design package with the user interface for the AIND manipulator.</Description>
+    <PackageTags>Bonsai Rx Manipulator AllenNeuralDynamics</PackageTags>
+    <TargetFramework>net472</TargetFramework>
+    <PackageGroup>manipulator</PackageGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AllenNeuralDynamics.AindManipulator.Design.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AllenNeuralDynamics.AindManipulator\AllenNeuralDynamics.AindManipulator.csproj" />
+    <ProjectReference Include="..\AllenNeuralDynamics.Core.Design\AllenNeuralDynamics.Core.Design.csproj" />
+  </ItemGroup>
+
+</Project>

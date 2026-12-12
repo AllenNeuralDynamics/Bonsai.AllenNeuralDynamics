@@ -1,0 +1,188 @@
+# =======================================================================================================================================================================
+# Bonsai.AllenNeuralDynamics CI/CD
+# =======================================================================================================================================================================
+# Based on the generic Bonsai package workflow (https://github.com/bonsai-rx/prefect), with one change:
+# packages are released in groups. A GitHub release tagged "<group>/v<version>" (e.g. "core/v0.6.0")
+# packs and publishes only that group. See build/configure-build.ps1 and docs/articles/releasing.md.
+#
+# Index:
+# * Build, test, and package .NET
+# * Publish packages to GitHub
+# * Publish packages to NuGet.org
+# =======================================================================================================================================================================
+name: Bonsai.AllenNeuralDynamics
+on:
+  push:
+    # This prevents tag pushes from triggering this workflow
+    branches: ['**']
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  DOTNET_GENERATE_ASPNET_CERTIFICATE: false
+  ContinuousIntegrationBuild: true
+jobs:
+  # =====================================================================================================================================================================
+  # Build, test, and package .NET
+  # =====================================================================================================================================================================
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: ['debug', 'release']
+        include:
+          - configuration: release
+            collect-packages: true
+    name: Windows x64 ${{matrix.configuration}}
+    runs-on: windows-latest
+    steps:
+      # ----------------------------------------------------------------------- Checkout
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # Full history and tags are needed to compute group versions
+          fetch-depth: 0
+          fetch-tags: true
+
+      # ----------------------------------------------------------------------- Set up tools
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.x
+
+      # Projects that generate code from schemas pin their own tools; restore them here one at a time,
+      # since restoring during the build races between projects built in parallel.
+      - name: Set up .NET tools
+        shell: pwsh
+        run: |
+          dotnet tool restore
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($manifest in Get-ChildItem src -Recurse -Filter dotnet-tools.json) {
+            Push-Location $manifest.DirectoryName
+            dotnet tool restore
+            $code = $LASTEXITCODE
+            Pop-Location
+            if ($code -ne 0) { exit $code }
+          }
+
+      # ----------------------------------------------------------------------- Configure build
+      - name: Configure build
+        id: configure-build
+        shell: pwsh
+        run: >
+          ./build/configure-build.ps1 -GitHub
+          -EventName '${{github.event_name}}'
+          -ReleaseTag '${{github.event.release.tag_name}}'
+          -Prerelease '${{github.event.release.prerelease}}'
+          -RunNumber ${{github.run_number}}
+
+      # ----------------------------------------------------------------------- Build
+      - name: Restore
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --no-restore --configuration ${{matrix.configuration}}
+
+      # ----------------------------------------------------------------------- Pack
+      - name: Pack
+        id: pack
+        shell: pwsh
+        env:
+          PACK_PROJECTS: ${{steps.configure-build.outputs.pack-projects}}
+        run: |
+          foreach ($project in $env:PACK_PROJECTS -split "`n" | Where-Object { $_.Trim() }) {
+            dotnet pack $project.Trim() --no-restore --no-build --configuration ${{matrix.configuration}}
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      # ----------------------------------------------------------------------- Test
+      - name: Test .NET Framework 4.7.2
+        run: dotnet test --no-restore --no-build --configuration ${{matrix.configuration}} --verbosity normal --framework net472
+
+      # ----------------------------------------------------------------------- Collect artifacts
+      - name: Collect NuGet packages
+        uses: actions/upload-artifact@v4
+        if: matrix.collect-packages && steps.pack.outcome == 'success' && always()
+        with:
+          name: Packages
+          if-no-files-found: error
+          path: artifacts/package/${{matrix.configuration}}/**
+
+  # =====================================================================================================================================================================
+  # Publish packages to GitHub
+  # =====================================================================================================================================================================
+  publish-github:
+    name: Publish packages to GitHub
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      # Needed to attach files to releases
+      contents: write
+      # Needed to upload to GitHub Packages
+      packages: write
+    if: github.event_name == 'push' || github.event_name == 'release'
+    steps:
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.x
+
+      - name: Download built packages
+        uses: actions/download-artifact@v4
+        with:
+          name: Packages
+          path: artifacts/packages/
+
+      - name: Upload release assets
+        if: github.event_name == 'release'
+        run: gh release upload --repo ${{github.repository}} '${{github.event.release.tag_name}}' artifacts/packages/* --clobber
+        env:
+          GH_TOKEN: ${{github.token}}
+
+      - name: Push to GitHub Packages
+        run: dotnet nuget push "artifacts/packages/*.nupkg" --skip-duplicate --no-symbols --api-key ${{secrets.GITHUB_TOKEN}} --source https://nuget.pkg.github.com/${{github.repository_owner}}
+        env:
+          # This is a workaround for https://github.com/NuGet/Home/issues/9775
+          DOTNET_SYSTEM_NET_HTTP_USESOCKETSHTTPHANDLER: 0
+
+  # =====================================================================================================================================================================
+  # Publish packages to NuGet.org
+  # =====================================================================================================================================================================
+  # Uses NuGet trusted publishing (OIDC): no API key is stored in the repository.
+  # Requires the "public-release" environment with the NUGET_USER secret (nuget.org user name of the person who created the
+  # trusted publishing policy) and the NUGET_API_URL variable, plus a matching policy on nuget.org.
+  publish-packages-nuget-org:
+    name: Publish packages to NuGet.org
+    runs-on: ubuntu-latest
+    environment: public-release
+    needs: build
+    if: github.event_name == 'release'
+    permissions:
+      # Needed for NuGet trusted publishing (OIDC token)
+      id-token: write
+    steps:
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.x
+
+      - name: Download built packages
+        uses: actions/download-artifact@v4
+        with:
+          name: Packages
+          path: artifacts/packages/
+
+      - name: Log in to NuGet.org with OIDC
+        uses: NuGet/login@v1
+        id: nuget-login
+        with:
+          user: ${{secrets.NUGET_USER}}
+
+      - name: Push to NuGet.org
+        run: dotnet nuget push "artifacts/packages/*.nupkg" --api-key ${{steps.nuget-login.outputs.NUGET_API_KEY}} --source ${{vars.NUGET_API_URL}}
+        env:
+          # This is a workaround for https://github.com/NuGet/Home/issues/9775
+          DOTNET_SYSTEM_NET_HTTP_USESOCKETSHTTPHANDLER: 0

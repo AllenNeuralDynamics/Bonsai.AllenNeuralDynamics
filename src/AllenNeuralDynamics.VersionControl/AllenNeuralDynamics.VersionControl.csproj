@@ -3,22 +3,14 @@
   <PropertyGroup>
     <Title>AllenNeuralDynamics.VersionControl</Title>
     <Description>A bonsai package for version control and interacting with Git Repository objects.</Description>
-    <GeneratePackageOnBuild Condition="'$(Configuration)'=='Release'">true</GeneratePackageOnBuild>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <RepositoryType>git</RepositoryType>
     <PackageTags>Bonsai Rx VersionControl AllenNeuralDynamics</PackageTags>
-    <TargetFramework>net472</TargetFramework>
-    <Features>strict</Features>
-    <Version>0.1.1</Version>
+    <TargetFrameworks>net472;net8.0</TargetFrameworks>
+    <PackageGroup>version-control</PackageGroup>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Bonsai.Core" Version="2.8.0" />
     <PackageReference Include="LibGit2Sharp" Version="0.27.2" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="README.md" PackagePath="/" />
   </ItemGroup>
 
 </Project>

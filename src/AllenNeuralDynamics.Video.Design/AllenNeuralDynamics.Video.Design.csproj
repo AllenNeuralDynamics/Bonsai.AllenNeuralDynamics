@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Title>AllenNeuralDynamics.Video.Design</Title>
+    <Description>A bonsai design package with the ImGui camera visualizer used in AIND experiments.</Description>
+    <PackageTags>Bonsai Rx Video Camera AllenNeuralDynamics</PackageTags>
+    <TargetFramework>net472</TargetFramework>
+    <PackageGroup>video</PackageGroup>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AllenNeuralDynamics.Video.Design.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AllenNeuralDynamics.Video\AllenNeuralDynamics.Video.csproj" />
+    <ProjectReference Include="..\AllenNeuralDynamics.Core.Design\AllenNeuralDynamics.Core.Design.csproj" />
+    <PackageReference Include="OpenTK" Version="3.1.0" />
+  </ItemGroup>
+
+</Project>
