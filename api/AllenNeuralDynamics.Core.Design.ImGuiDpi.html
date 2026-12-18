@@ -1,0 +1,448 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ImGuiDpi </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ImGuiDpi ">
+      
+      <meta name="description" content="Scales the current ImGui context to the DPI of the monitor showing it. Sizes in AIND visualizers are written for 96 DPI and converted with .">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/new/main/docs/apidoc/new?filename=AllenNeuralDynamics_Core_Design_ImGuiDpi.md&amp;value=---%0Auid%3A%20AllenNeuralDynamics.Core.Design.ImGuiDpi%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi">
+
+
+
+  <h1 id="AllenNeuralDynamics_Core_Design_ImGuiDpi" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi" class="text-break">
+Class ImGuiDpi  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L13"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="AllenNeuralDynamics.html">AllenNeuralDynamics</a>.<a class="xref" href="AllenNeuralDynamics.Core.html">Core</a>.<a class="xref" href="AllenNeuralDynamics.Core.Design.html">Design</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AllenNeuralDynamics.Core.Design.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Scales the current ImGui context to the DPI of the monitor showing it. Sizes in AIND
+visualizers are written for 96 DPI and converted with <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiDpi.html#AllenNeuralDynamics_Core_Design_ImGuiDpi_Px_System_Single_">Px(float)</a>.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class ImGuiDpi</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ImGuiDpi</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Scale_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Scale*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Scale" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Scale">
+  Scale
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L25"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets the scale currently applied to the context (1 at 96 DPI).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float Scale { get; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Apply_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Apply*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Apply" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Apply">
+  Apply()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L31"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Scales the style sizes and fonts of the current context to the monitor DPI. Does
+nothing when the scale has not changed, so it is cheap to call every frame.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Apply()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Apply_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Apply*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Apply_System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Apply(System.Single)">
+  Apply(float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L68"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Scales the style sizes and fonts of the current context to <code class="paramref">scale</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Apply(float scale)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>scale</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_FitWidth_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.FitWidth*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_FitWidth_System_String_System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.FitWidth(System.String,System.Single)">
+  FitWidth(string, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L85"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the width of a button showing <code class="paramref">text</code>, or <code class="paramref">minLogicalWidth</code>
+(in 96-DPI pixels) if that is wider.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float FitWidth(string text, float minLogicalWidth)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>minLogicalWidth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_PopScale_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.PopScale*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_PopScale" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.PopScale">
+  PopScale()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ends the scope of the last <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiDpi.html#AllenNeuralDynamics_Core_Design_ImGuiDpi_PushScale_System_Single_">PushScale(float)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void PopScale()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_PushScale_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.PushScale*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_PushScale_System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.PushScale(System.Single)">
+  PushScale(float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L47"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Scales everything drawn until <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiDpi.html#AllenNeuralDynamics_Core_Design_ImGuiDpi_PopScale">PopScale()</a> (sizes, spacing and fonts) by
+<code class="paramref">factor</code>, on top of the DPI scale. Calls to <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiDpi.html#AllenNeuralDynamics_Core_Design_ImGuiDpi_Apply">Apply()</a> inside
+keep the factor. The style is restored exactly by <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiDpi.html#AllenNeuralDynamics_Core_Design_ImGuiDpi_PopScale">PopScale()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void PushScale(float factor)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>factor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Px_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Px*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Px_System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Px(System.Single)">
+  Px(float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L79"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Converts a size in 96-DPI pixels to pixels on the current monitor.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float Px(float logicalPixels)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>logicalPixels</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Query_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Query*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiDpi_Query" data-uid="AllenNeuralDynamics.Core.Design.ImGuiDpi.Query">
+  Query()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L92"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the DPI scale of the window hosting the current context.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float Query()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiDpi.cs/#L13" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

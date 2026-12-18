@@ -1,0 +1,1097 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class ImGuiWidgets </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class ImGuiWidgets ">
+      
+      <meta name="description" content="Colors and small widgets shared by AIND ImGui visualizers.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/new/main/docs/apidoc/new?filename=AllenNeuralDynamics_Core_Design_ImGuiWidgets.md&amp;value=---%0Auid%3A%20AllenNeuralDynamics.Core.Design.ImGuiWidgets%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets">
+
+
+
+  <h1 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets" class="text-break">
+Class ImGuiWidgets  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L11"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="AllenNeuralDynamics.html">AllenNeuralDynamics</a>.<a class="xref" href="AllenNeuralDynamics.Core.html">Core</a>.<a class="xref" href="AllenNeuralDynamics.Core.Design.html">Design</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AllenNeuralDynamics.Core.Design.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Colors and small widgets shared by AIND ImGui visualizers.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static class ImGuiWidgets</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">ImGuiWidgets</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+
+
+  <h2 class="section" id="fields">Fields
+</h2>
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Bad" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Bad">
+  Bad
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L20"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A failed or dangerous state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 Bad</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_CardColor" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.CardColor">
+  CardColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Background of cards.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 CardColor</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Danger" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Danger">
+  Danger
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L29"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fill of stop and destructive buttons.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 Danger</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Good" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Good">
+  Good
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L17"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A healthy or successful state.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 Good</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Muted" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Muted">
+  Muted
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L14"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Secondary text.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 Muted</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Primary" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Primary">
+  Primary
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L26"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Fill of primary action buttons (start, apply).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 Primary</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_TileColor" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.TileColor">
+  TileColor
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L32"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Background of value tiles.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 TileColor</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Warning" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Warning">
+  Warning
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L23"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>A state that needs attention.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static readonly Vector4 Warning</code></pre>
+  </div>
+
+
+
+
+  <h4 class="section">Field Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_BeginCard_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.BeginCard*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_BeginCard_System_String_System_String_System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.BeginCard(System.String,System.String,System.Single)">
+  BeginCard(string, string, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L233"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Begins a card: a rounded panel with an optional title, sized to its content height.
+Always call <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiWidgets.html#AllenNeuralDynamics_Core_Design_ImGuiWidgets_EndCard">EndCard()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void BeginCard(string id, string title, float width = 0)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>title</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_ColoredButton_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.ColoredButton*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_ColoredButton_System_String_System_Numerics_Vector4_System_Numerics_Vector2_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.ColoredButton(System.String,System.Numerics.Vector4,System.Numerics.Vector2)">
+  ColoredButton(string, Vector4, Vector2)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L97"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a filled button. Returns true when clicked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool ColoredButton(string label, Vector4 color, Vector2 size = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>label</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>color</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector2">Vector2</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_ColoredText_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.ColoredText*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_ColoredText_System_Numerics_Vector4_System_String_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.ColoredText(System.Numerics.Vector4,System.String)">
+  ColoredText(Vector4, string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L139"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws <code class="paramref">text</code> in <code class="paramref">color</code> as is. Unlike
+<code>ImGui.TextColored</code>, the text is not a printf format, so &quot;%&quot; and other format
+characters in values are shown unchanged.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void ColoredText(Vector4 color, string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>color</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_ConfirmButton_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.ConfirmButton*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_ConfirmButton_System_String_System_String_System_Numerics_Vector4_System_Numerics_Vector2_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.ConfirmButton(System.String,System.String,System.Numerics.Vector4,System.Numerics.Vector2)">
+  ConfirmButton(string, string, Vector4, Vector2)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L269"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a filled button that asks for confirmation in a modal popup before acting.
+Returns true on the frame the user confirms.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool ConfirmButton(string label, string message, Vector4 color, Vector2 size = default)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>label</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The button label. Use &quot;##&quot; suffixes to keep IDs unique.</p>
+</dd>
+    <dt><code>message</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd><p>The question shown in the popup.</p>
+</dd>
+    <dt><code>color</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd><p>The button fill.</p>
+</dd>
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector2">Vector2</a></dt>
+    <dd><p>The button size, or zero to fit the label.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_EndCard_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.EndCard*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_EndCard" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.EndCard">
+  EndCard()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L247"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Ends a card started with <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiWidgets.html#AllenNeuralDynamics_Core_Design_ImGuiWidgets_BeginCard_System_String_System_String_System_Single_">BeginCard(string, string, float)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void EndCard()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_FitWidest_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.FitWidest*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_FitWidest_System_String___" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.FitWidest(System.String[])">
+  FitWidest(params string[])
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L171"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns the width that fits the widest of <code class="paramref">labels</code> on a button, so a
+control keeps its size when its text changes.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static float FitWidest(params string[] labels)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>labels</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_HelpMarker_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.HelpMarker*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_HelpMarker_System_String_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.HelpMarker(System.String)">
+  HelpMarker(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L255"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a muted &quot;(?)&quot; marker that shows <code class="paramref">text</code> when hovered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void HelpMarker(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_NewScopeId_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.NewScopeId*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_NewScopeId" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.NewScopeId">
+  NewScopeId()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L153"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns a new ID for <code>ImGui.PushID</code>, unique in the process. A view that pushes
+its own ID around its drawing can appear several times in one window without
+&quot;conflicting ID&quot; errors (ImGui IDs are only unique within their ID stack).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static int NewScopeId()</code></pre>
+  </div>
+
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Pill_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Pill*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Pill_System_String_System_Numerics_Vector4_System_Boolean_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Pill(System.String,System.Numerics.Vector4,System.Boolean)">
+  Pill(string, Vector4, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L106"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a rounded toggle-like button, filled when selected. Returns true when clicked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Pill(string label, Vector4 color, bool selected)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>label</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>color</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+    <dt><code>selected</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_PopButtonColor_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.PopButtonColor*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_PopButtonColor" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.PopButtonColor">
+  PopButtonColor()
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L58"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Pops the colors pushed by <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiWidgets.html#AllenNeuralDynamics_Core_Design_ImGuiWidgets_PushButtonColor_System_Numerics_Vector4_">PushButtonColor(Vector4)</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void PopButtonColor()</code></pre>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_PopOutButton_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.PopOutButton*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_PopOutButton_System_String_System_Boolean_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.PopOutButton(System.String,System.Boolean)">
+  PopOutButton(string, bool)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L67"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a square button with the &quot;open in a new window&quot; icon (a box with an arrow leaving its
+top-right corner), highlighted while <code class="paramref">open</code>. Returns true when clicked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool PopOutButton(string id, bool open)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>open</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_PushButtonColor_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.PushButtonColor*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_PushButtonColor_System_Numerics_Vector4_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.PushButtonColor(System.Numerics.Vector4)">
+  PushButtonColor(Vector4)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L49"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Pushes button colors derived from <code class="paramref">color</code>. Pop with <a class="xref" href="AllenNeuralDynamics.Core.Design.ImGuiWidgets.html#AllenNeuralDynamics_Core_Design_ImGuiWidgets_PopButtonColor">PopButtonColor()</a>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void PushButtonColor(Vector4 color)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>color</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_SectionHeader_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.SectionHeader*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_SectionHeader_System_String_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.SectionHeader(System.String)">
+  SectionHeader(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L41"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a small, upper-case section title.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void SectionHeader(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Segmented_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Segmented*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Segmented_System_String_System_String___System_Int32__System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Segmented(System.String,System.String[],System.Int32@,System.Single)">
+  Segmented(string, string[], ref int, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L204"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a segmented control: equal-width options, the selected one filled. Returns true
+when the selection changed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool Segmented(string id, string[] options, ref int selected, float segmentWidth)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>options</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>[]</dt>
+    <dd></dd>
+    <dt><code>selected</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.int32">int</a></dt>
+    <dd></dd>
+    <dt><code>segmentWidth</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_StatusChip_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.StatusChip*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_StatusChip_System_String_System_String_System_Numerics_Vector4_System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.StatusChip(System.String,System.String,System.Numerics.Vector4,System.Single)">
+  StatusChip(string, string, Vector4, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L183"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a status chip: a colored dot and a label, at a fixed width so changing the label
+does not move what follows. Returns true when clicked.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool StatusChip(string id, string label, Vector4 color, float width)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>label</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>color</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+    <dt><code>width</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Tile_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Tile*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Tile_System_String_System_String_System_String_System_Numerics_Vector4_System_Numerics_Vector2_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Tile(System.String,System.String,System.String,System.Numerics.Vector4,System.Numerics.Vector2)">
+  Tile(string, string, string, Vector4, Vector2)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L124"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws a small labelled value tile, like a dashboard stat.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Tile(string id, string label, string value, Vector4 valueColor, Vector2 size)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>id</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>label</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>value</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+    <dt><code>valueColor</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+    <dt><code>size</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector2">Vector2</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Tooltip_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Tooltip*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_Tooltip_System_String_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.Tooltip(System.String)">
+  Tooltip(string)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L156"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Shows <code class="paramref">text</code> as a tooltip when the previous item is hovered.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static void Tooltip(string text)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>text</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_WithAlpha_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.WithAlpha*"></a>
+
+  <h3 id="AllenNeuralDynamics_Core_Design_ImGuiWidgets_WithAlpha_System_Numerics_Vector4_System_Single_" data-uid="AllenNeuralDynamics.Core.Design.ImGuiWidgets.WithAlpha(System.Numerics.Vector4,System.Single)">
+  WithAlpha(Vector4, float)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L35"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Returns <code class="paramref">color</code> with a different alpha, packed for draw lists.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static uint WithAlpha(Vector4 color, float alpha)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>color</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.numerics.vector4">Vector4</a></dt>
+    <dd></dd>
+    <dt><code>alpha</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.uint32">uint</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Core.Design/ImGui/ImGuiWidgets.cs/#L11" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

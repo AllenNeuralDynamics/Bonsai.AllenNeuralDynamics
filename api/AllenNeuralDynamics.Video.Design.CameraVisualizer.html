@@ -1,0 +1,839 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Class CameraVisualizer </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Class CameraVisualizer ">
+      
+      <meta name="description" content="Represents an operator that draws the latest camera image on every frame tick, with zoom and pan, flips and rotation, a saturation overlay and a pixel readout.">
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/new/main/docs/apidoc/new?filename=AllenNeuralDynamics_Video_Design_CameraVisualizer.md&amp;value=---%0Auid%3A%20AllenNeuralDynamics.Video.Design.CameraVisualizer%0Asummary%3A%20&#39;*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax&#39;%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer">
+
+
+
+  <h1 id="AllenNeuralDynamics_Video_Design_CameraVisualizer" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer" class="text-break">
+Class CameraVisualizer  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L38"><i class="bi bi-code-slash"></i></a>
+  </h1>
+
+  <div class="facts text-secondary">
+    <dl><dt>Namespace</dt><dd><a class="xref" href="AllenNeuralDynamics.html">AllenNeuralDynamics</a>.<a class="xref" href="AllenNeuralDynamics.Video.html">Video</a>.<a class="xref" href="AllenNeuralDynamics.Video.Design.html">Design</a></dd></dl>
+  <dl><dt>Assembly</dt><dd>AllenNeuralDynamics.Video.Design.dll</dd></dl>
+  </div>
+
+  <div class="markdown summary"><p>Represents an operator that draws the latest camera image on every frame tick, with zoom and
+pan, flips and rotation, a saturation overlay and a pixel readout.</p>
+</div>
+  <div class="markdown conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Combinator]
+[WorkflowElementCategory(ElementCategory.Combinator)]
+public class CameraVisualizer</code></pre>
+  </div>
+
+
+
+
+  <dl class="typelist inheritance">
+    <dt>Inheritance</dt>
+    <dd>
+      <div><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+      <div><span class="xref">CameraVisualizer</span></div>
+    </dd>
+  </dl>
+
+
+
+  <dl class="typelist inheritedMembers">
+    <dt>Inherited Members</dt>
+    <dd>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+  </dd></dl>
+
+
+
+
+  <h2 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_remarks">Remarks</h2>
+  <div class="markdown level0 remarks"><p>
+Source1 is the frame tick of a Bonsai.ImGui visualizer builder (for example an
+<code>ImGuiPanel</code>); Source2 is the images. Images can arrive at any rate: at most one is
+uploaded to the GPU per UI frame, the latest. The images pass through unchanged.
+</p>
+<p>
+Scroll to zoom about the cursor, drag to pan, double-click to fit. The toolbar changes the
+properties of this operator, so the settings are saved with the workflow.
+</p>
+<p>
+The image is not copied: the latest reference is kept until the next UI frame. Producers
+that overwrite one buffer in place can show a partly updated frame, never a crash.
+</p>
+</div>
+
+
+  <h2 class="section" id="properties">Properties
+</h2>
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Camera_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Camera*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Camera" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Camera">
+  Camera
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L51"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the camera shown when the input is a stream of cameras (grouped by name).
+Changed by the camera picker in the toolbar; empty to show the first camera.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Camera { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ExpandSettings_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ExpandSettings*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ExpandSettings" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ExpandSettings">
+  ExpandSettings
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L66"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the settings (flips, rotation, saturation, histogram) and the status bar are
+expanded under the camera row. The view's arrow button toggles it.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ExpandSettings { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_FlipHorizontal_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.FlipHorizontal*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_FlipHorizontal" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.FlipHorizontal">
+  FlipHorizontal
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L71"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the image is mirrored left to right.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FlipHorizontal { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_FlipVertical_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.FlipVertical*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_FlipVertical" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.FlipVertical">
+  FlipVertical
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L76"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the image is mirrored top to bottom.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool FlipVertical { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_HighThreshold_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.HighThreshold*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_HighThreshold" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.HighThreshold">
+  HighThreshold
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L96"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the value at or above which pixels are painted red, in raw pixel units.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double HighThreshold { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_HistogramLogScale_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.HistogramLogScale*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_HistogramLogScale" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.HistogramLogScale">
+  HistogramLogScale
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L113"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the histogram counts use a log scale.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool HistogramLogScale { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_LowThreshold_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.LowThreshold*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_LowThreshold" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.LowThreshold">
+  LowThreshold
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L91"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the value at or below which pixels are painted blue, in raw pixel units.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public double LowThreshold { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.double">double</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Name_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Name*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Name" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Name">
+  Name
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L44"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the name shown in the toolbar.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public string Name { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_OverlayOpacity_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.OverlayOpacity*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_OverlayOpacity" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.OverlayOpacity">
+  OverlayOpacity
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L101"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the opacity of the saturation overlay, from 0 to 1.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Range(0, 1)]
+public float OverlayOpacity { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.single">float</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Rotation_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Rotation*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Rotation" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Rotation">
+  Rotation
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L81"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets the clockwise rotation of the image, applied after the flips.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ImageRotation Rotation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="AllenNeuralDynamics.Video.Design.ImageRotation.html">ImageRotation</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ShowControls_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ShowControls*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ShowControls" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ShowControls">
+  ShowControls
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L59"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the controls (camera picker, settings and status bar) are shown at all.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ShowControls { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ShowHistogram_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ShowHistogram*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ShowHistogram" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ShowHistogram">
+  ShowHistogram
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L108"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the floating histogram is shown over the image.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ShowHistogram { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ShowSaturation_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ShowSaturation*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_ShowSaturation" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.ShowSaturation">
+  ShowSaturation
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L86"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the saturation overlay is shown.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool ShowSaturation { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Visible_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Visible*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Visible" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Visible">
+  Visible
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L55"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Gets or sets whether the image is drawn.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public bool Visible { get; set; }</code></pre>
+  </div>
+
+
+
+
+
+  <h4 class="section">Property Value</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.boolean">bool</a></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+  <h2 class="section" id="methods">Methods
+</h2>
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process__1_System_IObservable___0__System_IObservable_OpenCV_Net_IplImage__" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process``1(System.IObservable{``0},System.IObservable{OpenCV.Net.IplImage})">
+  Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt;, IObservable&lt;IplImage&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L122"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the latest of <code class="paramref">images</code> on every notification of
+<code class="paramref">frames</code>.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IObservable&lt;IplImage&gt; Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt; frames, IObservable&lt;IplImage&gt; images)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;TTickSource&gt;</dt>
+    <dd></dd>
+    <dt><code>images</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/opencv.net/api/OpenCV.Net.IplImage.html">IplImage</a>&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/opencv.net/api/OpenCV.Net.IplImage.html">IplImage</a>&gt;</dt>
+    <dd><p>The images, unchanged.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TTickSource</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process__1_System_IObservable___0__System_IObservable_System_Reactive_Linq_IGroupedObservable_System_String_Bonsai_Harp_Timestamped_Bonsai_Spinnaker_SpinnakerDataFrame____" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process``1(System.IObservable{``0},System.IObservable{System.Reactive.Linq.IGroupedObservable{System.String,Bonsai.Harp.Timestamped{Bonsai.Spinnaker.SpinnakerDataFrame}}})">
+  Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt;, IObservable&lt;IGroupedObservable&lt;string, Timestamped&lt;SpinnakerDataFrame&gt;&gt;&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L154"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the camera picked in the toolbar from a stream of Spinnaker cameras grouped by
+name (for example <code>CamerasStream</code>); only the selected camera is subscribed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IObservable&lt;IplImage&gt; Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt; frames, IObservable&lt;IGroupedObservable&lt;string, Timestamped&lt;SpinnakerDataFrame&gt;&gt;&gt; cameras)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;TTickSource&gt;</dt>
+    <dd></dd>
+    <dt><code>cameras</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/reactive/api/System.Reactive.Linq.IGroupedObservable-2.html">IGroupedObservable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://harp-tech.org/api/Bonsai.Harp.Timestamped-1.html">Timestamped</a>&lt;<span class="xref">SpinnakerDataFrame</span>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/opencv.net/api/OpenCV.Net.IplImage.html">IplImage</a>&gt;</dt>
+    <dd><p>The images of the selected camera.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TTickSource</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process__1_System_IObservable___0__System_IObservable_System_Reactive_Linq_IGroupedObservable_System_String_Bonsai_Harp_Timestamped_OpenCV_Net_IplImage____" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process``1(System.IObservable{``0},System.IObservable{System.Reactive.Linq.IGroupedObservable{System.String,Bonsai.Harp.Timestamped{OpenCV.Net.IplImage}}})">
+  Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt;, IObservable&lt;IGroupedObservable&lt;string, Timestamped&lt;IplImage&gt;&gt;&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L165"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the camera picked in the toolbar from a stream of Harp-timestamped cameras grouped
+by name (for example webcams from <code>VideoCaptureDevice</code> + <code>CreateTimestamped</code>);
+only the selected camera is subscribed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IObservable&lt;IplImage&gt; Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt; frames, IObservable&lt;IGroupedObservable&lt;string, Timestamped&lt;IplImage&gt;&gt;&gt; cameras)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;TTickSource&gt;</dt>
+    <dd></dd>
+    <dt><code>cameras</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/reactive/api/System.Reactive.Linq.IGroupedObservable-2.html">IGroupedObservable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://harp-tech.org/api/Bonsai.Harp.Timestamped-1.html">Timestamped</a>&lt;<a class="xref" href="https://horizongir.github.io/opencv.net/api/OpenCV.Net.IplImage.html">IplImage</a>&gt;&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/opencv.net/api/OpenCV.Net.IplImage.html">IplImage</a>&gt;</dt>
+    <dd><p>The images of the selected camera.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TTickSource</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+  <a id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process_" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process*"></a>
+
+  <h3 id="AllenNeuralDynamics_Video_Design_CameraVisualizer_Process__1_System_IObservable___0__System_IObservable_System_Reactive_Linq_IGroupedObservable_System_String_OpenCV_Net_IplImage___" data-uid="AllenNeuralDynamics.Video.Design.CameraVisualizer.Process``1(System.IObservable{``0},System.IObservable{System.Reactive.Linq.IGroupedObservable{System.String,OpenCV.Net.IplImage}})">
+  Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt;, IObservable&lt;IGroupedObservable&lt;string, IplImage&gt;&gt;)
+  <a class="header-action link-secondary" title="View source" href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L144"><i class="bi bi-code-slash"></i></a>
+  </h3>
+
+  <div class="markdown level1 summary"><p>Draws the camera picked in the toolbar from a stream of cameras grouped by name; only
+the selected camera is subscribed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public IObservable&lt;IplImage&gt; Process&lt;TTickSource&gt;(IObservable&lt;TTickSource&gt; frames, IObservable&lt;IGroupedObservable&lt;string, IplImage&gt;&gt; cameras)</code></pre>
+  </div>
+
+  <h4 class="section">Parameters</h4>
+  <dl class="parameters">
+    <dt><code>frames</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;TTickSource&gt;</dt>
+    <dd></dd>
+    <dt><code>cameras</code> <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/reactive/api/System.Reactive.Linq.IGroupedObservable-2.html">IGroupedObservable</a>&lt;<a class="xref" href="https://learn.microsoft.com/dotnet/api/system.string">string</a>, <a class="xref" href="https://horizongir.github.io/opencv.net/api/OpenCV.Net.IplImage.html">IplImage</a>&gt;&gt;</dt>
+    <dd></dd>
+  </dl>
+
+  <h4 class="section">Returns</h4>
+  <dl class="parameters">
+    <dt><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.iobservable-1">IObservable</a>&lt;<a class="xref" href="https://horizongir.github.io/opencv.net/api/OpenCV.Net.IplImage.html">IplImage</a>&gt;</dt>
+    <dd><p>The images of the selected camera.</p>
+</dd>
+  </dl>
+
+  <h4 class="section">Type Parameters</h4>
+  <dl class="parameters">
+    <dt><code>TTickSource</code></dt>
+    <dd></dd>
+  </dl>
+
+
+
+
+
+
+
+
+
+
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/src/AllenNeuralDynamics.Video.Design/CameraVisualizer.cs/#L38" class="edit-link">Edit this page</a>
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

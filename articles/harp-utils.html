@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Harp Utilities </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Harp Utilities ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/docs/articles/harp-utils.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="harp-utilities">Harp Utilities</h1>
+
+<p><code>AllenNeuralDynamics.HarpUtils</code> collects helpers for working with Harp devices and the Harp protocol. It complements the
+general Bonsai interface for Harp devices, documented at <a href="https://harp-tech.org/articles/intro.html">harp-tech.org</a>.</p>
+<h1 id="operators">Operators</h1>
+<ul>
+<li><a class="xref" href="../api/AllenNeuralDynamics.HarpUtils.ValidatedDevice.html"><code>ValidatedDevice</code></a>: creates a Harp device that checks the <code>WhoAmI</code> and
+firmware version of the connected hardware against the values you expect.</li>
+<li><a class="xref" href="../api/AllenNeuralDynamics.HarpUtils.ModifyMessage.html"><code>ModifyMessage</code></a>: injects a timestamp into a Harp message, or replaces its
+type or register address.</li>
+<li><a class="xref" href="../api/AllenNeuralDynamics.HarpUtils.CreateHarpMetadata.html"><code>CreateHarpMetadata</code></a> and
+<a class="xref" href="../api/AllenNeuralDynamics.HarpUtils.ParseDeviceMetadata.html"><code>ParseDeviceMetadata</code></a>: create and parse the metadata of a device
+(<code>HarpDeviceMetadata</code>, from a <code>device.yml</code> string).</li>
+<li><a class="xref" href="../api/AllenNeuralDynamics.HarpUtils.ValidateClkOutputChannels.html"><code>ValidateClkOutputChannels</code></a>: compares the channels expected
+to be connected to a clock synchronizer against the real ones and outputs a diagnosis.</li>
+<li><a class="xref" href="../api/AllenNeuralDynamics.HarpUtils.CreateOdorMix.html"><code>CreateOdorMix</code></a>: creates the Harp messages that set the target flow of
+each olfactometer channel from a percentage of odor per channel and a total flow.</li>
+</ul>
+<h1 id="reusable-workflows">Reusable workflows</h1>
+<p>The package also ships reusable workflow elements, such as <code>GetHarpDeviceMetadata</code>, <code>LogHarpDevice</code> and
+<code>LogHarpDeviceWithMetadata</code>, and pre-configured device wrappers (<code>HarpBehaviorDevice</code>, <code>HarpTreadmill</code>, <code>HarpSniffDetector</code>,
+<code>HarpLicketySplitDevice</code>, <code>HarpEnvironmentSensor</code>, <code>HarpWhiteRabbit</code>, <code>HarpAnalogInputDevice</code>, <code>HarpOlfactometerDevice</code>).</p>
+<h2 id="saving-data-with-device-metadata">Saving data with device metadata</h2>
+<div class="workflow"><p><img src="../workflows/SaveHarpDataWithMetadata.bonsai" alt="SaveHarpDataWithMetadata"></p>
+</div>
+<h2 id="generating-device-metadata">Generating device metadata</h2>
+<div class="workflow"><p><img src="../workflows/GenerateHarpDeviceMetadatataExample.bonsai" alt="GenerateHarpDeviceMetadatataExample"></p>
+</div>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/docs/articles/harp-utils.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

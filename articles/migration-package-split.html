@@ -1,0 +1,465 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Migration guide: package split </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Migration guide: package split ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/docs/articles/migration-package-split.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="migration-guide-package-split">Migration guide: package split</h1>
+
+<p>Camera, rendering and manipulator UI code moved out of <code>AllenNeuralDynamics.Core</code>,
+<code>AllenNeuralDynamics.Core.Design</code> and <code>AllenNeuralDynamics.AindManipulator</code> into new packages.
+This is a breaking change: workflows and code that use the moved items must be updated.</p>
+<table>
+<thead>
+<tr>
+<th>New package</th>
+<th>Contains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AllenNeuralDynamics.Video</code></td>
+<td>Camera acquisition and video logging</td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Video.Design</code></td>
+<td>Camera visualizers</td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Rendering</code></td>
+<td>Display calibration and rendering workflows (BonVision)</td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.AindManipulator.Design</code></td>
+<td>Manipulator user interface</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-migrate">How to migrate</h2>
+<ol>
+<li>Install the new packages you need (table above) in the Bonsai environment (<code>.bonsai/Bonsai.config</code>)
+and, for C# extensions, in the <code>.csproj</code>.</li>
+<li>Apply the replacements below to every <code>.bonsai</code> file. They are literal text replacements.</li>
+<li>Apply the C# replacements to <code>.cs</code> files.</li>
+<li>Open each changed workflow in Bonsai once to confirm it loads.</li>
+</ol>
+<p>The replacements only touch the moved items. Everything else in <code>AllenNeuralDynamics.Core</code> and
+<code>AllenNeuralDynamics.Core.Design</code> keeps its name.</p>
+<h2 id="workflow-replacements-bonsai">Workflow replacements (<code>.bonsai</code>)</h2>
+<h3 id="included-workflows-and-shaders">Included workflows and shaders</h3>
+<p>Replace the left column with the right column wherever it appears (<code>IncludeWorkflow Path=&quot;...&quot;</code>,
+shader names, etc.).</p>
+<table>
+<thead>
+<tr>
+<th>Old</th>
+<th>New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AllenNeuralDynamics.Core:GenerateSpinnakerLoggingPath.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Video:GenerateSpinnakerLoggingPath.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:LogSpinnakerFfmpeg.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Video:LogSpinnakerFfmpeg.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:LogSpinnakerOpenCv.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Video:LogSpinnakerOpenCv.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:DisplayCalibration.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Rendering:DisplayCalibration.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:DisplayColorAdjustments.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Rendering:DisplayColorAdjustments.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:DisplaySynchQuad.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Rendering:DisplaySynchQuad.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:DrawScaledTexturedModel.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Rendering:DrawScaledTexturedModel.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:LoadTextureBank.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Rendering:LoadTextureBank.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:RenderLoop.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Rendering:RenderLoop.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:RenderResources.bonsai</code></td>
+<td><code>AllenNeuralDynamics.Rendering:RenderResources.bonsai</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:Shaders.DisplayColorAdjustments.frag</code></td>
+<td><code>AllenNeuralDynamics.Rendering:Shaders.DisplayColorAdjustments.frag</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core:Shaders.ScaledTexturedModel.frag</code></td>
+<td><code>AllenNeuralDynamics.Rendering:Shaders.ScaledTexturedModel.frag</code></td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core.Design:CameraQcVisualizer.bonsai</code></td>
+<td>Removed. Use <code>CameraVisualizer</code> with <strong>Histogram</strong> on; the reference-image blend is gone.</td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.Core.Design:SpinnakerCameraControllerVisualizer.bonsai</code></td>
+<td>Removed. Connect <code>CamerasStream</code> to <code>CameraVisualizer</code> (it has a camera picker).</td>
+</tr>
+<tr>
+<td><code>AllenNeuralDynamics.AindManipulator:AindManipulatorGui.bonsai</code></td>
+<td>Removed. Use <code>CreateManipulatorChannel</code> + <code>ConnectManipulatorChannel</code> + <code>AindManipulatorVisualizer</code> (see <a href="aind-manipulator.html">AindManipulator</a>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="operators-and-visualizers-xml-namespaces">Operators and visualizers (XML namespaces)</h3>
+<p>Workflows refer to types through an XML namespace declared on the root element, for example
+<code>xmlns:p1=&quot;clr-namespace:AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core&quot;</code>, and then use
+the prefix (<code>p1:FfmpegVideoWriter</code>). The prefix is also used for the type's properties
+(<code>&lt;p1:FrameRate&gt;</code>).</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Old namespace;assembly</th>
+<th>New namespace;assembly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AindSpinnakerCapture</code></td>
+<td><code>AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core</code></td>
+<td><code>AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video</code></td>
+</tr>
+<tr>
+<td><code>FfmpegVideoWriter</code></td>
+<td><code>AllenNeuralDynamics.Core;assembly=AllenNeuralDynamics.Core</code></td>
+<td><code>AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video</code></td>
+</tr>
+<tr>
+<td><code>AddImageWeighted</code></td>
+<td><code>AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design</code></td>
+<td>Removed (the reference-image blend of the QC view is gone).</td>
+</tr>
+<tr>
+<td><code>IplImageRotateVisualizer</code></td>
+<td><code>AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design</code></td>
+<td>Removed. Use <code>CameraVisualizer</code> (see <a href="video-imgui.html">Video - ImGui camera visualizer</a>). Flips and rotation are in its toolbar.</td>
+</tr>
+<tr>
+<td><code>IplImageSaturationVisualizer</code></td>
+<td><code>AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design</code></td>
+<td>Removed. Use <code>CameraVisualizer</code> (see <a href="video-imgui.html">Video - ImGui camera visualizer</a>). Saturation is in its toolbar.</td>
+</tr>
+<tr>
+<td><code>IplImageSaturationVisualizerBuilder</code></td>
+<td><code>AllenNeuralDynamics.VrForaging;assembly=AllenNeuralDynamics.Core.Design</code></td>
+<td>Removed. Use <code>CameraVisualizer</code> (see <a href="video-imgui.html">Video - ImGui camera visualizer</a>).</td>
+</tr>
+</tbody>
+</table>
+<p>For each workflow file and each prefix that points to an old namespace above:</p>
+<ul>
+<li><strong>If the prefix is only used by moved types</strong> (and their properties): change the <code>xmlns</code> declaration
+to the new namespace. Nothing else changes.</li>
+<li><strong>If the prefix is also used by types that did not move</strong> (e.g. <code>p1:FfmpegVideoWriter</code> and
+<code>p1:StripDirectoryPath</code> both use <code>p1</code>): add a new declaration with an unused prefix, for example
+<code>xmlns:vid=&quot;clr-namespace:AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video&quot;</code>, and change
+the prefix of the moved element <strong>and of its property elements</strong> to <code>vid</code>. Leave the other types on <code>p1</code>.</li>
+</ul>
+<p>To find the uses of a prefix: search for <code>&quot;p1:</code> (in <code>xsi:type</code> and <code>TypeArguments</code> attributes) and
+<code>&lt;p1:</code> / <code>&lt;/p1:</code> (property elements).</p>
+<h2 id="c-replacements-cs">C# replacements (<code>.cs</code>)</h2>
+<table>
+<thead>
+<tr>
+<th>Old</th>
+<th>New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>using AllenNeuralDynamics.Core;</code> for <code>AindSpinnakerCapture</code>, <code>FfmpegVideoWriter</code></td>
+<td><code>using AllenNeuralDynamics.Video;</code></td>
+</tr>
+<tr>
+<td><code>using AllenNeuralDynamics.Core.Design;</code> for <code>AddImageWeighted</code>, <code>IplImageRotateVisualizer</code>, <code>IplImageSaturationVisualizer</code></td>
+<td>Removed; use <code>CameraVisualizer</code> (<code>using AllenNeuralDynamics.Video.Design;</code>).</td>
+</tr>
+<tr>
+<td><code>using AllenNeuralDynamics.VrForaging;</code> for <code>IplImageSaturationVisualizerBuilder</code></td>
+<td>Removed; use <code>CameraVisualizer</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Package references in <code>.csproj</code> files:</p>
+<table>
+<thead>
+<tr>
+<th>If the project uses</th>
+<th>Add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AindSpinnakerCapture</code>, <code>FfmpegVideoWriter</code>, Spinnaker logging workflows</td>
+<td><code>AllenNeuralDynamics.Video</code></td>
+</tr>
+<tr>
+<td>Camera visualizers</td>
+<td><code>AllenNeuralDynamics.Video.Design</code></td>
+</tr>
+<tr>
+<td>Rendering workflows or shaders</td>
+<td><code>AllenNeuralDynamics.Rendering</code></td>
+</tr>
+<tr>
+<td><code>AindManipulatorGui</code></td>
+<td>Removed; replaced by <code>AindManipulatorVisualizer</code> in <code>AllenNeuralDynamics.AindManipulator.Design</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="removed">Removed</h2>
+<table>
+<thead>
+<tr>
+<th>Removed</th>
+<th>Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AllenNeuralDynamics.Core.Design.ImGuiControl</code></td>
+<td>None (unused). ImGui visualizers use <code>Bonsai.ImGui</code>.</td>
+</tr>
+<tr>
+<td><code>Hexa.NET.Utilities.Text.StrBuilder</code>, <code>Hexa.NET.Utilities.Text.Utf8Formatter</code>, <code>RuntimeTypeHandleHelper</code> (in Core.Design)</td>
+<td>None (unused).</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dependency-changes">Dependency changes</h2>
+<p>These packages are no longer brought in by <code>AllenNeuralDynamics.Core</code> or <code>AllenNeuralDynamics.Core.Design</code>.
+If a workflow uses them directly, add them to the Bonsai environment:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Now comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bonsai.Spinnaker</code></td>
+<td><code>AllenNeuralDynamics.Video</code></td>
+</tr>
+<tr>
+<td><code>Bonsai.Vision</code></td>
+<td><code>AllenNeuralDynamics.Video</code>, <code>AllenNeuralDynamics.Rendering</code></td>
+</tr>
+<tr>
+<td><code>Bonsai.Vision.Design</code></td>
+<td>Nothing (add directly if used)</td>
+</tr>
+<tr>
+<td><code>BonVision</code> (and <code>Bonsai.Shaders</code>)</td>
+<td><code>AllenNeuralDynamics.Rendering</code></td>
+</tr>
+<tr>
+<td><code>Hexa.NET.ImGui</code>, <code>Hexa.NET.ImGui.Backends</code>, <code>Hexa.NET.ImPlot</code>, <code>OpenTK.GLControl</code></td>
+<td>Nothing (add directly if used)</td>
+</tr>
+<tr>
+<td><code>MathNet.Numerics</code></td>
+<td>Nothing (add directly if used)</td>
+</tr>
+<tr>
+<td><code>Bonsai.Gui</code></td>
+<td>Nothing (add directly if used)</td>
+</tr>
+</tbody>
+</table>
+<p><code>AllenNeuralDynamics.Core</code> now references <code>Bonsai.System</code> directly (it used to come through <code>Bonsai.Vision</code>).</p>
+<div class="WARNING">
+<h5>Warning</h5>
+<p>When the old <code>AllenNeuralDynamics.Core</code> is replaced, Bonsai's package restore also uninstalls the packages that
+only came in through it, and removes them from <code>Bonsai.config</code>. In the VR Foraging environment this removed
+<code>Bonsai.Vision</code>, <code>Bonsai.Vision.Design</code>, <code>Bonsai.Shaders</code> (and <code>.Design</code>, <code>.Rendering</code>), <code>Bonsai.Spinnaker</code>,
+<code>BonVision</code>, <code>Bonsai.Numerics</code>, <code>Bonsai.VR</code>, <code>Bonsai.System.Design</code> and <code>AssimpNet</code>. After upgrading, compare
+<code>Bonsai.config</code> with the previous version and add back every package your workflows use directly.</p>
+</div>
+<h2 id="minimum-bonsai-version">Minimum Bonsai version</h2>
+<p>The packages now need <strong>Bonsai 2.9 or newer</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>Old minimum</th>
+<th>New minimum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Bonsai.Core</code></td>
+<td>2.8.x</td>
+<td>2.9.0</td>
+</tr>
+<tr>
+<td><code>Bonsai.Scripting.Expressions</code></td>
+<td>2.8.0</td>
+<td>2.10.0</td>
+</tr>
+<tr>
+<td><code>Harp.StepperDriver</code> (AindManipulator, HarpUtils)</td>
+<td>0.3.0</td>
+<td>0.4.0 (what <code>CreateAindManipulator.bonsai</code> already needed; it failed to build with 0.3.0)</td>
+</tr>
+</tbody>
+</table>
+<p><code>AllenNeuralDynamics.Core</code> and <code>AllenNeuralDynamics.AindManipulator</code> now also ship <code>net8.0</code> builds.
+<code>AllenNeuralDynamics.AindManipulator</code> no longer depends on the <code>Bonsai</code> metapackage; it references <code>Bonsai.Core</code> and <code>Bonsai.Harp</code> instead,
+and targets <code>net472</code> (was <code>net480</code>).</p>
+<h2 id="imgui-foundation-coredesign">ImGui foundation (Core.Design)</h2>
+<table>
+<thead>
+<tr>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WinForms type visualizer <code>AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer</code> (double-click a <code>SoftwareEvent</code> node)</td>
+<td>Combinator <code>SoftwareEventVisualizer</code> (same namespace): place it under an <code>ImGuiVisualizer</code>/<code>ImPlotVisualizer</code>/<code>ImGuiPanel</code>, with the frame tick as Source1 and the events as Source2. Adds search, per-name toggles, pause and an event inspector. Saved layouts that pinned the old visualizer fall back to the default one. See <a href="core-imgui.html">Core - ImGui visualizers</a>.</td>
+</tr>
+<tr>
+<td><code>imviz:ImGuiVisualizerBuilder</code> / <code>imviz:ImPlotVisualizerBuilder</code> (Bonsai.ImGui) in AIND panels</td>
+<td><code>ImGuiPanel</code> from <code>clr-namespace:AllenNeuralDynamics.Core.Design;assembly=AllenNeuralDynamics.Core.Design</code> (adds <code>VSync</code>, <code>Theme</code>; ImPlot always on). Optional; the Bonsai.ImGui builders still work.</td>
+</tr>
+<tr>
+<td>Local copies of <code>Latest&lt;T&gt;</code>, style, DPI and widget helpers (for example <code>HsfpStyle</code>, <code>HsfpDpi</code>, <code>HsfpUi</code>)</td>
+<td><code>Latest&lt;T&gt;</code>, <code>AindImGuiStyle</code>, <code>ImGuiDpi</code>, <code>ImGuiWidgets</code> in Core.Design.</td>
+</tr>
+<tr>
+<td><code>ImGui.GetIO().Handle-&gt;ConfigErrorRecoveryEnableAssert = 0;</code> in each visualizer</td>
+<td>Not needed: Bonsai.ImGui 0.2.0 turns assertions off, and <code>AindImGuiStyle</code> does it too.</td>
+</tr>
+</tbody>
+</table>
+<p><code>AllenNeuralDynamics.Core.Design</code> now depends on <code>Bonsai.ImGui.Design</code> 0.2.0 and <code>Bonsai.ImPlot</code> 0.2.0
+(and through them <code>Bonsai.Design</code> 2.9.0).</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/docs/articles/migration-package-split.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

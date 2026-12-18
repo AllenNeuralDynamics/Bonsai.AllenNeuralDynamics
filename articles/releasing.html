@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Building and releasing </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Building and releasing ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      <meta name="docfx:docurl" content="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/docs/articles/releasing.md/#L1">
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="">
+<h1 id="building-and-releasing">Building and releasing</h1>
+
+<h2 id="building-locally">Building locally</h2>
+<pre><code class="lang-powershell">dotnet build AllenNeuralDynamics.sln
+dotnet pack AllenNeuralDynamics.sln -c Release
+</code></pre>
+<p>Build output goes to <code>artifacts/</code> (<code>artifacts/bin/&lt;project&gt;/</code>, packages in <code>artifacts/package/&lt;configuration&gt;/</code>).
+Local builds always have version <code>42.42.42-dev0</code>. Real version numbers only come from CI.</p>
+<p>The Bonsai environment in <code>.bonsai/</code> uses <code>artifacts/package/release</code> as a package source,
+so locally packed packages can be installed into it for testing.</p>
+<h2 id="package-groups">Package groups</h2>
+<p>Packages are released in groups. Each project declares its group in its <code>.csproj</code>:</p>
+<pre><code class="lang-xml">&lt;PackageGroup&gt;core&lt;/PackageGroup&gt;
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Packages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>core</code></td>
+<td>AllenNeuralDynamics.Core, AllenNeuralDynamics.Core.Design</td>
+</tr>
+<tr>
+<td><code>video</code></td>
+<td>AllenNeuralDynamics.Video, AllenNeuralDynamics.Video.Design</td>
+</tr>
+<tr>
+<td><code>rendering</code></td>
+<td>AllenNeuralDynamics.Rendering</td>
+</tr>
+<tr>
+<td><code>manipulator</code></td>
+<td>AllenNeuralDynamics.AindManipulator, AllenNeuralDynamics.AindManipulator.Design</td>
+</tr>
+<tr>
+<td><code>aind-behavior-services</code></td>
+<td>AllenNeuralDynamics.AindBehaviorServices</td>
+</tr>
+<tr>
+<td><code>message-protocol</code></td>
+<td>AllenNeuralDynamics.AindBehaviorServices.MessageProtocol</td>
+</tr>
+<tr>
+<td><code>alicat-flowmeter</code></td>
+<td>AllenNeuralDynamics.AlicatFlowmeter</td>
+</tr>
+<tr>
+<td><code>harp-utils</code></td>
+<td>AllenNeuralDynamics.HarpUtils</td>
+</tr>
+<tr>
+<td><code>version-control</code></td>
+<td>AllenNeuralDynamics.VersionControl</td>
+</tr>
+</tbody>
+</table>
+<p>All packages in a group always have the same version.</p>
+<h2 id="releasing-a-group">Releasing a group</h2>
+<ol>
+<li>Create a GitHub release with the tag <code>&lt;group&gt;/v&lt;version&gt;</code>, for example <code>core/v0.6.0</code>.
+Prereleases use <code>-alpha.N</code>, <code>-beta.N</code> or <code>-rc.N</code> and must be marked as a prerelease.</li>
+<li>CI builds everything, then packs and publishes only that group's packages.</li>
+</ol>
+<h3 id="publishing-to-nugetorg-trusted-publishing">Publishing to NuGet.org (trusted publishing)</h3>
+<p>Packages are pushed to NuGet.org with <a href="https://learn.microsoft.com/nuget/nuget-org/trusted-publishing">trusted publishing</a>:
+the release job exchanges a short-lived GitHub OIDC token for a temporary API key, so no API key is stored.
+One-time setup:</p>
+<ol>
+<li>On nuget.org, signed in as your own account, open <strong>Trusted Publishing</strong> and add a GitHub Actions policy owned by
+the <code>AllenNeuralDynamics</code> organization (which owns the packages; you need to be an admin of it): owner <code>AllenNeuralDynamics</code>, repository <code>Bonsai.AllenNeuralDynamics</code>,
+workflow file <code>Bonsai.AllenNeuralDynamics.yml</code>, environment <code>public-release</code>.</li>
+<li>In the repository settings, create the <code>public-release</code> environment with:
+<ul>
+<li>secret <code>NUGET_USER</code>: the nuget.org user name (profile name, not e-mail) of the person who created the policy.
+It must be a user account: organizations cannot log in;</li>
+<li>variable <code>NUGET_API_URL</code>: <code>https://api.nuget.org/v3/index.json</code>.</li>
+</ul>
+</li>
+</ol>
+<p>Brand new package IDs (for example <code>AllenNeuralDynamics.Video</code>) are created by their first push, which the policy
+allows; they are then owned by the policy's owner (the organization).</p>
+<h3 id="dependencies-between-groups">Dependencies between groups</h3>
+<p>Packages reference each other inside the repository with <code>ProjectReference</code>. When a package is
+packed, each reference becomes a NuGet dependency on the referenced package's released version.</p>
+<p>So before a group is released, every group it depends on must:</p>
+<ul>
+<li>have been released at least once, and</li>
+<li>have no changes since its latest release tag.</li>
+</ul>
+<p>CI checks both and fails the release otherwise, with a message saying which group to release first.
+For example, <code>core</code> depends on <code>aind-behavior-services</code>: after changing both, release
+<code>aind-behavior-services</code> first, then <code>core</code>.</p>
+<h3 id="development-builds">Development builds</h3>
+<p>Pushes and pull requests build every group with a development version: the next patch after the
+group's latest tag, plus <code>-dev.&lt;run number&gt;</code> (<code>0.0.0-dev.&lt;run number&gt;</code> before a group's first release).
+Pushes publish these to GitHub Packages.</p>
+<h3 id="first-release-of-each-group">First release of each group</h3>
+<p>Groups have no tags yet. For a group whose code matches its latest NuGet release, a tag on the commit
+it was built from (or on the current commit, if nothing changed since) is enough. Otherwise, release
+the group with a new version, starting with groups that have no dependencies.</p>
+<h2 id="versions-of-generated-packages">Versions of generated packages</h2>
+<p><code>AindBehaviorServices</code> and <code>AindBehaviorServices.MessageProtocol</code> are generated from schemas in
+<a href="https://github.com/AllenNeuralDynamics/Aind.Behavior.Services">Aind.Behavior.Services</a>. The schema
+release is set by <code>&lt;SchemaVersion&gt;</code> in each project, and the package release tag should use the same version.</p>
+
+</article>
+
+        <div class="contribution d-print-none">
+          <a href="https://github.com/AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/blob/main/docs/articles/releasing.md/#L1" class="edit-link">Edit this page</a>
+        </div>
+
+        <div class="next-article d-print-none border-top" id="nextArticle"></div>
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

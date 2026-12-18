@@ -1,0 +1,3562 @@
+{
+  "source_base_path": "D:/a/Bonsai.AllenNeuralDynamics/Bonsai.AllenNeuralDynamics/docs",
+  "xrefmap": "xrefmap.yml",
+  "files": [
+    {
+      "type": "Resource",
+      "output": {
+        "resource": {
+          "relative_path": "index.json"
+        }
+      }
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.DataType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.DataType.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.DeserializeFromJson.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.DeserializeFromJson.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.EndExperimentPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.EndExperimentPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.RenderSynchState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.RenderSynchState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.SerializeToJson.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.SerializeToJson.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.SoftwareEvent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.SoftwareEvent.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.StartExperimentPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.StartExperimentPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.TimestampSource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.TimestampSource.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.DataTypes.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.DeserializeFromJson.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.DeserializeFromJson.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.HeartbeatPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.HeartbeatPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.HeartbeatStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.HeartbeatStatus.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.JsonInheritanceConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.JsonInheritanceConverter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.LogLevel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.LogLevel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.LogPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.LogPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.MatchRegisteredPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.MatchRegisteredPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.Message.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.Message.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.MessageType.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.MessageType.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.RegisteredMessages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.RegisteredMessages.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.RegisteredPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.RegisteredPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.SerializeToJson.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.SerializeToJson.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.AindManipulator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.AindManipulator.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.AindManipulatorCalibration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.AindManipulatorCalibration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.Axis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.Axis.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.AxisConfiguration.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.AxisConfiguration.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ConfigureMotor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ConfigureMotor.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ConnectManipulatorChannel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ConnectManipulatorChannel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ContainsKey.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ContainsKey.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ConverterMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ConverterMode.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.CreateManipulatorChannel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.CreateManipulatorChannel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.DefaultManipulatorSettings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.DefaultManipulatorSettings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.DeserializeFromJson.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.DeserializeFromJson.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.AindManipulatorVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.AindManipulatorVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.JogPanelMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.JogPanelMode.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.ManipulatorLayout.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.ManipulatorLayout.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.Design.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.HomeAxis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.HomeAxis.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.JogController.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.JogController.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorChannel.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorChannel.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorCommand.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorCommandKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorCommandKind.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorCommandOfKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorCommandOfKind.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorPosition.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorPosition.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorSiUnitConverter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorSiUnitConverter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ManipulatorState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.MicrostepResolution.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.MicrostepResolution.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.ModifyMaskMotorRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.ModifyMaskMotorRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.MotorOperationMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.MotorOperationMode.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.MoveAbsoluteSingleAxis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.MoveAbsoluteSingleAxis.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.OffsetMotorRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.OffsetMotorRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.SerializeToJson.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.SerializeToJson.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AindManipulator.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AindManipulator.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AlicatFlowmeter.FlowmeterDataframe.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AlicatFlowmeter.FlowmeterDataframe.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AlicatFlowmeter.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AlicatFlowmeter.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.AlicatFlowmeter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.AlicatFlowmeter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.AppendModalitySuffix.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.AppendModalitySuffix.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.CaptureProcess.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.CaptureProcess.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.ContainsKeyBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.ContainsKeyBuilder.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.CreateSoftwareEvent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.CreateSoftwareEvent.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.AccumulateToImmutableList.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.AccumulateToImmutableList.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.AindImGuiStyle.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.AindImGuiStyle.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.Annotation-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.Annotation-1.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.AnnotationControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.AnnotationControl.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.AnnotationSource.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.AnnotationSource.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.AnnotationSourceVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.AnnotationSourceVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiDpi.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiDpi.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiPanelBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiPanelBuilder.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiPanelVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiPanelVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiRegionBuilder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiRegionBuilder.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiTheme.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiTheme.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiWidgets.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.ImGuiWidgets.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.Latest-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.Latest-1.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherCommand.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherCommand.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherCommandKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherCommandKind.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherCommandOfKind.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherCommandOfKind.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.LauncherVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.MessageBox.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.MessageBox.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditMode.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditor.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditorState-1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditorState-1.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditorVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.PropertyEditorVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventEntry.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventEntry.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventFilter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventFilter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventLog.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventLog.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventLogView.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventLogView.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventNameStats.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventNameStats.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.SoftwareEventVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.TableVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.TableVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Design.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Design.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.FileCopy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.FileCopy.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.FramestampSoftwareEvent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.FramestampSoftwareEvent.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.JsonWriter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.JsonWriter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.Modality.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.Modality.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.StartProcessOnNewConsole.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.StartProcessOnNewConsole.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.StartRobocopy.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.StartRobocopy.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.StripDirectoryPath.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.StripDirectoryPath.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.ThrowException.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.ThrowException.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.TimeSpanFromSeconds.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.TimeSpanFromSeconds.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.TimestampSoftwareEvent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.TimestampSoftwareEvent.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.YamlWriter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.YamlWriter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Core.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Core.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.AsyncDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.AsyncDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.CreateMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.CreateMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.Device.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.Device.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.DeviceDataWriter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.DeviceDataWriter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.FilterRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.FilterRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.Format.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.Format.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.GetDeviceMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.GetDeviceMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.GroupByRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.GroupByRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Cuttlefish.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Cuttlefish.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.AsyncDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.AsyncDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.ConfigureTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.ConfigureTask.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.CreateMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.CreateMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.Device.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.Device.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.DeviceDataWriter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.DeviceDataWriter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.FilterRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.FilterRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.Format.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.Format.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.GetDeviceMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.GetDeviceMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.GroupByRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.GroupByRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.HelperMethods.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.HelperMethods.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.TaskPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.TaskPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.CuttlefishFip.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.CuttlefishFip.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.AsyncDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.AsyncDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.CreateMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.CreateMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.Device.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.Device.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.DeviceDataWriter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.DeviceDataWriter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.FilterRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.FilterRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.Format.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.Format.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.GetDeviceMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.GetDeviceMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.GroupByRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.GroupByRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.EnvironmentSensor.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.CreateHarpMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.CreateHarpMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.CreateOdorMix.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.CreateOdorMix.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.HarpDeviceMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.HarpDeviceMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.ModifyMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.ModifyMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.OdorMixMessages.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.OdorMixMessages.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.ParseDeviceMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.ParseDeviceMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.ValidateClkOutputChannels.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.ValidateClkOutputChannels.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.ValidateClkOutputChannelsDiagnosis.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.ValidateClkOutputChannelsDiagnosis.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.ValidatedDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.ValidatedDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.HarpUtils.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.HarpUtils.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.AsyncDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.AsyncDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.CreateMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.CreateMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.Device.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.Device.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.FilterRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.FilterRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.Format.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.Format.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.GetMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.GetMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.GroupByRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.GroupByRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.LicketySplit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.LicketySplit.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.AsyncDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.AsyncDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.CreateMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.CreateMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.Device.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.Device.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.FilterRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.FilterRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.Format.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.Format.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.GetMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.GetMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.GroupByRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.GroupByRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.SniffDetector.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.SniffDetector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.AsyncDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.AsyncDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.CreateMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.CreateMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.Device.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.Device.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.FilterRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.FilterRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.Format.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.Format.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.GetMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.GetMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.GroupByRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.GroupByRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Treadmill.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Treadmill.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.VersionControl.CreateRepository.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.VersionControl.CreateRepository.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.VersionControl.IsRepositoryClean.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.VersionControl.IsRepositoryClean.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.VersionControl.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.VersionControl.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Video.AindSpinnakerCapture.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Video.AindSpinnakerCapture.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Video.Design.CameraVisualizer.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Video.Design.CameraVisualizer.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Video.Design.ImageRotation.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Video.Design.ImageRotation.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Video.Design.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Video.Design.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Video.FfmpegVideoWriter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Video.FfmpegVideoWriter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Video.Verbosity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Video.Verbosity.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.Video.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.Video.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.AsyncDevice.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.AsyncDevice.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.CreateMessage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.CreateMessage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.Device.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.Device.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.FilterRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.FilterRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.Format.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.Format.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.GetMetadata.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.GetMetadata.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.GroupByRegister.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.GroupByRegister.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.Parse.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.Parse.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "ManagedReference",
+      "source_relative_path": "api/AllenNeuralDynamics.WhiteRabbit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/AllenNeuralDynamics.WhiteRabbit.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "api/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/aind-manipulator.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/aind-manipulator.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core-imgui.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core-imgui.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/core-logging.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/core-logging.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/environment-sensor.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/environment-sensor.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/harp-utils.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/harp-utils.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/intro.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/intro.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/lickety-split-lick-detector.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/lickety-split-lick-detector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/migration-package-split.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/migration-package-split.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/releasing.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/releasing.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/sniff-detector.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/sniff-detector.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "articles/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "articles/toc.html"
+        },
+        ".json": {
+          "relative_path": "articles/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/treadmill.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/treadmill.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/version-control.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/version-control.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "articles/video-imgui.md",
+      "output": {
+        ".html": {
+          "relative_path": "articles/video-imgui.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "favicon.ico",
+      "output": {
+        "resource": {
+          "relative_path": "favicon.ico"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "full-logo.svg",
+      "output": {
+        "resource": {
+          "relative_path": "full-logo.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.EnableFallingEdgeEvents.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.EnableFallingEdgeEvents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.EnableRisingEdgeEvents.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.EnableRisingEdgeEvents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.FallingEdgeEvents.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.FallingEdgeEvents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinClear.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinClear.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinDirection.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinDirection.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinSet.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinSet.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PinState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.Pins.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.Pins.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings0.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings0.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings1.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings1.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings2.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings2.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings3.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings3.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings4.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings4.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings5.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings5.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings6.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings6.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings7.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettings7.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettingsPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmSettingsPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.PwmState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.RisingEdgeEvents.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.RisingEdgeEvents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.ScheduleStatus.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/AllenNeuralDynamics.Cuttlefish.ScheduleStatus.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Cuttlefish/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.AddTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.AddTask.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.ClearAllTasks.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.ClearAllTasks.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Port.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Port.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Ports.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Ports.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.RemoveTask.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.RemoveTask.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.SetTaskState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.SetTaskState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task0Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task0Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task1Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task1Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task2Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task2Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task3Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task3Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task4Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task4Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task5Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task5Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task6Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task6Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task7Settings.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.Task7Settings.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskCount.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskCount.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskIndex.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskIndex.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskRisingEdgeEvent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskRisingEdgeEvent.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/AllenNeuralDynamics.CuttlefishFip.TaskState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.CuttlefishFip/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.EnableEvents.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.EnableEvents.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Events.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Events.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Humidity.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Humidity.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Pressure.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Pressure.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.SensorData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.SensorData.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.SensorDataPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.SensorDataPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Temperature.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.Temperature.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.TemperatureOffsetC.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/AllenNeuralDynamics.EnvironmentSensor.TemperatureOffsetC.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.EnvironmentSensor/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.Channel0TriggerThreshold.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.Channel0TriggerThreshold.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.Channel0UntriggerThreshold.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.Channel0UntriggerThreshold.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.LickChannels.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.LickChannels.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.LickState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/AllenNeuralDynamics.LicketySplit.LickState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.LicketySplit/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.SniffDetector/AllenNeuralDynamics.SniffDetector.RawVoltage.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.SniffDetector/AllenNeuralDynamics.SniffDetector.RawVoltage.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.SniffDetector/AllenNeuralDynamics.SniffDetector.RawVoltageDispatchRate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.SniffDetector/AllenNeuralDynamics.SniffDetector.RawVoltageDispatchRate.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.SniffDetector/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.SniffDetector/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.SniffDetector/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.BrakeCurrentSetPoint.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.BrakeCurrentSetPoint.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.EnableTorqueLimit.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.EnableTorqueLimit.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.Encoder.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.Encoder.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.ResetTareSensors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.ResetTareSensors.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.SensorData.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.SensorData.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.SensorDataDispatchRate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.SensorDataDispatchRate.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.SensorDataPayload.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.SensorDataPayload.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.Sensors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.Sensors.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.TareSensors.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.TareSensors.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.Torque.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.Torque.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.TorqueLimitState.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.TorqueLimitState.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.TorqueLoadCurrent.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/AllenNeuralDynamics.Treadmill.TorqueLoadCurrent.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.Treadmill/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.AuxPortBaudRate.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.AuxPortBaudRate.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.AuxPortMode.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.AuxPortMode.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.AuxPortModeConfig.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.AuxPortModeConfig.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.ClockOutChannels.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.ClockOutChannels.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.ConnectedDevices.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.ConnectedDevices.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.Counter.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.Counter.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "UniversalReference",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.CounterFrequencyHz.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/AllenNeuralDynamics.WhiteRabbit.CounterFrequencyHz.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/AllenNeuralDynamics.WhiteRabbit/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "harp_devices_spec/toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "harp_devices_spec/toc.html"
+        },
+        ".json": {
+          "relative_path": "harp_devices_spec/toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.cuttlefish-fip/assets/pics/fip_waveform.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.cuttlefish-fip/assets/pics/fip_waveform.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.cuttlefish/assets/pics/cuttlefish-no-alpha.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.cuttlefish/assets/pics/cuttlefish-no-alpha.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.cuttlefish/assets/pics/pwm_specs.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.cuttlefish/assets/pics/pwm_specs.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/behavior_switch_settings.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/behavior_switch_settings.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/ephys_switch_settings.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/ephys_switch_settings.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/pinout.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/pinout.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/setup_a.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/setup_a.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/setup_b.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/setup_b.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/setup_c.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.lickety-split/notes/images/setup_c.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/cad_mockup.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/cad_mockup.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/file_player_streaming.drawio.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/file_player_streaming.drawio.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/flash_quac_board.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/flash_quac_board.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/low_res_pcba.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/low_res_pcba.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/multi_player_architecture.drawio.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/multi_player_architecture.drawio.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/player_architecture.drawio.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/player_architecture.drawio.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/ramp_waveform_specs.drawio.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/ramp_waveform_specs.drawio.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.quac/assets/pics/sine_waveform_specs.drawio.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.quac/assets/pics/sine_waveform_specs.drawio.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.treadmill/assets/pics/overview_diagram.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.treadmill/assets/pics/overview_diagram.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.treadmill/assets/pics/treadmill_no_background.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.treadmill/assets/pics/treadmill_no_background.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/aux_uart.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/aux_uart.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/aux_uart_specs.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/aux_uart_specs.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/pps.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/pps.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/white_rabbit.png",
+      "output": {
+        "resource": {
+          "relative_path": "harp_devices_src/harp.device.white-rabbit/assets/pics/white_rabbit.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/_._",
+      "output": {
+        "resource": {
+          "relative_path": "images/_._"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/aind_manipulator_3d.png",
+      "output": {
+        "resource": {
+          "relative_path": "images/aind_manipulator_3d.png"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "images/manipulator.ai",
+      "output": {
+        "resource": {
+          "relative_path": "images/manipulator.ai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Conceptual",
+      "source_relative_path": "index.md",
+      "output": {
+        ".html": {
+          "relative_path": "index.html"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "logo.svg",
+      "output": {
+        "resource": {
+          "relative_path": "logo.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Toc",
+      "source_relative_path": "toc.yml",
+      "output": {
+        ".html": {
+          "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/AindManipulatorFromDefault.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/AindManipulatorFromDefault.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/AindManipulatorFromDefault.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/AindManipulatorFromDefault.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/AindManipulatorFromJson.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/AindManipulatorFromJson.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/AindManipulatorFromJson.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/AindManipulatorFromJson.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/AindManipulatorImGui.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/AindManipulatorImGui.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/AindManipulatorImGui.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/AindManipulatorImGui.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/CheckRepositoryStatus.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/CheckRepositoryStatus.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/CheckRepositoryStatus.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/CheckRepositoryStatus.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/EnvironmentSensorExample.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/EnvironmentSensorExample.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/EnvironmentSensorExample.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/EnvironmentSensorExample.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/GenerateHarpDeviceMetadatataExample.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/GenerateHarpDeviceMetadatataExample.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/GenerateHarpDeviceMetadatataExample.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/GenerateHarpDeviceMetadatataExample.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/GenerateRootLoggingPath.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/GenerateRootLoggingPath.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/GenerateRootLoggingPath.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/GenerateRootLoggingPath.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/LiketySplitLickDetection.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/LiketySplitLickDetection.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/LiketySplitLickDetection.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/LiketySplitLickDetection.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SaveHarpData.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SaveHarpData.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SaveHarpData.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SaveHarpData.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SaveHarpDataWithMetadata.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SaveHarpDataWithMetadata.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SaveHarpDataWithMetadata.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SaveHarpDataWithMetadata.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SaveSpinnakerCamera.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SaveSpinnakerCamera.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SaveSpinnakerCamera.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SaveSpinnakerCamera.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SniffDetectorChangeDispatchRate.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SniffDetectorChangeDispatchRate.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SniffDetectorChangeDispatchRate.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SniffDetectorChangeDispatchRate.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SniffDetectorParsing.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SniffDetectorParsing.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SniffDetectorParsing.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SniffDetectorParsing.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SoftwareEventLogging.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SoftwareEventLogging.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/SoftwareEventLogging.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/SoftwareEventLogging.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/TreadmillBreak.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/TreadmillBreak.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/TreadmillBreak.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/TreadmillBreak.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/TreadmillParsing.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/TreadmillParsing.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/TreadmillParsing.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/TreadmillParsing.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/TreadmillSettings.bonsai",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/TreadmillSettings.bonsai"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/TreadmillSettings.svg",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/TreadmillSettings.svg"
+        }
+      },
+      "version": ""
+    },
+    {
+      "type": "Resource",
+      "source_relative_path": "workflows/_._",
+      "output": {
+        "resource": {
+          "relative_path": "workflows/_._"
+        }
+      },
+      "version": ""
+    }
+  ],
+  "groups": [
+    {
+      "xrefmap": "xrefmap.yml"
+    }
+  ]
+}

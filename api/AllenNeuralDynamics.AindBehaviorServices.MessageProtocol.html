@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+      <title>Namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol </title>
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="title" content="Namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol ">
+      
+      
+      <link rel="icon" href="../favicon.ico">
+      <link rel="stylesheet" href="../public/docfx.min.css">
+      <link rel="stylesheet" href="../public/main.css">
+      <meta name="docfx:navrel" content="../toc.html">
+      <meta name="docfx:tocrel" content="toc.html">
+      
+      <meta name="docfx:rel" content="../">
+      
+      
+      
+      <meta name="loc:inThisArticle" content="In this article">
+      <meta name="loc:searchResultsCount" content="{count} results for &quot;{query}&quot;">
+      <meta name="loc:searchNoResults" content="No results for &quot;{query}&quot;">
+      <meta name="loc:tocFilter" content="Filter by title">
+      <meta name="loc:nextArticle" content="Next">
+      <meta name="loc:prevArticle" content="Previous">
+      <meta name="loc:themeLight" content="Light">
+      <meta name="loc:themeDark" content="Dark">
+      <meta name="loc:themeAuto" content="Auto">
+      <meta name="loc:changeTheme" content="Change theme">
+      <meta name="loc:copy" content="Copy">
+      <meta name="loc:downloadPdf" content="Download PDF">
+  </head>
+
+  <script type="module" src="./../public/docfx.min.js"></script>
+
+  <script>
+    const theme = localStorage.getItem('theme') || 'auto'
+    document.documentElement.setAttribute('data-bs-theme', theme === 'auto' ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : theme)
+  </script>
+
+
+  <body class="tex2jax_ignore" data-layout="" data-yaml-mime="ManagedReference">
+    <header class="bg-body border-bottom">
+      <nav id="autocollapse" class="navbar navbar-expand-md" role="navigation">
+        <div class="container-xxl flex-nowrap">
+          <a class="navbar-brand" href="../index.html">
+            <img id="logo" class="svg" src="../logo.svg" alt="">
+            
+          </a>
+          <button class="btn btn-lg d-md-none border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navpanel" aria-controls="navpanel" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="bi bi-three-dots"></i>
+          </button>
+          <div class="collapse navbar-collapse" id="navpanel">
+            <div id="navbar">
+              <form class="search" role="search" id="search">
+                <i class="bi bi-search"></i>
+                <input class="form-control" id="search-query" type="search" disabled="" placeholder="Search" autocomplete="off" aria-label="Search">
+              </form>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container-xxl">
+      <div class="toc-offcanvas">
+        <div class="offcanvas-md offcanvas-start" tabindex="-1" id="tocOffcanvas" aria-labelledby="tocOffcanvasLabel">
+          <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="tocOffcanvasLabel">Table of Contents</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#tocOffcanvas" aria-label="Close"></button>
+          </div>
+          <div class="offcanvas-body">
+            <nav class="toc" id="toc"></nav>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+        <div class="actionbar">
+          <button class="btn btn-lg border-0 d-md-none" style="margin-top: -.65em; margin-left: -.8em" type="button" data-bs-toggle="offcanvas" data-bs-target="#tocOffcanvas" aria-controls="tocOffcanvas" aria-expanded="false" aria-label="Show table of contents">
+            <i class="bi bi-list"></i>
+          </button>
+
+          <nav id="breadcrumb"></nav>
+        </div>
+
+        <article data-uid="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol">
+
+  <h1 id="AllenNeuralDynamics_AindBehaviorServices_MessageProtocol" data-uid="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol" class="text-break">Namespace AllenNeuralDynamics.AindBehaviorServices.MessageProtocol</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="markdown level0 remarks"></div>
+
+    <h3 id="classes">
+Classes
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.DeserializeFromJson.html">DeserializeFromJson</a></dt>
+      <dd><p>Deserializes a sequence of JSON strings into data model objects.</p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.HeartbeatPayload.html">HeartbeatPayload</a></dt>
+      <dd><p>Payload for heartbeat messages indicating system health status.</p>
+<p>Heartbeat messages are used to monitor the health and availability
+of system components. They include a status indicator and optional
+context information.</p>
+<p>Attributes:
+context: Optional additional data about the system state
+status: Current health status of the component</p>
+<p>Examples:
+```python
+heartbeat = HeartbeatPayload(
+status=HeartbeatStatus.OK,
+context={&quot;cpu_usage&quot;: 0.25, &quot;memory_usage&quot;: 0.60}
+)
+print(heartbeat.status)  # HeartbeatStatus.OK</p>
+<pre><code>warning_heartbeat = HeartbeatPayload(
+    status=HeartbeatStatus.WARNING,
+    context={&quot;disk_space_low&quot;: True}
+)
+```
+</code></pre>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.JsonInheritanceConverter.html">JsonInheritanceConverter</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.LogPayload.html">LogPayload</a></dt>
+      <dd><p>Payload for log messages containing logging information.</p>
+<p>This payload carries log data including the message content,
+severity level, optional context, and application version.</p>
+<p>Attributes:
+message: The actual log message text
+level: Severity level of the log entry
+context: Optional additional data related to the log
+application_version: Version of the application generating the log</p>
+<p>Examples:
+<code>python log_payload = LogPayload( message=&quot;System startup complete&quot;, level=LogLevel.INFO, context={&quot;operator&quot;: &quot;John Doe&quot;}, application_version=&quot;1.0.0&quot; ) print(log_payload.level)  # LogLevel.INFO </code></p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.MatchRegisteredPayload.html">MatchRegisteredPayload</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.Message.html">Message</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.RegisteredMessages.html">RegisteredMessages</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.RegisteredPayload.html">RegisteredPayload</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.SerializeToJson.html">SerializeToJson</a></dt>
+      <dd><p>Serializes a sequence of data model objects into JSON strings.</p>
+</dd>
+    </dl>
+    <h3 id="enums">
+Enums
+</h3>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.HeartbeatStatus.html">HeartbeatStatus</a></dt>
+      <dd></dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.LogLevel.html">LogLevel</a></dt>
+      <dd><p>Enumeration of log levels for the logging system.</p>
+<p>Follows standard Python logging levels with integer values
+that allow for easy comparison and filtering.</p>
+<p>Examples:
+<code>python LogLevel.ERROR &gt; LogLevel.WARNING  # True LogLevel.DEBUG.value               # 10 str(LogLevel.INFO)                 # 'LogLevel.INFO' </code></p>
+</dd>
+    </dl>
+    <dl class="jumplist">
+      <dt><a class="xref" href="AllenNeuralDynamics.AindBehaviorServices.MessageProtocol.MessageType.html">MessageType</a></dt>
+      <dd><p>Enumeration of possible message types in the protocol.</p>
+<p>Examples:
+<code>python MessageType.REQUEST  # 'request' MessageType.REPLY    # 'reply' MessageType.EVENT    # 'event' </code></p>
+</dd>
+    </dl>
+
+
+</article>
+
+        <div class="contribution d-print-none">
+        </div>
+
+
+      </div>
+
+      <div class="affix">
+        <nav id="affix"></nav>
+      </div>
+    </main>
+
+    <div class="container-xxl search-results" id="search-results"></div>
+
+    <footer class="border-top text-secondary">
+      <div class="container-xxl">
+        <div class="flex-fill">
+          <span>Made with <a href="https://dotnet.github.io/docfx">docfx</a></span>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
