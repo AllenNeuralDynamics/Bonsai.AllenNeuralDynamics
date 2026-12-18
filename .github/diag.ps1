@@ -1,6 +1,9 @@
 $root = (Get-Location).Path
 $dirs = @(Get-ChildItem "$root\artifacts\bin\*\release*" -Directory | ForEach-Object FullName)
-$dirs += Get-ChildItem "$root\.bonsai\Packages" -Recurse -Directory -Filter "net4*" | Where-Object { $_.FullName -match 'lib\\' } | ForEach-Object FullName
+$dirs += Get-ChildItem "$root\.bonsai\Packages" -Recurse -Directory | Where-Object { $_.FullName -match '(lib\\net4|build\\net4[^\\]*\\x64)[^\\]*$' } | ForEach-Object FullName
+$env:PATH += ";" + (($dirs | Where-Object { $_ -match 'x64' }) -join ";")
+Write-Host "x64 dirs:"; $dirs | Where-Object { $_ -match 'x64' }
+Write-Host "Spinnaker files:"; Get-ChildItem "$root\.bonsai\Packages\Bonsai.Spinnaker*" -Recurse -File | ForEach-Object { $_.FullName.Substring($root.Length) }
 Write-Host "Video output:"; Get-ChildItem "$root\artifacts\bin\AllenNeuralDynamics.Video\release" | ForEach-Object Name
 $handler = [ResolveEventHandler]{
     param($s, $e)
