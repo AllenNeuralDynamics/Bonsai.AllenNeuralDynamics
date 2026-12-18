@@ -1,27 +1,15 @@
 $root = (Get-Location).Path
-$dirs = @(Get-ChildItem "$root\artifacts\bin\*\release*" -Directory | ForEach-Object FullName)
-$dirs += Get-ChildItem "$root\.bonsai\Packages" -Recurse -Directory | Where-Object { $_.FullName -match '(lib\\net4|build\\net4[^\\]*\\x64)[^\\]*$' } | ForEach-Object FullName
-$env:PATH += ";" + (($dirs | Where-Object { $_ -match 'x64' }) -join ";")
-Write-Host "x64 dirs:"; $dirs | Where-Object { $_ -match 'x64' }
-Write-Host "Spinnaker files:"; Get-ChildItem "$root\.bonsai\Packages\Bonsai.Spinnaker*" -Recurse -File | ForEach-Object { $_.FullName.Substring($root.Length) }
-Write-Host "Video output:"; Get-ChildItem "$root\artifacts\bin\AllenNeuralDynamics.Video\release" | ForEach-Object Name
-$handler = [ResolveEventHandler]{
-    param($s, $e)
-    $name = (New-Object System.Reflection.AssemblyName($e.Name)).Name + ".dll"
-    foreach ($d in $dirs) { $p = Join-Path $d $name; if (Test-Path $p) { return [Reflection.Assembly]::LoadFrom($p) } }
-    return $null
+$libs = @(); Get-ChildItem "$root\artifacts\bin\*\release","$root\artifacts\bin\*\release_net472" -Directory -ErrorAction SilentlyContinue | ForEach-Object { $libs += "--lib"; $libs += $_.FullName }
+$head = '<?xml version="1.0" encoding="utf-8"?><WorkflowBuilder Version="2.8.5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p1="clr-namespace:AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video" xmlns:spk="clr-namespace:Bonsai.Spinnaker;assembly=Bonsai.Spinnaker" xmlns:harp="clr-namespace:Bonsai.Harp;assembly=Bonsai.Harp" xmlns="https://bonsai-rx.org/2018/workflow"><Workflow><Nodes>'
+$tail = '</Nodes><Edges /></Workflow></WorkflowBuilder>'
+$variants = [ordered]@{
+  A_AindSpinnakerCapture = '<Expression xsi:type="Combinator"><Combinator xsi:type="p1:AindSpinnakerCapture" /></Expression>'
+  B_BonsaiSpinnakerCapture = '<Expression xsi:type="Combinator"><Combinator xsi:type="spk:SpinnakerCapture" /></Expression>'
+  C_IncludeLogSpinnakerFfmpeg = '<Expression xsi:type="IncludeWorkflow" Path="AllenNeuralDynamics.Video:LogSpinnakerFfmpeg.bonsai" />'
+  D_HarpDevice = '<Expression xsi:type="Combinator"><Combinator xsi:type="harp:Device" /></Expression>'
 }
-[AppDomain]::CurrentDomain.add_AssemblyResolve($handler)
-foreach ($n in "AllenNeuralDynamics.Video") {
-    try {
-        $a = [Reflection.Assembly]::LoadFrom("$root\artifacts\bin\$n\release\$n.dll")
-        $null = $a.GetTypes(); Write-Host "$n loaded all types OK"
-    } catch [Reflection.ReflectionTypeLoadException] {
-        Write-Host "$n LOADER EXCEPTIONS:"; $_.Exception.LoaderExceptions | Select-Object -Unique | ForEach-Object { Write-Host "  $($_.Message)" }
-    } catch { Write-Host "$n failed: $($_.Exception.Message)" }
+foreach ($k in $variants.Keys) {
+  $f = "$root\docs\diag_$k.bonsai"; ($head + $variants[$k] + $tail) | Set-Content $f -Encoding UTF8
+  $out = & "$root\.bonsai\Bonsai.exe" @libs --export-image "$root\docs\diag_$k.svg" $f 2>&1 | Out-String
+  Write-Host "$k => exit $LASTEXITCODE; svg=$(Test-Path "$root\docs\diag_$k.svg") $($out.Trim().Split("`n")[0])"
 }
-Write-Host "Packages:"; Get-ChildItem "$root\.bonsai\Packages" -Directory | ForEach-Object Name
-Write-Host "Config:"; Select-String -Path "$root\.bonsai\Bonsai.config" -Pattern "Spinnaker" | ForEach-Object { $_.Line.Trim() }
-Write-Host "Export Spinnaker workflow verbosely:"
-$libs = @(); Get-ChildItem "$root\artifacts\bin\*\release*" -Directory | ForEach-Object { $libs += "--lib"; $libs += $_.FullName }
-& "$root\.bonsai\Bonsai.exe" @libs --export-image "$root\docs\diag.svg" "$root\docs\workflows\SaveSpinnakerCamera.bonsai" 2>&1 | Select-Object -First 8
