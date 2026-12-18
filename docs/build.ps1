@@ -41,6 +41,11 @@ Set-Content .\filter.generated.yml $filter
 # Find assemblies to build workflows
 $packages = @()
 
+# The build copies the 32-bit SpinnakerNET_v140.dll next to the package assemblies, but Bonsai.exe runs as 64-bit and
+# would fail to load it ("unknown types" when exporting workflows that use Spinnaker). Remove the copies so the
+# architecture-specific assembly registered in .bonsai\Bonsai.config is used instead.
+Get-ChildItem (Join-Path $PSScriptRoot "..\artifacts\bin") -Recurse -Filter "SpinnakerNET_v140.dll" -ErrorAction SilentlyContinue | Remove-Item -Force
+
 # find package assemblies (single target: release; multiple targets: release_<tfm>, use .NET Framework)
 $artifactsBin = (Get-Item -Path "..\artifacts\bin").FullName
 foreach ($projectFolder in Get-ChildItem -Path $artifactsBin -Directory) {
