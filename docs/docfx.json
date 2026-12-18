@@ -8,11 +8,11 @@
             "docs/harp_devices_src/**/software/bonsai/interface/**/**.csproj"
           ],
           "src": "../.",
-          "exclude": ["**/bin/**", "**/obj/**", "**/**.Tests/**"]
+          "exclude": ["**/bin/**", "**/obj/**", "**/**.Tests/**", "**/harp.device.quac/**"]
         }
       ],
       "dest": "api",
-      "filter": "filter.yml",
+      "filter": "filter.generated.yml",
       "disableGitFeatures": false,
       "disableDefaultFilter": false
     }
@@ -26,7 +26,7 @@
         "files": ["articles/**.md", "articles/**/toc.yml", "toc.yml", "*.md"]
       },
       {
-        "files": ["harp_devices_spec/**.md", "harp_devices_spec/toc.yml"]
+        "files": ["harp_devices_spec/**.yml", "harp_devices_spec/**/toc.yml"]
       }
     ],
     "resource": [

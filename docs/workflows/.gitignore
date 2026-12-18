@@ -1,1 +1,3 @@
 *.svg
+# Pre-rendered: needs the Spinnaker SDK to export (see docs/build.ps1)
+!SaveSpinnakerCamera.svg
