@@ -22,9 +22,11 @@
     href: aind-manipulator.md
   - name: EnvironmentSensor
     href: environment-sensor.md
+- name: Upgrading
+  items:
+  - name: "Migration: package split"
+    href: migration-package-split.md
 - name: Contributing
   items:
   - name: Building and releasing
     href: releasing.md
-  - name: "Migration: package split"
-    href: migration-package-split.md
