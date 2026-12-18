@@ -14,3 +14,5 @@
     href: Harp_EnvironmentSensor.md
   - name: cuTTLefish-fip
     href: Harp_CuttlefishFip.md
+  - name: Quac
+    href: Harp_Quac.md

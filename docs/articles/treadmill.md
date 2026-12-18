@@ -1,7 +1,7 @@
 Treadmill
 ==========
 
-The repository of this device can be found [here](https://github.com/AllenNeuralDynamics/harp.device.treadmill).
+The repository of this device can be found [here](https://github.com/AllenNeuralDynamics/harp.device.treadmill-driver).
 
 # Examples
 

@@ -9,7 +9,7 @@
 	url = https://github.com/AllenNeuralDynamics/harp.device.sniff-detector
 [submodule "docs/harp_devices_src/harp.device.treadmill"]
 	path = docs/harp_devices_src/harp.device.treadmill
-	url = https://github.com/AllenNeuralDynamics/harp.device.treadmill
+	url = https://github.com/AllenNeuralDynamics/harp.device.treadmill-driver
 [submodule "docs/harp_devices_src/harp.device.cuttlefish"]
 	path = docs/harp_devices_src/harp.device.cuttlefish
 	url = https://github.com/AllenNeuralDynamics/harp.device.cuttlefish
@@ -22,3 +22,6 @@
 [submodule "docs/harp_devices_src/harp.device.cuttlefish-fip"]
 	path = docs/harp_devices_src/harp.device.cuttlefish-fip
 	url = https://github.com/AllenNeuralDynamics/harp.device.cuttlefish-fip
+[submodule "docs/harp_devices_src/harp.device.quac"]
+	path = docs/harp_devices_src/harp.device.quac
+	url = https://github.com/AllenNeuralDynamics/harp.device.quac
