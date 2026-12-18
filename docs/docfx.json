@@ -8,7 +8,7 @@
             "docs/harp_devices_src/**/software/bonsai/interface/**/**.csproj"
           ],
           "src": "../.",
-          "exclude": ["**/bin/**", "**/obj/**", "**/**.Tests/**"]
+          "exclude": ["**/bin/**", "**/obj/**", "**/**.Tests/**", "**/harp.device.quac/**"]
         }
       ],
       "dest": "api",
