@@ -1,3 +1,4 @@
+$ErrorActionPreference = "Continue"
 $root = (Get-Location).Path
 $libs = @(); Get-ChildItem "$root\artifacts\bin\*\release","$root\artifacts\bin\*\release_net472" -Directory -ErrorAction SilentlyContinue | ForEach-Object { $libs += "--lib"; $libs += $_.FullName }
 $head = '<?xml version="1.0" encoding="utf-8"?><WorkflowBuilder Version="2.8.5" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:p1="clr-namespace:AllenNeuralDynamics.Video;assembly=AllenNeuralDynamics.Video" xmlns:spk="clr-namespace:Bonsai.Spinnaker;assembly=Bonsai.Spinnaker" xmlns:harp="clr-namespace:Bonsai.Harp;assembly=Bonsai.Harp" xmlns="https://bonsai-rx.org/2018/workflow"><Workflow><Nodes>'
