@@ -41,11 +41,6 @@ Set-Content .\filter.generated.yml $filter
 # Find assemblies to build workflows
 $packages = @()
 
-# The build copies the 32-bit SpinnakerNET_v140.dll next to the package assemblies, but Bonsai.exe runs as 64-bit and
-# would fail to load it ("unknown types" when exporting workflows that use Spinnaker). Remove the copies so the
-# architecture-specific assembly registered in .bonsai\Bonsai.config is used instead.
-Get-ChildItem (Join-Path $PSScriptRoot "..\artifacts\bin") -Recurse -Filter "SpinnakerNET_v140.dll" -ErrorAction SilentlyContinue | Remove-Item -Force
-
 # find package assemblies (single target: release; multiple targets: release_<tfm>, use .NET Framework)
 $artifactsBin = (Get-Item -Path "..\artifacts\bin").FullName
 foreach ($projectFolder in Get-ChildItem -Path $artifactsBin -Directory) {
@@ -64,7 +59,17 @@ foreach ($libPath in $harp_solutions) {
 }
 
 Write-Host ("Found the following packages: " + $packages)
-.\bonsai\modules\Export-Image.ps1 $packages
+# Workflows that use the Spinnaker camera types cannot be exported on a machine without the Spinnaker SDK (such as the CI runner).
+# Their images are committed to the repository: do not export those again, but keep the committed image.
+$prerendered = @(git ls-files -- "workflows/*.svg" | ForEach-Object { [IO.Path]::GetFileNameWithoutExtension($_) })
+$stash = Join-Path ([IO.Path]::GetTempPath()) "prerendered-workflows"
+New-Item -ItemType Directory -Force $stash | Out-Null
+foreach ($name in $prerendered) { Move-Item ".\workflows\$name.bonsai" $stash -Force -ErrorAction SilentlyContinue }
+try {
+    .\bonsai\modules\Export-Image.ps1 $packages
+} finally {
+    foreach ($name in $prerendered) { Move-Item (Join-Path $stash "$name.bonsai") ".\workflows" -Force -ErrorAction SilentlyContinue }
+}
 
 # Build documentation
 dotnet docfx @args

@@ -36,11 +36,6 @@ jobs:
         working-directory: docs
         run: .\build.ps1
           
-      - name: Diagnose (temporary)
-        if: failure()
-        shell: powershell
-        run: .\.github\diag.ps1
-
       # Only deploy from main, so that the workflow can be run on a branch to test the build
       - name: Checkout gh-pages
         if: github.ref == 'refs/heads/main'
