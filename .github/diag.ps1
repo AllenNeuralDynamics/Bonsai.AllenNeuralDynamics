@@ -12,5 +12,5 @@ $variants = [ordered]@{
 foreach ($k in $variants.Keys) {
   $f = "$root\docs\diag_$k.bonsai"; ($head + $variants[$k] + $tail) | Set-Content $f -Encoding UTF8
   $out = & "$root\.bonsai\Bonsai.exe" @libs --export-image "$root\docs\diag_$k.svg" $f 2>&1 | Out-String
-  Write-Host "$k => exit $LASTEXITCODE; svg=$(Test-Path "$root\docs\diag_$k.svg") $($out.Trim().Split("`n")[0])"
+  Write-Host "$k => exit $LASTEXITCODE; svg=$(Test-Path "$root\docs\diag_$k.svg") `n$out"
 }
